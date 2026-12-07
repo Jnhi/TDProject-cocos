@@ -41,12 +41,6 @@ export interface TowerConfig {
     splashRadius: number;
     /** 塔口相对塔底的高度。 */
     muzzleHeight: number;
-    /** 负责转向的"头部"节点名（弓箭手 / 炮台），塔身本身保持静止。 */
-    headNodeName: string;
-    /** 头部转向速度：越大转得越快（指数插值系数）。 */
-    headTurnSpeed: number;
-    /** 手动微调头部正面朝向的偏移角（度），模型正面不是标准 +Z 时用它补偿。 */
-    headYawOffset: number;
     /** 待机动画名，空字符串表示没有。 */
     idleAnimation: string;
     attackAnimation: string;
@@ -164,10 +158,6 @@ export const TOWER_CONFIGS: Record<TowerType, TowerConfig> = {
         projectileSpeed: 18,
         splashRadius: 0,
         muzzleHeight: 1.25,
-        // 只有塔上的弓箭手模型转向，塔身不动；弓箭手正面为 +Z。
-        headNodeName: 'SM_Tower_Archer_L1_Archer',
-        headTurnSpeed: 12,
-        headYawOffset: 0,
         idleAnimation: 'Idle',
         attackAnimation: 'Attack',
     },
@@ -181,10 +171,6 @@ export const TOWER_CONFIGS: Record<TowerType, TowerConfig> = {
         projectileSpeed: 9,
         splashRadius: 1.8,
         muzzleHeight: 1.35,
-        // 只有炮台头部转向，塔身不动；炮头正面为 +Z。
-        headNodeName: 'SM_Tower_Cannon_L1_Head',
-        headTurnSpeed: 10,
-        headYawOffset: 0,
         idleAnimation: '',
         attackAnimation: 'Fire',
     },

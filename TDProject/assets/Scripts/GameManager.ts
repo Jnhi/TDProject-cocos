@@ -13,6 +13,7 @@ import {
     log,
     Node,
     Prefab,
+    resources,
     UITransform,
     Vec2,
     Vec3,
@@ -40,14 +41,37 @@ import { WaveDirector } from './systems/WaveDirector';
 
 const { ccclass, property } = _decorator;
 
-/** UI 节点路径：编辑器属性未绑定时的兜底查找路径。 */
+/** 动态生成的建塔 item 缓存：按钮、各 Label 引用。 */
+interface ChooseItem {
+    towerType: TowerType;
+    rootNode: Node;
+    okButton: Button;
+    nameLabel: Label;
+    costLabel: Label;
+    rangeLabel: Label;
+    atkLabel: Label;
+}
+
+/** UI 节点路径（与场景严格对齐，编辑器改结构后同步更新）。 */
 const UI_PATHS = {
-    coinLabel: 'UICanvas/Layout/txtCoin',
-    hpLabel: 'UICanvas/Layout-001/txtHp',
-    waveLabel: 'UICanvas/Layout-002/txtWave',
+    // 顶部 HUD
+    coinLabel: 'UICanvas/TopPanel/Layout/txtCoin',
+    hpLabel: 'UICanvas/TopPanel/Layout-001/txtHp',
+    waveLabel: 'UICanvas/TopPanel/Layout-002/txtWave',
+    // 选塔面板
     chooseTowerPanel: 'UICanvas/UIChooseTower',
-    archerButton: 'UICanvas/UIChooseTower/BtnArcher',
-    cannonButton: 'UICanvas/UIChooseTower/BtnCannon',
+    chooseLayout: 'UICanvas/UIChooseTower/ChooseLayout',
+    chooseCloseBtn: 'UICanvas/UIChooseTower/btnClose',
+    chooseTipLabel: 'UICanvas/UIChooseTower/txtTip',
+    // 塔升级面板（预留，升级功能后续接入）
+    towerUpLvPanel: 'UICanvas/UITowerUpLv',
+    towerUpLvCloseBtn: 'UICanvas/UITowerUpLv/btnClose',
+    towerUpLvOkBtn: 'UICanvas/UITowerUpLv/btnOK',
+    towerUpLvTipLabel: 'UICanvas/UITowerUpLv/txtTip',
+    towerUpLvCostLabel: 'UICanvas/UITowerUpLv/txtCost',
+    towerUpLvAtkLabel: 'UICanvas/UITowerUpLv/txtAtk',
+    towerUpLvRangeLabel: 'UICanvas/UITowerUpLv/txtRange',
+    towerUpLvLvLabel: 'UICanvas/UITowerUpLv/txtLv',
 } as const;
 
 /** 场景节点路径。 */
@@ -86,14 +110,23 @@ export class GameManager extends Component implements BattleContext {
     @property(Camera)
     private gameCamera: Camera | null = null;
 
-    @property(Node)
+    // ===================== 选塔面板相关 =====================
+    /** 选塔面板根节点。 */
     private chooseTowerPanel: Node | null = null;
+    /** 选塔面板里的 item 容器（Layout 组件），UITowerChooseItem 实例挂这里。 */
+    private chooseLayout: Node | null = null;
+    /** 选塔面板的关闭按钮。 */
+    private chooseCloseBtn: Button | null = null;
+    /** 选塔面板顶部的提示文字。 */
+    private chooseTipLabel: Label | null = null;
+    /** UITowerChooseItem 预制体，面板展开时动态实例化。 */
+    private uiChooseItemPrefab: Prefab | null = null;
+    /** 当前面板里的建塔 item：类型 → {节点,按钮,Label 缓存}。 */
+    private readonly chooseItems = new Map<TowerType, ChooseItem>();
 
-    @property(Button)
-    private archerButton: Button | null = null;
-
-    @property(Button)
-    private cannonButton: Button | null = null;
+    // ===================== 塔升级面板相关（预留，升级功能后续接入） =====================
+    private towerUpLvPanel: Node | null = null;
+    private towerUpLvCloseBtn: Button | null = null;
 
     // ===================== 对外状态（供实体与 UI 读取） =====================
     public coins = INITIAL_COINS;
@@ -154,34 +187,40 @@ export class GameManager extends Component implements BattleContext {
 
     // ===================== 初始化 =====================
 
-    /** 查找并缓存游戏 HUD 文本。 */
+    /** 查找并缓存游戏 HUD 文本（顶栏金币/血量/波次）。 */
     private resolveHud(): void {
         this.coinLabel = this.coinLabel || find(UI_PATHS.coinLabel)?.getComponent(Label) || null;
         this.hpLabel = this.hpLabel || find(UI_PATHS.hpLabel)?.getComponent(Label) || null;
         this.waveLabel = this.waveLabel || find(UI_PATHS.waveLabel)?.getComponent(Label) || null;
     }
 
-    /** 查找并初始化建塔相关 UI、相机控制器。 */
+    /** 查找并初始化所有面板 UI、相机控制器，绑定面板关闭按钮。 */
     private resolveBuildUi(): void {
         this.gameCamera = this.gameCamera || find(SCENE_PATHS.gameCamera)?.getComponent(Camera) || null;
         this.cameraController = this.cameraController || this.gameCamera?.getComponent(CameraController) || null;
+
+        // —— 选塔面板 ——
         this.chooseTowerPanel = this.chooseTowerPanel || find(UI_PATHS.chooseTowerPanel);
-        this.archerButton = this.archerButton || find(UI_PATHS.archerButton)?.getComponent(Button) || null;
-        this.cannonButton = this.cannonButton || find(UI_PATHS.cannonButton)?.getComponent(Button) || null;
+        this.chooseLayout = find(UI_PATHS.chooseLayout);
+        this.chooseCloseBtn = find(UI_PATHS.chooseCloseBtn)?.getComponent(Button) || null;
+        this.chooseTipLabel = find(UI_PATHS.chooseTipLabel)?.getComponent(Label) || null;
+        this.chooseTowerPanel && (this.chooseTowerPanel.active = false);
+        this.chooseCloseBtn?.node.on(Button.EventType.CLICK, this.closeBuildPanel, this);
 
-        if (this.chooseTowerPanel) {
-            this.chooseTowerPanel.active = false;
-        }
+        // —— 塔升级面板（预留） ——
+        this.towerUpLvPanel = find(UI_PATHS.towerUpLvPanel);
+        this.towerUpLvCloseBtn = find(UI_PATHS.towerUpLvCloseBtn)?.getComponent(Button) || null;
+        this.towerUpLvPanel && (this.towerUpLvPanel.active = false);
+        this.towerUpLvCloseBtn?.node.on(Button.EventType.CLICK, this.closeTowerUpLvPanel, this);
 
-        // 按钮文本直接读取配置，改价格时无需再手动改 UI。
-        const archerLabel = this.archerButton?.getComponentInChildren(Label);
-        const cannonLabel = this.cannonButton?.getComponentInChildren(Label);
-        if (archerLabel) {
-            archerLabel.string = `Archer (${TOWER_CONFIGS.Archer.cost})`;
-        }
-        if (cannonLabel) {
-            cannonLabel.string = `Cannon (${TOWER_CONFIGS.Cannon.cost})`;
-        }
+        // —— 加载 UITowerChooseItem 预制体 ——
+        resources.load('UITowerChooseItem', Prefab, (err, prefab) => {
+            if (err) {
+                error(`[TowerDefense] 加载 UITowerChooseItem 失败：${err.message}`);
+                return;
+            }
+            this.uiChooseItemPrefab = prefab;
+        });
     }
 
     /** 给 Node/Tower 下的每个基座挂上 BuildSpot 并注册。 */
@@ -199,18 +238,14 @@ export class GameManager extends Component implements BattleContext {
         }
     }
 
-    /** 绑定全局触摸与建塔按钮事件。 */
+    /** 绑定全局触摸事件。建塔 item 的按钮在面板展开时动态绑定，关闭时解绑。 */
     private bindInput(): void {
         input.on(Input.EventType.TOUCH_END, this.onTouchEnd, this);
-        this.archerButton?.node.on(Button.EventType.CLICK, this.onArcherClicked, this);
-        this.cannonButton?.node.on(Button.EventType.CLICK, this.onCannonClicked, this);
     }
 
     /** 与 bindInput 对称解绑，防止场景切换后残留回调。 */
     private unbindInput(): void {
         input.off(Input.EventType.TOUCH_END, this.onTouchEnd, this);
-        this.archerButton?.node.off(Button.EventType.CLICK, this.onArcherClicked, this);
-        this.cannonButton?.node.off(Button.EventType.CLICK, this.onCannonClicked, this);
     }
 
     /** 按配置顺序读取路径节点世界坐标。 */
@@ -310,7 +345,7 @@ export class GameManager extends Component implements BattleContext {
 
             const enemyNode = instantiate(prefab);
             enemyNode.parent = this.enemyRoot;
-            const enemy = enemyNode.addComponent(Enemy);
+            const enemy = enemyNode.getComponent(Enemy) || enemyNode.addComponent(Enemy);
             enemy.initialize(this, enemyConfig, maxHp, this.path, laneOffset, startDistance);
             this.combat.registerEnemy(enemy);
         }
@@ -351,6 +386,7 @@ export class GameManager extends Component implements BattleContext {
         if (this.castleHp <= 0) {
             this.isGameOver = true;
             this.closeBuildPanel();
+            this.closeTowerUpLvPanel();
             log('[TowerDefense] 城堡耐久为 0，游戏结束。');
         }
         this.updateUi();
@@ -369,13 +405,9 @@ export class GameManager extends Component implements BattleContext {
 
         const location = event.getLocation();
 
-        // 点击落在已展开的选塔面板上时，交给按钮自己处理。
-        if (this.chooseTowerPanel?.active) {
-            const hitUi = this.chooseTowerPanel.getComponentsInChildren(UITransform)
-                .some((transform) => transform.hitTest(location));
-            if (hitUi) {
-                return;
-            }
+        // 任何已展开的面板都优先拦截点击。
+        if (this.isAnyPanelActive()) {
+            return;
         }
 
         const spot = this.pickBuildSpot(location);
@@ -384,14 +416,22 @@ export class GameManager extends Component implements BattleContext {
             return;
         }
 
-        this.selectedBuildSpot = spot;
-        if (this.chooseTowerPanel) {
-            this.chooseTowerPanel.active = true;
+        // 如果点到的基座已经有塔，后续可以在此打开升级面板。
+        if (spot.isOccupied) {
+            // this.openTowerUpLvPanel(spot); // 升级功能后续接入
+            return;
         }
-        this.refreshBuildButtons();
+
+        this.selectedBuildSpot = spot;
+        this.openBuildPanel();
     }
 
-    /** 用相机射线与所有基座包围盒求交，取最近的可建塔位。 */
+    /** 是否有任意面板处于展开状态，用来拦截点击避免误触。 */
+    private isAnyPanelActive(): boolean {
+        return !!(this.chooseTowerPanel?.active || this.towerUpLvPanel?.active);
+    }
+
+    /** 用相机射线与所有基座包围盒求交，取最近的建塔基座。 */
     private pickBuildSpot(location: Vec2): BuildSpot | null {
         if (!this.gameCamera) {
             return null;
@@ -411,21 +451,80 @@ export class GameManager extends Component implements BattleContext {
         return result;
     }
 
-    private onArcherClicked(): void {
-        this.tryBuildTower('Archer');
+    /** 打开选塔面板：动态生成 item、刷新按钮可点击状态。 */
+    private openBuildPanel(): void {
+        if (!this.chooseTowerPanel) {
+            return;
+        }
+        this.spawnChooseItems();
+        this.chooseTowerPanel.active = true;
+        this.refreshChooseItems();
     }
 
-    private onCannonClicked(): void {
-        this.tryBuildTower('Cannon');
+    /** 关闭选塔面板：销毁动态 item、清空选中基座。 */
+    private closeBuildPanel(): void {
+        this.selectedBuildSpot = null;
+        this.despawnChooseItems();
+        if (this.chooseTowerPanel) {
+            this.chooseTowerPanel.active = false;
+        }
     }
 
+    /**
+     * 在选塔面板里动态生成每种塔的 UITowerChooseItem。
+     * 实例挂到 ChooseLayout（Layout 组件）上，布局由 Layout 自动排列。
+     * 面板展开时按需实例化，关闭时销毁。
+     */
+    private spawnChooseItems(): void {
+        if (!this.uiChooseItemPrefab || !this.chooseLayout) {
+            return;
+        }
+
+        this.despawnChooseItems();
+
+        const towerTypes = Object.keys(TOWER_CONFIGS) as TowerType[];
+        for (const towerType of towerTypes) {
+            const config = TOWER_CONFIGS[towerType];
+            const itemNode = instantiate(this.uiChooseItemPrefab);
+            itemNode.parent = this.chooseLayout;
+
+            const okButton = itemNode.getChildByName('btnOK')!.getComponent(Button)!;
+            okButton.node.on(Button.EventType.CLICK, () => this.tryBuildTower(towerType), this);
+
+            const chooseItem: ChooseItem = {
+                towerType,
+                rootNode: itemNode,
+                okButton,
+                nameLabel: itemNode.getChildByName('txtTowerName')!.getComponent(Label)!,
+                costLabel: itemNode.getChildByName('txtCost')!.getComponent(Label)!,
+                rangeLabel: itemNode.getChildByName('txtRange')!.getComponent(Label)!,
+                atkLabel: itemNode.getChildByName('txtAtk')!.getComponent(Label)!,
+            };
+            chooseItem.nameLabel.string = towerType === 'Archer' ? '弓箭手塔' : '加农炮塔';
+            chooseItem.costLabel.string = `费用 ${config.cost}`;
+            chooseItem.rangeLabel.string = `射程 ${config.range}`;
+            chooseItem.atkLabel.string = `攻击 ${config.damage}`;
+            this.chooseItems.set(towerType, chooseItem);
+        }
+    }
+
+    /** 销毁面板里所有动态生成的建塔 item。 */
+    private despawnChooseItems(): void {
+        for (const item of this.chooseItems.values()) {
+            item.okButton.node.off(Button.EventType.CLICK);
+            item.rootNode.destroy();
+        }
+        this.chooseItems.clear();
+    }
+
+    /** 尝试在选中的基座上建造指定类型的塔。 */
     private tryBuildTower(towerType: TowerType): void {
         const spot = this.selectedBuildSpot;
         const prefab = this.towerPrefabs[towerType];
         const config = TOWER_CONFIGS[towerType];
 
         if (!spot || spot.isOccupied || !prefab || this.coins < config.cost) {
-            this.refreshBuildButtons();
+            this.refreshChooseItems();
             return;
         }
 
@@ -434,34 +533,36 @@ export class GameManager extends Component implements BattleContext {
         const towerNode = instantiate(prefab);
         towerNode.parent = spot.node;
         towerNode.setPosition(0, 0, 0);
-        towerNode.addComponent(Tower).initialize(this, towerType, config);
+        towerNode.getComponent(Tower) || towerNode.addComponent(Tower);
+        const tower = towerNode.getComponent(Tower)!;
+        tower.initialize(this, towerType, config);
         spot.towerNode = towerNode;
 
         this.updateUi();
         this.closeBuildPanel();
     }
 
-    private closeBuildPanel(): void {
-        this.selectedBuildSpot = null;
-        if (this.chooseTowerPanel) {
-            this.chooseTowerPanel.active = false;
+    /** 根据金币数量刷新所有建塔 item 的按钮可点击状态。 */
+    private refreshChooseItems(): void {
+        const canBuildSpot = !!this.selectedBuildSpot && !this.selectedBuildSpot.isOccupied;
+        for (const item of this.chooseItems.values()) {
+            item.okButton.interactable = canBuildSpot && this.coins >= TOWER_CONFIGS[item.towerType].cost;
         }
-        this.refreshBuildButtons();
     }
 
-    /** 根据是否选中空位和金币数量刷新按钮可点击状态。 */
-    private refreshBuildButtons(): void {
-        const canBuild = !!this.selectedBuildSpot && !this.selectedBuildSpot.isOccupied;
-        if (this.archerButton) {
-            this.archerButton.interactable = canBuild && this.coins >= TOWER_CONFIGS.Archer.cost;
-        }
-        if (this.cannonButton) {
-            this.cannonButton.interactable = canBuild && this.coins >= TOWER_CONFIGS.Cannon.cost;
+    // ===================== 塔升级面板（预留） =====================
+    // 结构已接入，升级功能后续实现时补 openTowerUpLvPanel / onUpgradeClicked / 刷新逻辑。
+
+    /** 关闭塔升级面板（游戏结束时也会主动调用）。 */
+    private closeTowerUpLvPanel(): void {
+        if (this.towerUpLvPanel) {
+            this.towerUpLvPanel.active = false;
         }
     }
 
     // ===================== HUD =====================
 
+    /** 刷新所有 HUD 文本 + 各面板内按钮状态。 */
     private updateUi(): void {
         if (this.coinLabel) {
             this.coinLabel.string = String(this.coins);
@@ -470,11 +571,10 @@ export class GameManager extends Component implements BattleContext {
             this.hpLabel.string = String(this.castleHp);
         }
         if (this.waveLabel) {
-            // 未开始时显示第 1 波，通关后显示“完成”。
             this.waveLabel.string = this.isCompleted
                 ? '完成'
                 : String((this.waveDirector?.currentWaveIndex ?? 0) + 1);
         }
-        this.refreshBuildButtons();
+        this.refreshChooseItems();
     }
 }
