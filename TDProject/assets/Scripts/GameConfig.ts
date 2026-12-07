@@ -85,6 +85,14 @@ export interface EnemyHealthBarConfig {
     heightOffset: number;
 }
 
+/** 炸弹爆炸粒子配置：粒子属性都在 prefab 中调，这里只保留调度参数。 */
+export interface ExplosionConfig {
+    /** resources 下粒子预制体相对路径。 */
+    prefabPath: string;
+    /** 同屏最多同时存在的爆炸数量。 */
+    maxActive: number;
+}
+
 /** 一波中的一批怪物。 */
 export interface WaveBatch {
     enemyType: EnemyType;
@@ -198,6 +206,12 @@ export const ENEMY_HEALTH_BAR_CONFIG: EnemyHealthBarConfig = {
     prefabPath: 'barHp',
     rootScale: 1,
     heightOffset: 0.1,
+};
+
+// ===================== 炸弹爆炸粒子 =====================
+export const EXPLOSION_CONFIG: ExplosionConfig = {
+    prefabPath: 'Vfx/ExplosionParticle',
+    maxActive: 12,
 };
 
 // ===================== 怪物数值 =====================

@@ -32,6 +32,9 @@ export interface BattleContext {
     /** 从指定位置发射一颗塔对应的子弹。 */
     spawnProjectile(towerType: TowerType, config: TowerConfig, target: Enemy, position: Vec3): void;
 
+    /** 在指定位置播放炸弹爆炸特效。 */
+    spawnExplosion(position: Vec3, radius: number): void;
+
     /** 怪物被击杀：结算金币。 */
     onEnemyKilled(enemy: Enemy): void;
 

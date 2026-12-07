@@ -126,6 +126,7 @@ export class Projectile extends Component {
         this.node.setWorldPosition(this.nextPosition);
 
         if (progress >= 1) {
+            this.context?.spawnExplosion(this.targetPosition, this.config.splashRadius);
             const targets = this.context?.getEnemiesInRadius(this.targetPosition, this.config.splashRadius) || [];
             for (const enemy of targets) {
                 enemy.takeDamage(this.config.damage);

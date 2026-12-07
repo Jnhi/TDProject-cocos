@@ -25,6 +25,7 @@ import { Tower } from './Tower';
 import {
     COIN_DROP_CONFIG,
     ENEMY_CONFIGS,
+    EXPLOSION_CONFIG,
     ENEMY_HEALTH_BAR_CONFIG,
     FORMATION_COLUMNS,
     FORMATION_LANE_SPACING,
@@ -40,6 +41,7 @@ import { AssetLibrary } from './core/AssetLibrary';
 import type { BattleContext } from './core/BattleContext';
 import { CoinDropEffect } from './effects/CoinDropEffect';
 import { EnemyHealthBar } from './effects/EnemyHealthBar';
+import { ExplosionEffect } from './effects/ExplosionEffect';
 import { CombatSystem } from './systems/CombatSystem';
 import { WaveDirector } from './systems/WaveDirector';
 
@@ -150,6 +152,7 @@ export class GameManager extends Component implements BattleContext {
     private readonly towerPrefabs: Partial<Record<TowerType, Prefab>> = {};
     private coinPrefab: Prefab | null = null;
     private healthBarPrefab: Prefab | null = null;
+    private explosionPrefab: Prefab | null = null;
 
     // ===================== 场景与建塔状态 =====================
     private readonly buildSpots: BuildSpot[] = [];
@@ -159,6 +162,8 @@ export class GameManager extends Component implements BattleContext {
     private projectileRoot: Node | null = null;
     private coinRoot: Node | null = null;
     private coinEffect: CoinDropEffect | null = null;
+    private explosionRoot: Node | null = null;
+    private explosionEffect: ExplosionEffect | null = null;
     /** 预制体加载完成前不接收点击、不推进波次。 */
     private ready = false;
 
@@ -268,7 +273,7 @@ export class GameManager extends Component implements BattleContext {
         return true;
     }
 
-    /** 创建怪物、子弹与金币特效的运行时父节点，保持场景层级整洁。 */
+    /** 创建怪物、子弹、金币与爆炸特效的运行时父节点，保持场景层级整洁。 */
     private createRuntimeRoots(): void {
         const gameplayRoot = find(SCENE_PATHS.gameplayRoot);
 
@@ -282,6 +287,10 @@ export class GameManager extends Component implements BattleContext {
         this.coinRoot.parent = gameplayRoot;
         this.coinEffect = this.coinRoot.addComponent(CoinDropEffect);
         this.coinEffect.maxActiveCoins = COIN_DROP_CONFIG.maxActiveCoins;
+
+        this.explosionRoot = new Node('Explosions');
+        this.explosionRoot.parent = gameplayRoot;
+        this.explosionEffect = this.explosionRoot.addComponent(ExplosionEffect);
     }
 
     /** 创建波次调度器，把回调接到本类的刷怪与 UI 逻辑上。 */
@@ -299,7 +308,7 @@ export class GameManager extends Component implements BattleContext {
 
     // ===================== 资源加载 =====================
 
-    /** 并行加载全部怪物、塔、子弹、金币和血条预制体。 */
+    /** 并行加载全部怪物、塔、子弹、金币、血条和爆炸特效资源。 */
     private async loadGameAssets(): Promise<void> {
         try {
             const enemyEntries = (Object.keys(ENEMY_CONFIGS) as EnemyType[])
@@ -309,13 +318,15 @@ export class GameManager extends Component implements BattleContext {
             const projectileEntries = towerEntries
                 .map(([type]) => [type, TOWER_CONFIGS[type].projectilePath] as const);
 
-            const [enemyPrefabs, towerPrefabs, projectilePrefabs, coinPrefab, healthBarPrefab] = await Promise.all([
-                this.assets.loadPrefabEntries(enemyEntries),
-                this.assets.loadPrefabEntries(towerEntries),
-                this.assets.loadPrefabEntries(projectileEntries),
-                this.assets.loadPrefab(COIN_DROP_CONFIG.prefabPath),
-                this.assets.loadPrefab(ENEMY_HEALTH_BAR_CONFIG.prefabPath),
-            ]);
+            const [enemyPrefabs, towerPrefabs, projectilePrefabs, coinPrefab, healthBarPrefab, explosionPrefab] =
+                await Promise.all([
+                    this.assets.loadPrefabEntries(enemyEntries),
+                    this.assets.loadPrefabEntries(towerEntries),
+                    this.assets.loadPrefabEntries(projectileEntries),
+                    this.assets.loadPrefab(COIN_DROP_CONFIG.prefabPath),
+                    this.assets.loadPrefab(ENEMY_HEALTH_BAR_CONFIG.prefabPath),
+                    this.assets.loadPrefab(EXPLOSION_CONFIG.prefabPath),
+                ]);
 
             Object.assign(this.enemyPrefabs, enemyPrefabs);
             Object.assign(this.towerPrefabs, towerPrefabs);
@@ -323,9 +334,11 @@ export class GameManager extends Component implements BattleContext {
             this.coinPrefab = coinPrefab;
             this.coinEffect?.initialize(coinPrefab);
             this.healthBarPrefab = healthBarPrefab;
+            this.explosionPrefab = explosionPrefab;
+            this.explosionEffect?.initialize(explosionPrefab);
 
             this.ready = true;
-            log('[TowerDefense] 怪物、塔、子弹、金币和血条资源加载完成。');
+            log('[TowerDefense] 怪物、塔、子弹、金币、血条和爆炸资源加载完成。');
         } catch (loadError) {
             error(`[TowerDefense] 资源加载失败：${String(loadError)}`);
         }
@@ -394,6 +407,10 @@ export class GameManager extends Component implements BattleContext {
         position: Vec3,
     ): void {
         this.combat.spawnProjectile(towerType, config, target, position);
+    }
+
+    public spawnExplosion(position: Vec3, _radius: number): void {
+        this.explosionEffect?.play(position);
     }
 
     public onEnemyKilled(enemy: Enemy): void {
