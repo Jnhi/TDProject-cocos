@@ -196,10 +196,10 @@
       "name": "Hit.animation",
       "userData": {
         "gltfIndex": 3,
-        "wrapMode": 2,
+        "wrapMode": 1,
         "sample": 30,
         "span": {
-          "from": 3.8333333333333335,
+          "from": 4,
           "to": 4.433333396911621
         },
         "events": []
@@ -415,9 +415,9 @@
         "splits": [
           {
             "name": "Hit",
-            "from": 3.8333333333333335,
+            "from": 4,
             "to": 4.433333396911621,
-            "wrapMode": 2,
+            "wrapMode": 1,
             "previousId": "6c2ab"
           }
         ]
