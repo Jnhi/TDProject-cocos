@@ -1,0 +1,27 @@
+{
+  "host": "127.0.0.1",
+  "port": 22593,
+  "portMode": "project",
+  "clientConfigEntries": {
+    "trae": {
+      "serverName": "cocos-tdproject-8299b9",
+      "url": "http://127.0.0.1:22593/mcp/project/8299b991c8fa07e0a8a5130c/",
+      "configPath": "/Users/joe/Documents/GitHub/TDProject-cocos/TDProject/.trae/mcp.json",
+      "projectIdentity": "8299b991c8fa07e0a8a5130c"
+    }
+  },
+  "toolProfile": "core",
+  "enabledTools": [],
+  "disabledTools": [],
+  "enabledToolCategories": [],
+  "disabledToolCategories": [],
+  "enableSessions": false,
+  "enableConsoleLogging": true,
+  "executeJavascriptSafetyChecks": true,
+  "autostart": true,
+  "maxInteractionLogEntries": 50,
+  "lastClientTargetId": "trae",
+  "activeToolProfileName": "",
+  "savedToolProfiles": [],
+  "language": "auto"
+}

@@ -22,7 +22,7 @@
         "wrapMode": 2,
         "sample": 30,
         "span": {
-          "from": 0,
+          "from": 1.7,
           "to": 2.7666666507720947
         },
         "events": []
@@ -176,7 +176,7 @@
         "wrapMode": 2,
         "sample": 30,
         "span": {
-          "from": 0,
+          "from": 2.3333333333333335,
           "to": 3.8333332538604736
         },
         "events": []
@@ -199,7 +199,7 @@
         "wrapMode": 2,
         "sample": 30,
         "span": {
-          "from": 0,
+          "from": 3.8333333333333335,
           "to": 4.433333396911621
         },
         "events": []
@@ -222,7 +222,7 @@
         "wrapMode": 2,
         "sample": 30,
         "span": {
-          "from": 0,
+          "from": 4.766666666666667,
           "to": 5.699999809265137
         },
         "events": []
@@ -387,7 +387,7 @@
         "splits": [
           {
             "name": "Walk",
-            "from": 0,
+            "from": 1.7,
             "to": 2.7666666507720947,
             "wrapMode": 2,
             "previousId": "57146"
@@ -401,7 +401,7 @@
         "splits": [
           {
             "name": "Attack",
-            "from": 0,
+            "from": 2.3333333333333335,
             "to": 3.8333332538604736,
             "wrapMode": 2,
             "previousId": "2cd1c"
@@ -415,7 +415,7 @@
         "splits": [
           {
             "name": "Hit",
-            "from": 0,
+            "from": 3.8333333333333335,
             "to": 4.433333396911621,
             "wrapMode": 2,
             "previousId": "6c2ab"
@@ -429,7 +429,7 @@
         "splits": [
           {
             "name": "Death",
-            "from": 0,
+            "from": 4.766666666666667,
             "to": 5.699999809265137,
             "wrapMode": 2,
             "previousId": "ca7e4"
