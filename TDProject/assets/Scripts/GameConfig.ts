@@ -75,6 +75,16 @@ export interface CoinDropConfig {
     maxActiveCoins: number;
 }
 
+/** 敌人 3D 血条配置。 */
+export interface EnemyHealthBarConfig {
+    /** resources 下 barHp 预制体相对路径。 */
+    prefabPath: string;
+    /** 血条根节点的整体缩放。 */
+    rootScale: number;
+    /** 血条中心相对怪物瞄准点的额外抬高。 */
+    heightOffset: number;
+}
+
 /** 一波中的一批怪物。 */
 export interface WaveBatch {
     enemyType: EnemyType;
@@ -181,6 +191,13 @@ export const COIN_DROP_CONFIG: CoinDropConfig = {
     endScale: 0.08,
     spinSpeed: 620,
     maxActiveCoins: 80,
+};
+
+// ===================== 敌人 3D 血条 =====================
+export const ENEMY_HEALTH_BAR_CONFIG: EnemyHealthBarConfig = {
+    prefabPath: 'barHp',
+    rootScale: 1,
+    heightOffset: 0.1,
 };
 
 // ===================== 怪物数值 =====================

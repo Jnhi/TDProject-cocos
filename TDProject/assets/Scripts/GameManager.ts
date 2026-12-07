@@ -25,6 +25,7 @@ import { Tower } from './Tower';
 import {
     COIN_DROP_CONFIG,
     ENEMY_CONFIGS,
+    ENEMY_HEALTH_BAR_CONFIG,
     FORMATION_COLUMNS,
     FORMATION_LANE_SPACING,
     FORMATION_ROW_SPACING,
@@ -38,6 +39,7 @@ import type { EnemyType, TowerConfig, TowerType } from './GameConfig';
 import { AssetLibrary } from './core/AssetLibrary';
 import type { BattleContext } from './core/BattleContext';
 import { CoinDropEffect } from './effects/CoinDropEffect';
+import { EnemyHealthBar } from './effects/EnemyHealthBar';
 import { CombatSystem } from './systems/CombatSystem';
 import { WaveDirector } from './systems/WaveDirector';
 
@@ -147,6 +149,7 @@ export class GameManager extends Component implements BattleContext {
     private readonly enemyPrefabs: Partial<Record<EnemyType, Prefab>> = {};
     private readonly towerPrefabs: Partial<Record<TowerType, Prefab>> = {};
     private coinPrefab: Prefab | null = null;
+    private healthBarPrefab: Prefab | null = null;
 
     // ===================== 场景与建塔状态 =====================
     private readonly buildSpots: BuildSpot[] = [];
@@ -296,7 +299,7 @@ export class GameManager extends Component implements BattleContext {
 
     // ===================== 资源加载 =====================
 
-    /** 并行加载全部怪物、塔、子弹和金币预制体。 */
+    /** 并行加载全部怪物、塔、子弹、金币和血条预制体。 */
     private async loadGameAssets(): Promise<void> {
         try {
             const enemyEntries = (Object.keys(ENEMY_CONFIGS) as EnemyType[])
@@ -306,11 +309,12 @@ export class GameManager extends Component implements BattleContext {
             const projectileEntries = towerEntries
                 .map(([type]) => [type, TOWER_CONFIGS[type].projectilePath] as const);
 
-            const [enemyPrefabs, towerPrefabs, projectilePrefabs, coinPrefab] = await Promise.all([
+            const [enemyPrefabs, towerPrefabs, projectilePrefabs, coinPrefab, healthBarPrefab] = await Promise.all([
                 this.assets.loadPrefabEntries(enemyEntries),
                 this.assets.loadPrefabEntries(towerEntries),
                 this.assets.loadPrefabEntries(projectileEntries),
                 this.assets.loadPrefab(COIN_DROP_CONFIG.prefabPath),
+                this.assets.loadPrefab(ENEMY_HEALTH_BAR_CONFIG.prefabPath),
             ]);
 
             Object.assign(this.enemyPrefabs, enemyPrefabs);
@@ -318,9 +322,10 @@ export class GameManager extends Component implements BattleContext {
             this.combat.configure(this.projectileRoot, projectilePrefabs);
             this.coinPrefab = coinPrefab;
             this.coinEffect?.initialize(coinPrefab);
+            this.healthBarPrefab = healthBarPrefab;
 
             this.ready = true;
-            log('[TowerDefense] 怪物、塔、子弹和金币资源加载完成。');
+            log('[TowerDefense] 怪物、塔、子弹、金币和血条资源加载完成。');
         } catch (loadError) {
             error(`[TowerDefense] 资源加载失败：${String(loadError)}`);
         }
@@ -361,6 +366,9 @@ export class GameManager extends Component implements BattleContext {
             enemyNode.parent = this.enemyRoot;
             const enemy = enemyNode.getComponent(Enemy) || enemyNode.addComponent(Enemy);
             enemy.initialize(this, enemyConfig, maxHp, this.path, laneOffset, startDistance);
+            if (this.gameCamera && this.healthBarPrefab) {
+                EnemyHealthBar.attach(enemy, this.gameCamera, this.healthBarPrefab);
+            }
             this.combat.registerEnemy(enemy);
         }
     }
