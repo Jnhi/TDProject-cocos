@@ -1,0 +1,130 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "94181e14-ac50-4abf-add0-d1a6f1b5ccb8",
+  "files": [],
+  "subMetas": {
+    "52775": {
+      "importer": "gltf-mesh",
+      "uuid": "94181e14-ac50-4abf-add0-d1a6f1b5ccb8@52775",
+      "displayName": "",
+      "id": "52775",
+      "name": "SM_Tree_Round.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 92
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5ecc3": {
+      "importer": "gltf-material",
+      "uuid": "94181e14-ac50-4abf-add0-d1a6f1b5ccb8@5ecc3",
+      "displayName": "",
+      "id": "5ecc3",
+      "name": "TD_wood.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8b9be": {
+      "importer": "gltf-material",
+      "uuid": "94181e14-ac50-4abf-add0-d1a6f1b5ccb8@8b9be",
+      "displayName": "",
+      "id": "8b9be",
+      "name": "TD_leaf.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "da7ea": {
+      "importer": "gltf-material",
+      "uuid": "94181e14-ac50-4abf-add0-d1a6f1b5ccb8@da7ea",
+      "displayName": "",
+      "id": "da7ea",
+      "name": "TD_leaf_dark.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9133e": {
+      "importer": "gltf-scene",
+      "uuid": "94181e14-ac50-4abf-add0-d1a6f1b5ccb8@9133e",
+      "displayName": "",
+      "id": "9133e",
+      "name": "SM_Tree_Round.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "94181e14-ac50-4abf-add0-d1a6f1b5ccb8@52775"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "94181e14-ac50-4abf-add0-d1a6f1b5ccb8@5ecc3",
+        "94181e14-ac50-4abf-add0-d1a6f1b5ccb8@8b9be",
+        "94181e14-ac50-4abf-add0-d1a6f1b5ccb8@da7ea"
+      ],
+      "scenes": [
+        "94181e14-ac50-4abf-add0-d1a6f1b5ccb8@9133e"
+      ]
+    }
+  }
+}

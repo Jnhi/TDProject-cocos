@@ -1,0 +1,241 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "5ddb24ce-ed55-4b5a-a114-d143b7caa751",
+  "files": [
+    "__original-animation-0.bin"
+  ],
+  "subMetas": {
+    "8e8fd": {
+      "importer": "gltf-mesh",
+      "uuid": "5ddb24ce-ed55-4b5a-a114-d143b7caa751@8e8fd",
+      "displayName": "",
+      "id": "8e8fd",
+      "name": "SM_Tower_Frost_L2.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 200
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c6242": {
+      "importer": "gltf-mesh",
+      "uuid": "5ddb24ce-ed55-4b5a-a114-d143b7caa751@c6242",
+      "displayName": "",
+      "id": "c6242",
+      "name": "SM_Tower_Frost_L2_Crystals.mesh",
+      "userData": {
+        "gltfIndex": 1,
+        "triangleCount": 182
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cbc2b": {
+      "importer": "gltf-animation",
+      "uuid": "5ddb24ce-ed55-4b5a-a114-d143b7caa751@cbc2b",
+      "displayName": "",
+      "id": "cbc2b",
+      "name": "Scene.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 3
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "4e744": {
+      "importer": "gltf-material",
+      "uuid": "5ddb24ce-ed55-4b5a-a114-d143b7caa751@4e744",
+      "displayName": "",
+      "id": "4e744",
+      "name": "TD_stone_dark.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0dae4": {
+      "importer": "gltf-material",
+      "uuid": "5ddb24ce-ed55-4b5a-a114-d143b7caa751@0dae4",
+      "displayName": "",
+      "id": "0dae4",
+      "name": "TD_stone_light.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9bb4": {
+      "importer": "gltf-material",
+      "uuid": "5ddb24ce-ed55-4b5a-a114-d143b7caa751@f9bb4",
+      "displayName": "",
+      "id": "f9bb4",
+      "name": "TD_wood_dark.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "65e2c": {
+      "importer": "gltf-material",
+      "uuid": "5ddb24ce-ed55-4b5a-a114-d143b7caa751@65e2c",
+      "displayName": "",
+      "id": "65e2c",
+      "name": "TD_ice.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c255b": {
+      "importer": "gltf-material",
+      "uuid": "5ddb24ce-ed55-4b5a-a114-d143b7caa751@c255b",
+      "displayName": "",
+      "id": "c255b",
+      "name": "TD_stone.material",
+      "userData": {
+        "gltfIndex": 4
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a5a72": {
+      "importer": "gltf-material",
+      "uuid": "5ddb24ce-ed55-4b5a-a114-d143b7caa751@a5a72",
+      "displayName": "",
+      "id": "a5a72",
+      "name": "TD_snow.material",
+      "userData": {
+        "gltfIndex": 5
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c0e46": {
+      "importer": "gltf-scene",
+      "uuid": "5ddb24ce-ed55-4b5a-a114-d143b7caa751@c0e46",
+      "displayName": "",
+      "id": "c0e46",
+      "name": "SM_Tower_Frost_L2.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "animationImportSettings": [
+      {
+        "name": "Scene",
+        "duration": 3,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Scene",
+            "from": 0,
+            "to": 3,
+            "wrapMode": 2,
+            "previousId": "cbc2b"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "5ddb24ce-ed55-4b5a-a114-d143b7caa751@8e8fd",
+        "5ddb24ce-ed55-4b5a-a114-d143b7caa751@c6242"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "5ddb24ce-ed55-4b5a-a114-d143b7caa751@4e744",
+        "5ddb24ce-ed55-4b5a-a114-d143b7caa751@0dae4",
+        "5ddb24ce-ed55-4b5a-a114-d143b7caa751@f9bb4",
+        "5ddb24ce-ed55-4b5a-a114-d143b7caa751@65e2c",
+        "5ddb24ce-ed55-4b5a-a114-d143b7caa751@c255b",
+        "5ddb24ce-ed55-4b5a-a114-d143b7caa751@a5a72"
+      ],
+      "scenes": [
+        "5ddb24ce-ed55-4b5a-a114-d143b7caa751@c0e46"
+      ]
+    }
+  }
+}

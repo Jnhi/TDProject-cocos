@@ -1,0 +1,343 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503",
+  "files": [
+    "__original-animation-0.bin"
+  ],
+  "subMetas": {
+    "93629": {
+      "importer": "gltf-material",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@93629",
+      "displayName": "",
+      "id": "93629",
+      "name": "TD_wood_light.material",
+      "userData": {
+        "gltfIndex": 4
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "bdb92": {
+      "importer": "gltf-mesh",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@bdb92",
+      "displayName": "",
+      "id": "bdb92",
+      "name": "SM_Tower_Archer_L2.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 363
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d5536": {
+      "importer": "gltf-mesh",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@d5536",
+      "displayName": "",
+      "id": "d5536",
+      "name": "SM_Tower_Archer_L2_Archer.mesh",
+      "userData": {
+        "gltfIndex": 1,
+        "triangleCount": 188
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cbc2b": {
+      "importer": "gltf-animation",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@cbc2b",
+      "displayName": "",
+      "id": "cbc2b",
+      "name": "Scene.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 2.4666666984558105
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "4e744": {
+      "importer": "gltf-material",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@4e744",
+      "displayName": "",
+      "id": "4e744",
+      "name": "TD_stone_dark.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c255b": {
+      "importer": "gltf-material",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@c255b",
+      "displayName": "",
+      "id": "c255b",
+      "name": "TD_stone.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9bb4": {
+      "importer": "gltf-material",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@f9bb4",
+      "displayName": "",
+      "id": "f9bb4",
+      "name": "TD_wood_dark.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5f6b3": {
+      "importer": "gltf-material",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@5f6b3",
+      "displayName": "",
+      "id": "5f6b3",
+      "name": "TD_black.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5ecc3": {
+      "importer": "gltf-material",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@5ecc3",
+      "displayName": "",
+      "id": "5ecc3",
+      "name": "TD_wood.material",
+      "userData": {
+        "gltfIndex": 5
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "74a32": {
+      "importer": "gltf-material",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@74a32",
+      "displayName": "",
+      "id": "74a32",
+      "name": "TD_roof_red.material",
+      "userData": {
+        "gltfIndex": 6
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "72ace": {
+      "importer": "gltf-material",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@72ace",
+      "displayName": "",
+      "id": "72ace",
+      "name": "TD_cloth_red.material",
+      "userData": {
+        "gltfIndex": 7
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "69eda": {
+      "importer": "gltf-material",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@69eda",
+      "displayName": "",
+      "id": "69eda",
+      "name": "TD_leather.material",
+      "userData": {
+        "gltfIndex": 8
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cd070": {
+      "importer": "gltf-material",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@cd070",
+      "displayName": "",
+      "id": "cd070",
+      "name": "TD_cloth_green.material",
+      "userData": {
+        "gltfIndex": 9
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d60a0": {
+      "importer": "gltf-material",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@d60a0",
+      "displayName": "",
+      "id": "d60a0",
+      "name": "TD_skin.material",
+      "userData": {
+        "gltfIndex": 10
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "2e138": {
+      "importer": "gltf-material",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@2e138",
+      "displayName": "",
+      "id": "2e138",
+      "name": "TD_white.material",
+      "userData": {
+        "gltfIndex": 11
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "fb784": {
+      "importer": "gltf-scene",
+      "uuid": "265a06ae-b46c-49c5-8883-635ce59e3503@fb784",
+      "displayName": "",
+      "id": "fb784",
+      "name": "SM_Tower_Archer_L2.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "animationImportSettings": [
+      {
+        "name": "Scene",
+        "duration": 2.4666666984558105,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Scene",
+            "from": 0,
+            "to": 2.4666666984558105,
+            "wrapMode": 2,
+            "previousId": "cbc2b"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "265a06ae-b46c-49c5-8883-635ce59e3503@bdb92",
+        "265a06ae-b46c-49c5-8883-635ce59e3503@d5536"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "265a06ae-b46c-49c5-8883-635ce59e3503@4e744",
+        "265a06ae-b46c-49c5-8883-635ce59e3503@c255b",
+        "265a06ae-b46c-49c5-8883-635ce59e3503@f9bb4",
+        "265a06ae-b46c-49c5-8883-635ce59e3503@5f6b3",
+        "265a06ae-b46c-49c5-8883-635ce59e3503@93629",
+        "265a06ae-b46c-49c5-8883-635ce59e3503@5ecc3",
+        "265a06ae-b46c-49c5-8883-635ce59e3503@74a32",
+        "265a06ae-b46c-49c5-8883-635ce59e3503@72ace",
+        "265a06ae-b46c-49c5-8883-635ce59e3503@69eda",
+        "265a06ae-b46c-49c5-8883-635ce59e3503@cd070",
+        "265a06ae-b46c-49c5-8883-635ce59e3503@d60a0",
+        "265a06ae-b46c-49c5-8883-635ce59e3503@2e138"
+      ],
+      "scenes": [
+        "265a06ae-b46c-49c5-8883-635ce59e3503@fb784"
+      ]
+    }
+  }
+}

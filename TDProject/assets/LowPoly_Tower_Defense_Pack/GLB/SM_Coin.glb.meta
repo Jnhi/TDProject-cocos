@@ -1,0 +1,93 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "0ef86aba-e492-4ec2-92ef-06f356fb12a2",
+  "files": [],
+  "subMetas": {
+    "2f2cb": {
+      "importer": "gltf-mesh",
+      "uuid": "0ef86aba-e492-4ec2-92ef-06f356fb12a2@2f2cb",
+      "displayName": "",
+      "id": "2f2cb",
+      "name": "SM_Coin.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 60
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7dc30": {
+      "importer": "gltf-material",
+      "uuid": "0ef86aba-e492-4ec2-92ef-06f356fb12a2@7dc30",
+      "displayName": "",
+      "id": "7dc30",
+      "name": "TD_gold.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ba579": {
+      "importer": "gltf-scene",
+      "uuid": "0ef86aba-e492-4ec2-92ef-06f356fb12a2@ba579",
+      "displayName": "",
+      "id": "ba579",
+      "name": "SM_Coin.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "0ef86aba-e492-4ec2-92ef-06f356fb12a2@2f2cb"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "0ef86aba-e492-4ec2-92ef-06f356fb12a2@7dc30"
+      ],
+      "scenes": [
+        "0ef86aba-e492-4ec2-92ef-06f356fb12a2@ba579"
+      ]
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb",
+  "files": [
+    "__original-animation-0.bin"
+  ],
+  "subMetas": {
+    "ed7b9": {
+      "importer": "gltf-mesh",
+      "uuid": "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@ed7b9",
+      "displayName": "",
+      "id": "ed7b9",
+      "name": "SM_Tower_Cannon_L2_Barrel.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 208
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "08a7b": {
+      "importer": "gltf-mesh",
+      "uuid": "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@08a7b",
+      "displayName": "",
+      "id": "08a7b",
+      "name": "SM_Tower_Cannon_L2_Head.mesh",
+      "userData": {
+        "gltfIndex": 1,
+        "triangleCount": 84
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5b1de": {
+      "importer": "gltf-mesh",
+      "uuid": "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@5b1de",
+      "displayName": "",
+      "id": "5b1de",
+      "name": "SM_Tower_Cannon_L2.mesh",
+      "userData": {
+        "gltfIndex": 2,
+        "triangleCount": 288
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "88ed1": {
+      "importer": "gltf-animation",
+      "uuid": "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@88ed1",
+      "displayName": "",
+      "id": "88ed1",
+      "name": "Fire.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 0.699999988079071
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "92f53": {
+      "importer": "gltf-material",
+      "uuid": "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@92f53",
+      "displayName": "",
+      "id": "92f53",
+      "name": "TD_iron.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7dc30": {
+      "importer": "gltf-material",
+      "uuid": "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@7dc30",
+      "displayName": "",
+      "id": "7dc30",
+      "name": "TD_gold.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9bb4": {
+      "importer": "gltf-material",
+      "uuid": "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@f9bb4",
+      "displayName": "",
+      "id": "f9bb4",
+      "name": "TD_wood_dark.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4e744": {
+      "importer": "gltf-material",
+      "uuid": "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@4e744",
+      "displayName": "",
+      "id": "4e744",
+      "name": "TD_stone_dark.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c255b": {
+      "importer": "gltf-material",
+      "uuid": "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@c255b",
+      "displayName": "",
+      "id": "c255b",
+      "name": "TD_stone.material",
+      "userData": {
+        "gltfIndex": 4
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e7086": {
+      "importer": "gltf-scene",
+      "uuid": "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@e7086",
+      "displayName": "",
+      "id": "e7086",
+      "name": "SM_Tower_Cannon_L2.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "animationImportSettings": [
+      {
+        "name": "Fire",
+        "duration": 0.699999988079071,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Fire",
+            "from": 0,
+            "to": 0.699999988079071,
+            "wrapMode": 2,
+            "previousId": "88ed1"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@ed7b9",
+        "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@08a7b",
+        "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@5b1de"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@92f53",
+        "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@7dc30",
+        "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@f9bb4",
+        "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@4e744",
+        "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@c255b"
+      ],
+      "scenes": [
+        "9fc46f1a-563d-4ae0-8c7b-0aa8e180d6fb@e7086"
+      ]
+    }
+  }
+}

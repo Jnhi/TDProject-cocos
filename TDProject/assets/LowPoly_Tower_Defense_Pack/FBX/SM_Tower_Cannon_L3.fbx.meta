@@ -1,0 +1,260 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5",
+  "files": [
+    "__original-animation-0.bin"
+  ],
+  "subMetas": {
+    "40081": {
+      "importer": "gltf-mesh",
+      "uuid": "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@40081",
+      "displayName": "",
+      "id": "40081",
+      "name": "SM_Tower_Cannon_L3.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 414
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c2cd4": {
+      "importer": "gltf-mesh",
+      "uuid": "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@c2cd4",
+      "displayName": "",
+      "id": "c2cd4",
+      "name": "SM_Tower_Cannon_L3_Head.mesh",
+      "userData": {
+        "gltfIndex": 1,
+        "triangleCount": 124
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "77cef": {
+      "importer": "gltf-mesh",
+      "uuid": "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@77cef",
+      "displayName": "",
+      "id": "77cef",
+      "name": "SM_Tower_Cannon_L3_Barrel.mesh",
+      "userData": {
+        "gltfIndex": 2,
+        "triangleCount": 344
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cbc2b": {
+      "importer": "gltf-animation",
+      "uuid": "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@cbc2b",
+      "displayName": "",
+      "id": "cbc2b",
+      "name": "Scene.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 0.6666666865348816
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "4e744": {
+      "importer": "gltf-material",
+      "uuid": "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@4e744",
+      "displayName": "",
+      "id": "4e744",
+      "name": "TD_stone_dark.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c255b": {
+      "importer": "gltf-material",
+      "uuid": "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@c255b",
+      "displayName": "",
+      "id": "c255b",
+      "name": "TD_stone.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9bb4": {
+      "importer": "gltf-material",
+      "uuid": "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@f9bb4",
+      "displayName": "",
+      "id": "f9bb4",
+      "name": "TD_wood_dark.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "72ace": {
+      "importer": "gltf-material",
+      "uuid": "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@72ace",
+      "displayName": "",
+      "id": "72ace",
+      "name": "TD_cloth_red.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7dc30": {
+      "importer": "gltf-material",
+      "uuid": "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@7dc30",
+      "displayName": "",
+      "id": "7dc30",
+      "name": "TD_gold.material",
+      "userData": {
+        "gltfIndex": 4
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "92f53": {
+      "importer": "gltf-material",
+      "uuid": "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@92f53",
+      "displayName": "",
+      "id": "92f53",
+      "name": "TD_iron.material",
+      "userData": {
+        "gltfIndex": 5
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ae135": {
+      "importer": "gltf-scene",
+      "uuid": "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@ae135",
+      "displayName": "",
+      "id": "ae135",
+      "name": "SM_Tower_Cannon_L3.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "animationImportSettings": [
+      {
+        "name": "Scene",
+        "duration": 0.6666666865348816,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Scene",
+            "from": 0,
+            "to": 0.6666666865348816,
+            "wrapMode": 2,
+            "previousId": "cbc2b"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@40081",
+        "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@c2cd4",
+        "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@77cef"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@4e744",
+        "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@c255b",
+        "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@f9bb4",
+        "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@72ace",
+        "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@7dc30",
+        "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@92f53"
+      ],
+      "scenes": [
+        "81da1f9f-5bb6-4534-a3b4-c7555cef6aa5@ae135"
+      ]
+    }
+  }
+}

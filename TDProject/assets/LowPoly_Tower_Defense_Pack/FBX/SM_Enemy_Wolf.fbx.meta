@@ -1,0 +1,302 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "c6962dc3-7e8b-4db9-8517-62e841be80eb",
+  "files": [
+    "__original-animation-0.bin"
+  ],
+  "subMetas": {
+    "8c093": {
+      "importer": "gltf-mesh",
+      "uuid": "c6962dc3-7e8b-4db9-8517-62e841be80eb@8c093",
+      "displayName": "",
+      "id": "8c093",
+      "name": "SM_Enemy_Wolf_Body.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 24
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "510e9": {
+      "importer": "gltf-mesh",
+      "uuid": "c6962dc3-7e8b-4db9-8517-62e841be80eb@510e9",
+      "displayName": "",
+      "id": "510e9",
+      "name": "SM_Enemy_Wolf_Head.mesh",
+      "userData": {
+        "gltfIndex": 1,
+        "triangleCount": 84
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "84ae4": {
+      "importer": "gltf-mesh",
+      "uuid": "c6962dc3-7e8b-4db9-8517-62e841be80eb@84ae4",
+      "displayName": "",
+      "id": "84ae4",
+      "name": "SM_Enemy_Wolf_Leg_BL.mesh",
+      "userData": {
+        "gltfIndex": 2,
+        "triangleCount": 24
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a788c": {
+      "importer": "gltf-mesh",
+      "uuid": "c6962dc3-7e8b-4db9-8517-62e841be80eb@a788c",
+      "displayName": "",
+      "id": "a788c",
+      "name": "SM_Enemy_Wolf_Leg_BR.mesh",
+      "userData": {
+        "gltfIndex": 3,
+        "triangleCount": 24
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cb188": {
+      "importer": "gltf-mesh",
+      "uuid": "c6962dc3-7e8b-4db9-8517-62e841be80eb@cb188",
+      "displayName": "",
+      "id": "cb188",
+      "name": "SM_Enemy_Wolf_Leg_FL.mesh",
+      "userData": {
+        "gltfIndex": 4,
+        "triangleCount": 24
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9c091": {
+      "importer": "gltf-mesh",
+      "uuid": "c6962dc3-7e8b-4db9-8517-62e841be80eb@9c091",
+      "displayName": "",
+      "id": "9c091",
+      "name": "SM_Enemy_Wolf_Leg_FR.mesh",
+      "userData": {
+        "gltfIndex": 5,
+        "triangleCount": 24
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "583b9": {
+      "importer": "gltf-mesh",
+      "uuid": "c6962dc3-7e8b-4db9-8517-62e841be80eb@583b9",
+      "displayName": "",
+      "id": "583b9",
+      "name": "SM_Enemy_Wolf_Tail.mesh",
+      "userData": {
+        "gltfIndex": 6,
+        "triangleCount": 12
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cbc2b": {
+      "importer": "gltf-animation",
+      "uuid": "c6962dc3-7e8b-4db9-8517-62e841be80eb@cbc2b",
+      "displayName": "",
+      "id": "cbc2b",
+      "name": "Scene.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 5.666666507720947
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "20dbc": {
+      "importer": "gltf-material",
+      "uuid": "c6962dc3-7e8b-4db9-8517-62e841be80eb@20dbc",
+      "displayName": "",
+      "id": "20dbc",
+      "name": "TD_wolf.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a16b0": {
+      "importer": "gltf-material",
+      "uuid": "c6962dc3-7e8b-4db9-8517-62e841be80eb@a16b0",
+      "displayName": "",
+      "id": "a16b0",
+      "name": "TD_wolf_dark.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5f6b3": {
+      "importer": "gltf-material",
+      "uuid": "c6962dc3-7e8b-4db9-8517-62e841be80eb@5f6b3",
+      "displayName": "",
+      "id": "5f6b3",
+      "name": "TD_black.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4f78d": {
+      "importer": "gltf-material",
+      "uuid": "c6962dc3-7e8b-4db9-8517-62e841be80eb@4f78d",
+      "displayName": "",
+      "id": "4f78d",
+      "name": "TD_eye_yellow.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b0f24": {
+      "importer": "gltf-scene",
+      "uuid": "c6962dc3-7e8b-4db9-8517-62e841be80eb@b0f24",
+      "displayName": "",
+      "id": "b0f24",
+      "name": "SM_Enemy_Wolf.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "animationImportSettings": [
+      {
+        "name": "Scene",
+        "duration": 5.666666507720947,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Scene",
+            "from": 0,
+            "to": 5.666666507720947,
+            "wrapMode": 2,
+            "previousId": "cbc2b"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "c6962dc3-7e8b-4db9-8517-62e841be80eb@8c093",
+        "c6962dc3-7e8b-4db9-8517-62e841be80eb@510e9",
+        "c6962dc3-7e8b-4db9-8517-62e841be80eb@84ae4",
+        "c6962dc3-7e8b-4db9-8517-62e841be80eb@a788c",
+        "c6962dc3-7e8b-4db9-8517-62e841be80eb@cb188",
+        "c6962dc3-7e8b-4db9-8517-62e841be80eb@9c091",
+        "c6962dc3-7e8b-4db9-8517-62e841be80eb@583b9"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "c6962dc3-7e8b-4db9-8517-62e841be80eb@20dbc",
+        "c6962dc3-7e8b-4db9-8517-62e841be80eb@a16b0",
+        "c6962dc3-7e8b-4db9-8517-62e841be80eb@5f6b3",
+        "c6962dc3-7e8b-4db9-8517-62e841be80eb@4f78d"
+      ],
+      "scenes": [
+        "c6962dc3-7e8b-4db9-8517-62e841be80eb@b0f24"
+      ]
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "d2e133eb-ba2e-4839-bd53-cc56be9d31a5",
+  "files": [],
+  "subMetas": {
+    "28a79": {
+      "importer": "gltf-mesh",
+      "uuid": "d2e133eb-ba2e-4839-bd53-cc56be9d31a5@28a79",
+      "displayName": "",
+      "id": "28a79",
+      "name": "SM_Proj_Cannonball.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 120
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "92f53": {
+      "importer": "gltf-material",
+      "uuid": "d2e133eb-ba2e-4839-bd53-cc56be9d31a5@92f53",
+      "displayName": "",
+      "id": "92f53",
+      "name": "TD_iron.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "19d19": {
+      "importer": "gltf-scene",
+      "uuid": "d2e133eb-ba2e-4839-bd53-cc56be9d31a5@19d19",
+      "displayName": "",
+      "id": "19d19",
+      "name": "SM_Proj_Cannonball.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "d2e133eb-ba2e-4839-bd53-cc56be9d31a5@28a79"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "d2e133eb-ba2e-4839-bd53-cc56be9d31a5@92f53"
+      ],
+      "scenes": [
+        "d2e133eb-ba2e-4839-bd53-cc56be9d31a5@19d19"
+      ]
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "680fba80-4f2d-400c-9800-ea2fa326c2d8",
+  "files": [],
+  "subMetas": {
+    "68409": {
+      "importer": "gltf-scene",
+      "uuid": "680fba80-4f2d-400c-9800-ea2fa326c2d8@68409",
+      "displayName": "",
+      "id": "68409",
+      "name": "SM_Tile_Path_Corner.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d5a34": {
+      "importer": "gltf-mesh",
+      "uuid": "680fba80-4f2d-400c-9800-ea2fa326c2d8@d5a34",
+      "displayName": "",
+      "id": "d5a34",
+      "name": "SM_Tile_Path_Corner.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 228
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "96e5f": {
+      "importer": "gltf-material",
+      "uuid": "680fba80-4f2d-400c-9800-ea2fa326c2d8@96e5f",
+      "displayName": "",
+      "id": "96e5f",
+      "name": "TD_dirt.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ca627": {
+      "importer": "gltf-material",
+      "uuid": "680fba80-4f2d-400c-9800-ea2fa326c2d8@ca627",
+      "displayName": "",
+      "id": "ca627",
+      "name": "TD_dirt_dark.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "fa72f": {
+      "importer": "gltf-material",
+      "uuid": "680fba80-4f2d-400c-9800-ea2fa326c2d8@fa72f",
+      "displayName": "",
+      "id": "fa72f",
+      "name": "TD_grass.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9474f": {
+      "importer": "gltf-material",
+      "uuid": "680fba80-4f2d-400c-9800-ea2fa326c2d8@9474f",
+      "displayName": "",
+      "id": "9474f",
+      "name": "TD_grass_dark.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "321a4": {
+      "importer": "gltf-material",
+      "uuid": "680fba80-4f2d-400c-9800-ea2fa326c2d8@321a4",
+      "displayName": "",
+      "id": "321a4",
+      "name": "TD_path.material",
+      "userData": {
+        "gltfIndex": 4
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c255b": {
+      "importer": "gltf-material",
+      "uuid": "680fba80-4f2d-400c-9800-ea2fa326c2d8@c255b",
+      "displayName": "",
+      "id": "c255b",
+      "name": "TD_stone.material",
+      "userData": {
+        "gltfIndex": 5
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "680fba80-4f2d-400c-9800-ea2fa326c2d8@d5a34"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "680fba80-4f2d-400c-9800-ea2fa326c2d8@96e5f",
+        "680fba80-4f2d-400c-9800-ea2fa326c2d8@ca627",
+        "680fba80-4f2d-400c-9800-ea2fa326c2d8@fa72f",
+        "680fba80-4f2d-400c-9800-ea2fa326c2d8@9474f",
+        "680fba80-4f2d-400c-9800-ea2fa326c2d8@321a4",
+        "680fba80-4f2d-400c-9800-ea2fa326c2d8@c255b"
+      ],
+      "scenes": [
+        "680fba80-4f2d-400c-9800-ea2fa326c2d8@68409"
+      ]
+    }
+  }
+}

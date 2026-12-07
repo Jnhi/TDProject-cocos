@@ -1,0 +1,93 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "dc195bc2-333c-4614-ad26-6c24dab62528",
+  "files": [],
+  "subMetas": {
+    "3d4f7": {
+      "importer": "gltf-mesh",
+      "uuid": "dc195bc2-333c-4614-ad26-6c24dab62528@3d4f7",
+      "displayName": "",
+      "id": "3d4f7",
+      "name": "SM_Proj_Magic_Orb.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 70
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "988a1": {
+      "importer": "gltf-material",
+      "uuid": "dc195bc2-333c-4614-ad26-6c24dab62528@988a1",
+      "displayName": "",
+      "id": "988a1",
+      "name": "TD_crystal.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "e3994": {
+      "importer": "gltf-scene",
+      "uuid": "dc195bc2-333c-4614-ad26-6c24dab62528@e3994",
+      "displayName": "",
+      "id": "e3994",
+      "name": "SM_Proj_Magic_Orb.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "dc195bc2-333c-4614-ad26-6c24dab62528@3d4f7"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "dc195bc2-333c-4614-ad26-6c24dab62528@988a1"
+      ],
+      "scenes": [
+        "dc195bc2-333c-4614-ad26-6c24dab62528@e3994"
+      ]
+    }
+  }
+}

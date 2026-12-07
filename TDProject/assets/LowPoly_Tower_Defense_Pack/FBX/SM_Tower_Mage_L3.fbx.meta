@@ -1,0 +1,258 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "08f58c16-46ae-4532-b633-6bd2ff7b9ba2",
+  "files": [
+    "__original-animation-0.bin"
+  ],
+  "subMetas": {
+    "26743": {
+      "importer": "gltf-mesh",
+      "uuid": "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@26743",
+      "displayName": "",
+      "id": "26743",
+      "name": "SM_Tower_Mage_L3_Crystal.mesh",
+      "userData": {
+        "gltfIndex": 1,
+        "triangleCount": 64
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "79588": {
+      "importer": "gltf-mesh",
+      "uuid": "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@79588",
+      "displayName": "",
+      "id": "79588",
+      "name": "SM_Tower_Mage_L3.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 456
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cbc2b": {
+      "importer": "gltf-animation",
+      "uuid": "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@cbc2b",
+      "displayName": "",
+      "id": "cbc2b",
+      "name": "Scene.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 3
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "4e744": {
+      "importer": "gltf-material",
+      "uuid": "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@4e744",
+      "displayName": "",
+      "id": "4e744",
+      "name": "TD_stone_dark.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0dae4": {
+      "importer": "gltf-material",
+      "uuid": "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@0dae4",
+      "displayName": "",
+      "id": "0dae4",
+      "name": "TD_stone_light.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7dc30": {
+      "importer": "gltf-material",
+      "uuid": "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@7dc30",
+      "displayName": "",
+      "id": "7dc30",
+      "name": "TD_gold.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "059cc": {
+      "importer": "gltf-material",
+      "uuid": "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@059cc",
+      "displayName": "",
+      "id": "059cc",
+      "name": "TD_roof_purple.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9bb4": {
+      "importer": "gltf-material",
+      "uuid": "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@f9bb4",
+      "displayName": "",
+      "id": "f9bb4",
+      "name": "TD_wood_dark.material",
+      "userData": {
+        "gltfIndex": 4
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "988a1": {
+      "importer": "gltf-material",
+      "uuid": "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@988a1",
+      "displayName": "",
+      "id": "988a1",
+      "name": "TD_crystal.material",
+      "userData": {
+        "gltfIndex": 5
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c255b": {
+      "importer": "gltf-material",
+      "uuid": "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@c255b",
+      "displayName": "",
+      "id": "c255b",
+      "name": "TD_stone.material",
+      "userData": {
+        "gltfIndex": 6
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d3be4": {
+      "importer": "gltf-scene",
+      "uuid": "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@d3be4",
+      "displayName": "",
+      "id": "d3be4",
+      "name": "SM_Tower_Mage_L3.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "animationImportSettings": [
+      {
+        "name": "Scene",
+        "duration": 3,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Scene",
+            "from": 0,
+            "to": 3,
+            "wrapMode": 2,
+            "previousId": "cbc2b"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@79588",
+        "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@26743"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@4e744",
+        "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@0dae4",
+        "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@7dc30",
+        "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@059cc",
+        "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@f9bb4",
+        "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@988a1",
+        "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@c255b"
+      ],
+      "scenes": [
+        "08f58c16-46ae-4532-b633-6bd2ff7b9ba2@d3be4"
+      ]
+    }
+  }
+}

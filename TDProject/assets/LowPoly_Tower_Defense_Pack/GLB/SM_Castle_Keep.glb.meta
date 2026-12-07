@@ -1,0 +1,229 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "508dd36e-6aaa-42ec-87bb-d277ce38a93e",
+  "files": [],
+  "subMetas": {
+    "4cd71": {
+      "importer": "gltf-mesh",
+      "uuid": "508dd36e-6aaa-42ec-87bb-d277ce38a93e@4cd71",
+      "displayName": "",
+      "id": "4cd71",
+      "name": "SM_Castle_Keep.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 669
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4e744": {
+      "importer": "gltf-material",
+      "uuid": "508dd36e-6aaa-42ec-87bb-d277ce38a93e@4e744",
+      "displayName": "",
+      "id": "4e744",
+      "name": "TD_stone_dark.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c255b": {
+      "importer": "gltf-material",
+      "uuid": "508dd36e-6aaa-42ec-87bb-d277ce38a93e@c255b",
+      "displayName": "",
+      "id": "c255b",
+      "name": "TD_stone.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9bb4": {
+      "importer": "gltf-material",
+      "uuid": "508dd36e-6aaa-42ec-87bb-d277ce38a93e@f9bb4",
+      "displayName": "",
+      "id": "f9bb4",
+      "name": "TD_wood_dark.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "92f53": {
+      "importer": "gltf-material",
+      "uuid": "508dd36e-6aaa-42ec-87bb-d277ce38a93e@92f53",
+      "displayName": "",
+      "id": "92f53",
+      "name": "TD_iron.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5f6b3": {
+      "importer": "gltf-material",
+      "uuid": "508dd36e-6aaa-42ec-87bb-d277ce38a93e@5f6b3",
+      "displayName": "",
+      "id": "5f6b3",
+      "name": "TD_black.material",
+      "userData": {
+        "gltfIndex": 4
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0dae4": {
+      "importer": "gltf-material",
+      "uuid": "508dd36e-6aaa-42ec-87bb-d277ce38a93e@0dae4",
+      "displayName": "",
+      "id": "0dae4",
+      "name": "TD_stone_light.material",
+      "userData": {
+        "gltfIndex": 5
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0176b": {
+      "importer": "gltf-material",
+      "uuid": "508dd36e-6aaa-42ec-87bb-d277ce38a93e@0176b",
+      "displayName": "",
+      "id": "0176b",
+      "name": "TD_roof_blue.material",
+      "userData": {
+        "gltfIndex": 6
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7a07d": {
+      "importer": "gltf-material",
+      "uuid": "508dd36e-6aaa-42ec-87bb-d277ce38a93e@7a07d",
+      "displayName": "",
+      "id": "7a07d",
+      "name": "TD_cloth_blue.material",
+      "userData": {
+        "gltfIndex": 7
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7dc30": {
+      "importer": "gltf-material",
+      "uuid": "508dd36e-6aaa-42ec-87bb-d277ce38a93e@7dc30",
+      "displayName": "",
+      "id": "7dc30",
+      "name": "TD_gold.material",
+      "userData": {
+        "gltfIndex": 8
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a7a33": {
+      "importer": "gltf-scene",
+      "uuid": "508dd36e-6aaa-42ec-87bb-d277ce38a93e@a7a33",
+      "displayName": "",
+      "id": "a7a33",
+      "name": "SM_Castle_Keep.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "508dd36e-6aaa-42ec-87bb-d277ce38a93e@4cd71"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "508dd36e-6aaa-42ec-87bb-d277ce38a93e@4e744",
+        "508dd36e-6aaa-42ec-87bb-d277ce38a93e@c255b",
+        "508dd36e-6aaa-42ec-87bb-d277ce38a93e@f9bb4",
+        "508dd36e-6aaa-42ec-87bb-d277ce38a93e@92f53",
+        "508dd36e-6aaa-42ec-87bb-d277ce38a93e@5f6b3",
+        "508dd36e-6aaa-42ec-87bb-d277ce38a93e@0dae4",
+        "508dd36e-6aaa-42ec-87bb-d277ce38a93e@0176b",
+        "508dd36e-6aaa-42ec-87bb-d277ce38a93e@7a07d",
+        "508dd36e-6aaa-42ec-87bb-d277ce38a93e@7dc30"
+      ],
+      "scenes": [
+        "508dd36e-6aaa-42ec-87bb-d277ce38a93e@a7a33"
+      ]
+    }
+  }
+}

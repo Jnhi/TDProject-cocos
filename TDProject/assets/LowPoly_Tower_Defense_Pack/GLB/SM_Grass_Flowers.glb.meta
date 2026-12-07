@@ -1,0 +1,178 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce",
+  "files": [],
+  "subMetas": {
+    "93629": {
+      "importer": "gltf-material",
+      "uuid": "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@93629",
+      "displayName": "",
+      "id": "93629",
+      "name": "TD_wood_light.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "681c0": {
+      "importer": "gltf-mesh",
+      "uuid": "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@681c0",
+      "displayName": "",
+      "id": "681c0",
+      "name": "SM_Grass_Flowers.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 196
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9474f": {
+      "importer": "gltf-material",
+      "uuid": "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@9474f",
+      "displayName": "",
+      "id": "9474f",
+      "name": "TD_grass_dark.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "fa72f": {
+      "importer": "gltf-material",
+      "uuid": "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@fa72f",
+      "displayName": "",
+      "id": "fa72f",
+      "name": "TD_grass.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0e445": {
+      "importer": "gltf-material",
+      "uuid": "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@0e445",
+      "displayName": "",
+      "id": "0e445",
+      "name": "TD_flower_y.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ce5fa": {
+      "importer": "gltf-material",
+      "uuid": "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@ce5fa",
+      "displayName": "",
+      "id": "ce5fa",
+      "name": "TD_flower_p.material",
+      "userData": {
+        "gltfIndex": 4
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "2e138": {
+      "importer": "gltf-material",
+      "uuid": "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@2e138",
+      "displayName": "",
+      "id": "2e138",
+      "name": "TD_white.material",
+      "userData": {
+        "gltfIndex": 5
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5380a": {
+      "importer": "gltf-scene",
+      "uuid": "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@5380a",
+      "displayName": "",
+      "id": "5380a",
+      "name": "SM_Grass_Flowers.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@681c0"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@9474f",
+        "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@fa72f",
+        "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@0e445",
+        "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@93629",
+        "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@ce5fa",
+        "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@2e138"
+      ],
+      "scenes": [
+        "c9bda1c2-7255-4a4f-ac9c-68e0abff0bce@5380a"
+      ]
+    }
+  }
+}

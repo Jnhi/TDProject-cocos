@@ -1,0 +1,344 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d",
+  "files": [
+    "__original-animation-0.bin",
+    "__original-animation-1.bin"
+  ],
+  "subMetas": {
+    "93629": {
+      "importer": "gltf-material",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@93629",
+      "displayName": "",
+      "id": "93629",
+      "name": "TD_wood_light.material",
+      "userData": {
+        "gltfIndex": 6
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "2749c": {
+      "importer": "gltf-mesh",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@2749c",
+      "displayName": "",
+      "id": "2749c",
+      "name": "SM_Tower_Archer_L1_Archer.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 188
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8a677": {
+      "importer": "gltf-mesh",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@8a677",
+      "displayName": "",
+      "id": "8a677",
+      "name": "SM_Tower_Archer_L1.mesh",
+      "userData": {
+        "gltfIndex": 1,
+        "triangleCount": 385
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c2696": {
+      "importer": "gltf-animation",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@c2696",
+      "displayName": "",
+      "id": "c2696",
+      "name": "Idle.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 1.3666666746139526
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "2cd1c": {
+      "importer": "gltf-animation",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@2cd1c",
+      "displayName": "",
+      "id": "2cd1c",
+      "name": "Attack.animation",
+      "userData": {
+        "gltfIndex": 1,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 2.5
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "69eda": {
+      "importer": "gltf-material",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@69eda",
+      "displayName": "",
+      "id": "69eda",
+      "name": "TD_leather.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cd070": {
+      "importer": "gltf-material",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@cd070",
+      "displayName": "",
+      "id": "cd070",
+      "name": "TD_cloth_green.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "d60a0": {
+      "importer": "gltf-material",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@d60a0",
+      "displayName": "",
+      "id": "d60a0",
+      "name": "TD_skin.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5f6b3": {
+      "importer": "gltf-material",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@5f6b3",
+      "displayName": "",
+      "id": "5f6b3",
+      "name": "TD_black.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9bb4": {
+      "importer": "gltf-material",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@f9bb4",
+      "displayName": "",
+      "id": "f9bb4",
+      "name": "TD_wood_dark.material",
+      "userData": {
+        "gltfIndex": 4
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "2e138": {
+      "importer": "gltf-material",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@2e138",
+      "displayName": "",
+      "id": "2e138",
+      "name": "TD_white.material",
+      "userData": {
+        "gltfIndex": 5
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c255b": {
+      "importer": "gltf-material",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@c255b",
+      "displayName": "",
+      "id": "c255b",
+      "name": "TD_stone.material",
+      "userData": {
+        "gltfIndex": 7
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5ecc3": {
+      "importer": "gltf-material",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@5ecc3",
+      "displayName": "",
+      "id": "5ecc3",
+      "name": "TD_wood.material",
+      "userData": {
+        "gltfIndex": 8
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "72ace": {
+      "importer": "gltf-material",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@72ace",
+      "displayName": "",
+      "id": "72ace",
+      "name": "TD_cloth_red.material",
+      "userData": {
+        "gltfIndex": 9
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "bbda7": {
+      "importer": "gltf-scene",
+      "uuid": "5f512820-a049-48e0-ace4-2c5e5035e92d@bbda7",
+      "displayName": "",
+      "id": "bbda7",
+      "name": "SM_Tower_Archer_L1.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "animationImportSettings": [
+      {
+        "name": "Idle",
+        "duration": 1.3666666746139526,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Idle",
+            "from": 0,
+            "to": 1.3666666746139526,
+            "wrapMode": 2,
+            "previousId": "c2696"
+          }
+        ]
+      },
+      {
+        "name": "Attack",
+        "duration": 2.5,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Attack",
+            "from": 0,
+            "to": 2.5,
+            "wrapMode": 2,
+            "previousId": "2cd1c"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "5f512820-a049-48e0-ace4-2c5e5035e92d@2749c",
+        "5f512820-a049-48e0-ace4-2c5e5035e92d@8a677"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "5f512820-a049-48e0-ace4-2c5e5035e92d@69eda",
+        "5f512820-a049-48e0-ace4-2c5e5035e92d@cd070",
+        "5f512820-a049-48e0-ace4-2c5e5035e92d@d60a0",
+        "5f512820-a049-48e0-ace4-2c5e5035e92d@5f6b3",
+        "5f512820-a049-48e0-ace4-2c5e5035e92d@f9bb4",
+        "5f512820-a049-48e0-ace4-2c5e5035e92d@2e138",
+        "5f512820-a049-48e0-ace4-2c5e5035e92d@93629",
+        "5f512820-a049-48e0-ace4-2c5e5035e92d@c255b",
+        "5f512820-a049-48e0-ace4-2c5e5035e92d@5ecc3",
+        "5f512820-a049-48e0-ace4-2c5e5035e92d@72ace"
+      ],
+      "scenes": [
+        "5f512820-a049-48e0-ace4-2c5e5035e92d@bbda7"
+      ]
+    }
+  }
+}

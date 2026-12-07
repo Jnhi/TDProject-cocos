@@ -1,0 +1,93 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "0d1f0847-0b7e-4b57-b848-6068c53b5597",
+  "files": [],
+  "subMetas": {
+    "1762d": {
+      "importer": "gltf-mesh",
+      "uuid": "0d1f0847-0b7e-4b57-b848-6068c53b5597@1762d",
+      "displayName": "",
+      "id": "1762d",
+      "name": "SM_Proj_Ice_Shard.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 78
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "65e2c": {
+      "importer": "gltf-material",
+      "uuid": "0d1f0847-0b7e-4b57-b848-6068c53b5597@65e2c",
+      "displayName": "",
+      "id": "65e2c",
+      "name": "TD_ice.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f571b": {
+      "importer": "gltf-scene",
+      "uuid": "0d1f0847-0b7e-4b57-b848-6068c53b5597@f571b",
+      "displayName": "",
+      "id": "f571b",
+      "name": "SM_Proj_Ice_Shard.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "0d1f0847-0b7e-4b57-b848-6068c53b5597@1762d"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "0d1f0847-0b7e-4b57-b848-6068c53b5597@65e2c"
+      ],
+      "scenes": [
+        "0d1f0847-0b7e-4b57-b848-6068c53b5597@f571b"
+      ]
+    }
+  }
+}

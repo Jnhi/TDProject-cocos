@@ -1,0 +1,19 @@
+﻿LOW POLY TOWER DEFENSE PACK - LICENSE
+
+You MAY:
+- Use the models in unlimited personal and commercial projects
+  (games, apps, videos, renders, prototypes, game jams).
+- Modify, recolor and combine the models in your projects.
+- Ship the models inside a compiled/finished product.
+
+You may NOT:
+- Resell, sublicense or redistribute the models (original or modified)
+  as standalone assets or as part of another asset pack.
+- Upload the models to any asset store, marketplace or free model site.
+- Claim the models as your own original work.
+- Use the models to train AI or machine learning models.
+
+Credit is not required, but appreciated.
+
+The models are provided "as is", without warranty of any kind.
+

@@ -1,0 +1,242 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b",
+  "files": [
+    "__original-animation-0.bin",
+    "__original-animation-1.bin"
+  ],
+  "subMetas": {
+    "2a4ed": {
+      "importer": "gltf-mesh",
+      "uuid": "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@2a4ed",
+      "displayName": "",
+      "id": "2a4ed",
+      "name": "SM_Tower_Frost_L1_Crystals.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 130
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c1d93": {
+      "importer": "gltf-mesh",
+      "uuid": "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@c1d93",
+      "displayName": "",
+      "id": "c1d93",
+      "name": "SM_Tower_Frost_L1.mesh",
+      "userData": {
+        "gltfIndex": 1,
+        "triangleCount": 96
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c2696": {
+      "importer": "gltf-animation",
+      "uuid": "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@c2696",
+      "displayName": "",
+      "id": "c2696",
+      "name": "Idle.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 2.0333333015441895
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "2cd1c": {
+      "importer": "gltf-animation",
+      "uuid": "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@2cd1c",
+      "displayName": "",
+      "id": "2cd1c",
+      "name": "Attack.animation",
+      "userData": {
+        "gltfIndex": 1,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 3.0333333015441895
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "65e2c": {
+      "importer": "gltf-material",
+      "uuid": "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@65e2c",
+      "displayName": "",
+      "id": "65e2c",
+      "name": "TD_ice.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4e744": {
+      "importer": "gltf-material",
+      "uuid": "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@4e744",
+      "displayName": "",
+      "id": "4e744",
+      "name": "TD_stone_dark.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "0dae4": {
+      "importer": "gltf-material",
+      "uuid": "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@0dae4",
+      "displayName": "",
+      "id": "0dae4",
+      "name": "TD_stone_light.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a5a72": {
+      "importer": "gltf-material",
+      "uuid": "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@a5a72",
+      "displayName": "",
+      "id": "a5a72",
+      "name": "TD_snow.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c1974": {
+      "importer": "gltf-scene",
+      "uuid": "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@c1974",
+      "displayName": "",
+      "id": "c1974",
+      "name": "SM_Tower_Frost_L1.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "animationImportSettings": [
+      {
+        "name": "Idle",
+        "duration": 2.0333333015441895,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Idle",
+            "from": 0,
+            "to": 2.0333333015441895,
+            "wrapMode": 2,
+            "previousId": "c2696"
+          }
+        ]
+      },
+      {
+        "name": "Attack",
+        "duration": 3.0333333015441895,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Attack",
+            "from": 0,
+            "to": 3.0333333015441895,
+            "wrapMode": 2,
+            "previousId": "2cd1c"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@2a4ed",
+        "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@c1d93"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@65e2c",
+        "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@4e744",
+        "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@0dae4",
+        "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@a5a72"
+      ],
+      "scenes": [
+        "fbc0fe74-bc21-485c-a12f-89a8e0a5b93b@c1974"
+      ]
+    }
+  }
+}

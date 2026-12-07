@@ -1,0 +1,147 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "243d6294-fd25-40a1-8495-3431da1c7f22",
+  "files": [],
+  "subMetas": {
+    "66321": {
+      "importer": "gltf-scene",
+      "uuid": "243d6294-fd25-40a1-8495-3431da1c7f22@66321",
+      "displayName": "",
+      "id": "66321",
+      "name": "SM_Tile_Grass.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5c6ec": {
+      "importer": "gltf-mesh",
+      "uuid": "243d6294-fd25-40a1-8495-3431da1c7f22@5c6ec",
+      "displayName": "",
+      "id": "5c6ec",
+      "name": "SM_Tile_Grass.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 192
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "96e5f": {
+      "importer": "gltf-material",
+      "uuid": "243d6294-fd25-40a1-8495-3431da1c7f22@96e5f",
+      "displayName": "",
+      "id": "96e5f",
+      "name": "TD_dirt.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "ca627": {
+      "importer": "gltf-material",
+      "uuid": "243d6294-fd25-40a1-8495-3431da1c7f22@ca627",
+      "displayName": "",
+      "id": "ca627",
+      "name": "TD_dirt_dark.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "fa72f": {
+      "importer": "gltf-material",
+      "uuid": "243d6294-fd25-40a1-8495-3431da1c7f22@fa72f",
+      "displayName": "",
+      "id": "fa72f",
+      "name": "TD_grass.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9474f": {
+      "importer": "gltf-material",
+      "uuid": "243d6294-fd25-40a1-8495-3431da1c7f22@9474f",
+      "displayName": "",
+      "id": "9474f",
+      "name": "TD_grass_dark.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "243d6294-fd25-40a1-8495-3431da1c7f22@5c6ec"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "243d6294-fd25-40a1-8495-3431da1c7f22@96e5f",
+        "243d6294-fd25-40a1-8495-3431da1c7f22@ca627",
+        "243d6294-fd25-40a1-8495-3431da1c7f22@fa72f",
+        "243d6294-fd25-40a1-8495-3431da1c7f22@9474f"
+      ],
+      "scenes": [
+        "243d6294-fd25-40a1-8495-3431da1c7f22@66321"
+      ]
+    }
+  }
+}

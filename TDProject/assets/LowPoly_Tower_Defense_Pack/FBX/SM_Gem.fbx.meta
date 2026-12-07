@@ -1,0 +1,96 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "d4511fcb-c8c0-4692-93d5-0ac319f9a9cb",
+  "files": [],
+  "subMetas": {
+    "9c680": {
+      "importer": "gltf-mesh",
+      "uuid": "d4511fcb-c8c0-4692-93d5-0ac319f9a9cb@9c680",
+      "displayName": "",
+      "id": "9c680",
+      "name": "SM_Gem.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 42
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7c769": {
+      "importer": "gltf-material",
+      "uuid": "d4511fcb-c8c0-4692-93d5-0ac319f9a9cb@7c769",
+      "displayName": "",
+      "id": "7c769",
+      "name": "TD_ruby.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "69a2f": {
+      "importer": "gltf-scene",
+      "uuid": "d4511fcb-c8c0-4692-93d5-0ac319f9a9cb@69a2f",
+      "displayName": "",
+      "id": "69a2f",
+      "name": "SM_Gem.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "d4511fcb-c8c0-4692-93d5-0ac319f9a9cb@9c680"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "d4511fcb-c8c0-4692-93d5-0ac319f9a9cb@7c769"
+      ],
+      "scenes": [
+        "d4511fcb-c8c0-4692-93d5-0ac319f9a9cb@69a2f"
+      ]
+    }
+  }
+}

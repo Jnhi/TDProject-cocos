@@ -1,0 +1,93 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "dc08f473-4e52-479a-a720-234cf8bf1218",
+  "files": [],
+  "subMetas": {
+    "9c680": {
+      "importer": "gltf-mesh",
+      "uuid": "dc08f473-4e52-479a-a720-234cf8bf1218@9c680",
+      "displayName": "",
+      "id": "9c680",
+      "name": "SM_Gem.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 42
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "7c769": {
+      "importer": "gltf-material",
+      "uuid": "dc08f473-4e52-479a-a720-234cf8bf1218@7c769",
+      "displayName": "",
+      "id": "7c769",
+      "name": "TD_ruby.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "69a2f": {
+      "importer": "gltf-scene",
+      "uuid": "dc08f473-4e52-479a-a720-234cf8bf1218@69a2f",
+      "displayName": "",
+      "id": "69a2f",
+      "name": "SM_Gem.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "dc08f473-4e52-479a-a720-234cf8bf1218@9c680"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "dc08f473-4e52-479a-a720-234cf8bf1218@7c769"
+      ],
+      "scenes": [
+        "dc08f473-4e52-479a-a720-234cf8bf1218@69a2f"
+      ]
+    }
+  }
+}

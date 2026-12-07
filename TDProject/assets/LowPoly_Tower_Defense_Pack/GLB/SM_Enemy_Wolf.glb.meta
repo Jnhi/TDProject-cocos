@@ -1,0 +1,451 @@
+{
+  "ver": "2.3.14",
+  "importer": "gltf",
+  "imported": true,
+  "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a",
+  "files": [
+    "__original-animation-0.bin",
+    "__original-animation-1.bin",
+    "__original-animation-2.bin",
+    "__original-animation-3.bin",
+    "__original-animation-4.bin"
+  ],
+  "subMetas": {
+    "57146": {
+      "importer": "gltf-animation",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@57146",
+      "displayName": "",
+      "id": "57146",
+      "name": "Walk.animation",
+      "userData": {
+        "gltfIndex": 1,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 2.7666666507720947
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "510e9": {
+      "importer": "gltf-mesh",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@510e9",
+      "displayName": "",
+      "id": "510e9",
+      "name": "SM_Enemy_Wolf_Head.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 84
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "84ae4": {
+      "importer": "gltf-mesh",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@84ae4",
+      "displayName": "",
+      "id": "84ae4",
+      "name": "SM_Enemy_Wolf_Leg_BL.mesh",
+      "userData": {
+        "gltfIndex": 1,
+        "triangleCount": 24
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a788c": {
+      "importer": "gltf-mesh",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@a788c",
+      "displayName": "",
+      "id": "a788c",
+      "name": "SM_Enemy_Wolf_Leg_BR.mesh",
+      "userData": {
+        "gltfIndex": 2,
+        "triangleCount": 24
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "cb188": {
+      "importer": "gltf-mesh",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@cb188",
+      "displayName": "",
+      "id": "cb188",
+      "name": "SM_Enemy_Wolf_Leg_FL.mesh",
+      "userData": {
+        "gltfIndex": 3,
+        "triangleCount": 24
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "9c091": {
+      "importer": "gltf-mesh",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@9c091",
+      "displayName": "",
+      "id": "9c091",
+      "name": "SM_Enemy_Wolf_Leg_FR.mesh",
+      "userData": {
+        "gltfIndex": 4,
+        "triangleCount": 24
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "583b9": {
+      "importer": "gltf-mesh",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@583b9",
+      "displayName": "",
+      "id": "583b9",
+      "name": "SM_Enemy_Wolf_Tail.mesh",
+      "userData": {
+        "gltfIndex": 5,
+        "triangleCount": 12
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "8c093": {
+      "importer": "gltf-mesh",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@8c093",
+      "displayName": "",
+      "id": "8c093",
+      "name": "SM_Enemy_Wolf_Body.mesh",
+      "userData": {
+        "gltfIndex": 6,
+        "triangleCount": 24
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "c2696": {
+      "importer": "gltf-animation",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@c2696",
+      "displayName": "",
+      "id": "c2696",
+      "name": "Idle.animation",
+      "userData": {
+        "gltfIndex": 0,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 1.3666666746139526
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "2cd1c": {
+      "importer": "gltf-animation",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@2cd1c",
+      "displayName": "",
+      "id": "2cd1c",
+      "name": "Attack.animation",
+      "userData": {
+        "gltfIndex": 2,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 3.8333332538604736
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "6c2ab": {
+      "importer": "gltf-animation",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@6c2ab",
+      "displayName": "",
+      "id": "6c2ab",
+      "name": "Hit.animation",
+      "userData": {
+        "gltfIndex": 3,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 4.433333396911621
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "ca7e4": {
+      "importer": "gltf-animation",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@ca7e4",
+      "displayName": "",
+      "id": "ca7e4",
+      "name": "Death.animation",
+      "userData": {
+        "gltfIndex": 4,
+        "wrapMode": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 5.699999809265137
+        },
+        "events": []
+      },
+      "ver": "1.0.18",
+      "imported": true,
+      "files": [
+        ".bin"
+      ],
+      "subMetas": {}
+    },
+    "20dbc": {
+      "importer": "gltf-material",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@20dbc",
+      "displayName": "",
+      "id": "20dbc",
+      "name": "TD_wolf.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "5f6b3": {
+      "importer": "gltf-material",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@5f6b3",
+      "displayName": "",
+      "id": "5f6b3",
+      "name": "TD_black.material",
+      "userData": {
+        "gltfIndex": 1
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "a16b0": {
+      "importer": "gltf-material",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@a16b0",
+      "displayName": "",
+      "id": "a16b0",
+      "name": "TD_wolf_dark.material",
+      "userData": {
+        "gltfIndex": 2
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "4f78d": {
+      "importer": "gltf-material",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@4f78d",
+      "displayName": "",
+      "id": "4f78d",
+      "name": "TD_eye_yellow.material",
+      "userData": {
+        "gltfIndex": 3
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "b0f24": {
+      "importer": "gltf-scene",
+      "uuid": "7a48b2ef-f658-49b3-8df4-8033907f4b9a@b0f24",
+      "displayName": "",
+      "id": "b0f24",
+      "name": "SM_Enemy_Wolf.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "animationImportSettings": [
+      {
+        "name": "Idle",
+        "duration": 1.3666666746139526,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Idle",
+            "from": 0,
+            "to": 1.3666666746139526,
+            "wrapMode": 2,
+            "previousId": "c2696"
+          }
+        ]
+      },
+      {
+        "name": "Walk",
+        "duration": 2.7666666507720947,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Walk",
+            "from": 0,
+            "to": 2.7666666507720947,
+            "wrapMode": 2,
+            "previousId": "57146"
+          }
+        ]
+      },
+      {
+        "name": "Attack",
+        "duration": 3.8333332538604736,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Attack",
+            "from": 0,
+            "to": 3.8333332538604736,
+            "wrapMode": 2,
+            "previousId": "2cd1c"
+          }
+        ]
+      },
+      {
+        "name": "Hit",
+        "duration": 4.433333396911621,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Hit",
+            "from": 0,
+            "to": 4.433333396911621,
+            "wrapMode": 2,
+            "previousId": "6c2ab"
+          }
+        ]
+      },
+      {
+        "name": "Death",
+        "duration": 5.699999809265137,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "Death",
+            "from": 0,
+            "to": 5.699999809265137,
+            "wrapMode": 2,
+            "previousId": "ca7e4"
+          }
+        ]
+      }
+    ],
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "7a48b2ef-f658-49b3-8df4-8033907f4b9a@510e9",
+        "7a48b2ef-f658-49b3-8df4-8033907f4b9a@84ae4",
+        "7a48b2ef-f658-49b3-8df4-8033907f4b9a@a788c",
+        "7a48b2ef-f658-49b3-8df4-8033907f4b9a@cb188",
+        "7a48b2ef-f658-49b3-8df4-8033907f4b9a@9c091",
+        "7a48b2ef-f658-49b3-8df4-8033907f4b9a@583b9",
+        "7a48b2ef-f658-49b3-8df4-8033907f4b9a@8c093"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "7a48b2ef-f658-49b3-8df4-8033907f4b9a@20dbc",
+        "7a48b2ef-f658-49b3-8df4-8033907f4b9a@5f6b3",
+        "7a48b2ef-f658-49b3-8df4-8033907f4b9a@a16b0",
+        "7a48b2ef-f658-49b3-8df4-8033907f4b9a@4f78d"
+      ],
+      "scenes": [
+        "7a48b2ef-f658-49b3-8df4-8033907f4b9a@b0f24"
+      ]
+    }
+  }
+}

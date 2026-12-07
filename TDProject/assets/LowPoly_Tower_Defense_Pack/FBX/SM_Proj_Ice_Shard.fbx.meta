@@ -1,0 +1,96 @@
+{
+  "ver": "2.3.14",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "bfbcfacb-aa21-4cc6-9b6a-67e771f6a129",
+  "files": [],
+  "subMetas": {
+    "1762d": {
+      "importer": "gltf-mesh",
+      "uuid": "bfbcfacb-aa21-4cc6-9b6a-67e771f6a129@1762d",
+      "displayName": "",
+      "id": "1762d",
+      "name": "SM_Proj_Ice_Shard.mesh",
+      "userData": {
+        "gltfIndex": 0,
+        "triangleCount": 78
+      },
+      "ver": "1.1.1",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "65e2c": {
+      "importer": "gltf-material",
+      "uuid": "bfbcfacb-aa21-4cc6-9b6a-67e771f6a129@65e2c",
+      "displayName": "",
+      "id": "65e2c",
+      "name": "TD_ice.material",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f571b": {
+      "importer": "gltf-scene",
+      "uuid": "bfbcfacb-aa21-4cc6-9b6a-67e771f6a129@f571b",
+      "displayName": "",
+      "id": "f571b",
+      "name": "SM_Proj_Ice_Shard.prefab",
+      "userData": {
+        "gltfIndex": 0
+      },
+      "ver": "1.0.14",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "imageMetas": [],
+    "fbx": {
+      "smartMaterialEnabled": true
+    },
+    "lods": {
+      "enable": false,
+      "hasBuiltinLOD": false,
+      "options": [
+        {
+          "screenRatio": 0.25,
+          "faceCount": 1
+        },
+        {
+          "screenRatio": 0.125,
+          "faceCount": 0.25
+        },
+        {
+          "screenRatio": 0.01,
+          "faceCount": 0.1
+        }
+      ]
+    },
+    "assetFinder": {
+      "meshes": [
+        "bfbcfacb-aa21-4cc6-9b6a-67e771f6a129@1762d"
+      ],
+      "skeletons": [],
+      "textures": [],
+      "materials": [
+        "bfbcfacb-aa21-4cc6-9b6a-67e771f6a129@65e2c"
+      ],
+      "scenes": [
+        "bfbcfacb-aa21-4cc6-9b6a-67e771f6a129@f571b"
+      ]
+    }
+  }
+}
