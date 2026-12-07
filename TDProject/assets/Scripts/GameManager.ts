@@ -23,6 +23,7 @@ import { CameraController } from './CameraController';
 import { Enemy } from './Enemy';
 import { Tower } from './Tower';
 import {
+    COIN_DROP_CONFIG,
     ENEMY_CONFIGS,
     FORMATION_COLUMNS,
     FORMATION_LANE_SPACING,
@@ -36,6 +37,7 @@ import {
 import type { EnemyType, TowerConfig, TowerType } from './GameConfig';
 import { AssetLibrary } from './core/AssetLibrary';
 import type { BattleContext } from './core/BattleContext';
+import { CoinDropEffect } from './effects/CoinDropEffect';
 import { CombatSystem } from './systems/CombatSystem';
 import { WaveDirector } from './systems/WaveDirector';
 
@@ -55,6 +57,7 @@ interface ChooseItem {
 /** UI 节点路径（与场景严格对齐，编辑器改结构后同步更新）。 */
 const UI_PATHS = {
     // 顶部 HUD
+    uiCamera: 'UICanvas/Camera',
     coinLabel: 'UICanvas/TopPanel/Layout/txtCoin',
     hpLabel: 'UICanvas/TopPanel/Layout-001/txtHp',
     waveLabel: 'UICanvas/TopPanel/Layout-002/txtWave',
@@ -143,6 +146,7 @@ export class GameManager extends Component implements BattleContext {
     // ===================== 运行时资源缓存 =====================
     private readonly enemyPrefabs: Partial<Record<EnemyType, Prefab>> = {};
     private readonly towerPrefabs: Partial<Record<TowerType, Prefab>> = {};
+    private coinPrefab: Prefab | null = null;
 
     // ===================== 场景与建塔状态 =====================
     private readonly buildSpots: BuildSpot[] = [];
@@ -150,6 +154,8 @@ export class GameManager extends Component implements BattleContext {
     private path: Vec3[] = [];
     private enemyRoot: Node | null = null;
     private projectileRoot: Node | null = null;
+    private coinRoot: Node | null = null;
+    private coinEffect: CoinDropEffect | null = null;
     /** 预制体加载完成前不接收点击、不推进波次。 */
     private ready = false;
 
@@ -259,7 +265,7 @@ export class GameManager extends Component implements BattleContext {
         return true;
     }
 
-    /** 创建怪物与子弹的运行时父节点，保持场景层级整洁。 */
+    /** 创建怪物、子弹与金币特效的运行时父节点，保持场景层级整洁。 */
     private createRuntimeRoots(): void {
         const gameplayRoot = find(SCENE_PATHS.gameplayRoot);
 
@@ -268,6 +274,11 @@ export class GameManager extends Component implements BattleContext {
 
         this.projectileRoot = new Node('Projectiles');
         this.projectileRoot.parent = gameplayRoot;
+
+        this.coinRoot = new Node('CoinDrops');
+        this.coinRoot.parent = gameplayRoot;
+        this.coinEffect = this.coinRoot.addComponent(CoinDropEffect);
+        this.coinEffect.maxActiveCoins = COIN_DROP_CONFIG.maxActiveCoins;
     }
 
     /** 创建波次调度器，把回调接到本类的刷怪与 UI 逻辑上。 */
@@ -285,7 +296,7 @@ export class GameManager extends Component implements BattleContext {
 
     // ===================== 资源加载 =====================
 
-    /** 并行加载全部怪物、塔和子弹预制体。 */
+    /** 并行加载全部怪物、塔、子弹和金币预制体。 */
     private async loadGameAssets(): Promise<void> {
         try {
             const enemyEntries = (Object.keys(ENEMY_CONFIGS) as EnemyType[])
@@ -295,18 +306,21 @@ export class GameManager extends Component implements BattleContext {
             const projectileEntries = towerEntries
                 .map(([type]) => [type, TOWER_CONFIGS[type].projectilePath] as const);
 
-            const [enemyPrefabs, towerPrefabs, projectilePrefabs] = await Promise.all([
+            const [enemyPrefabs, towerPrefabs, projectilePrefabs, coinPrefab] = await Promise.all([
                 this.assets.loadPrefabEntries(enemyEntries),
                 this.assets.loadPrefabEntries(towerEntries),
                 this.assets.loadPrefabEntries(projectileEntries),
+                this.assets.loadPrefab(COIN_DROP_CONFIG.prefabPath),
             ]);
 
             Object.assign(this.enemyPrefabs, enemyPrefabs);
             Object.assign(this.towerPrefabs, towerPrefabs);
             this.combat.configure(this.projectileRoot, projectilePrefabs);
+            this.coinPrefab = coinPrefab;
+            this.coinEffect?.initialize(coinPrefab);
 
             this.ready = true;
-            log('[TowerDefense] 怪物、塔和子弹资源加载完成。');
+            log('[TowerDefense] 怪物、塔、子弹和金币资源加载完成。');
         } catch (loadError) {
             error(`[TowerDefense] 资源加载失败：${String(loadError)}`);
         }
@@ -378,6 +392,51 @@ export class GameManager extends Component implements BattleContext {
         this.combat.unregisterEnemy(enemy);
         this.coins += enemy.reward;
         this.updateUi();
+        this.playCoinDrop(enemy);
+    }
+
+    /** 击杀后在死亡点生成金币，并飞向 HUD 金币文本。 */
+    private playCoinDrop(enemy: Enemy): void {
+        if (!this.coinEffect || !this.coinPrefab) {
+            return;
+        }
+
+        const target = this.getCoinTarget();
+        if (!target) {
+            return;
+        }
+
+        const count = Math.min(
+            COIN_DROP_CONFIG.maxCoins,
+            Math.max(COIN_DROP_CONFIG.minCoins, Math.ceil(enemy.reward / COIN_DROP_CONFIG.rewardPerCoin)),
+        );
+        const start = enemy.node.worldPosition.clone();
+        start.y += Math.max(0.3, enemy.aimHeight);
+        this.coinEffect.play(start, target, count, COIN_DROP_CONFIG);
+    }
+
+    /**
+     * 把 UI 金币节点投影到主相机可渲染的世界坐标。
+     * UI 与主相机共用同一屏幕尺寸，先用 UI 相机取屏幕点，再用主相机反投影。
+     */
+    private getCoinTarget(): Vec3 | null {
+        if (!this.gameCamera || !this.coinLabel) {
+            return null;
+        }
+
+        const uiCamera = find(UI_PATHS.uiCamera)?.getComponent(Camera);
+        if (!uiCamera) {
+            return null;
+        }
+
+        const screen = uiCamera.worldToScreen(this.coinLabel.node.worldPosition, new Vec3());
+        const ray = this.gameCamera.screenPointToRay(screen.x, screen.y);
+        const distance = COIN_DROP_CONFIG.targetDistance;
+        return new Vec3(
+            ray.o.x + ray.d.x * distance,
+            ray.o.y + ray.d.y * distance,
+            ray.o.z + ray.d.z * distance,
+        );
     }
 
     public onEnemyEscaped(enemy: Enemy): void {

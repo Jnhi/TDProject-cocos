@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cocos-tdproject-5ef553": {
+      "type": "http",
+      "url": "http://127.0.0.1:26027/mcp/project/5ef5539b213a3b3c422f11f1/"
+    }
+  }
+}

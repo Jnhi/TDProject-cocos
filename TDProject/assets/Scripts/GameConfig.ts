@@ -46,6 +46,35 @@ export interface TowerConfig {
     attackAnimation: string;
 }
 
+/** 金币掉落飞UI特效配置。 */
+export interface CoinDropConfig {
+    /** resources 下金币预制体相对路径。 */
+    prefabPath: string;
+    /** 每次击杀生成的最少 / 最多金币数。 */
+    minCoins: number;
+    maxCoins: number;
+    /** 每枚金币代表的奖励额度，用于按奖励换算数量。 */
+    rewardPerCoin: number;
+    /** 掉落段时长与飞UI段时长（秒）。 */
+    dropDuration: number;
+    flyDuration: number;
+    /** 掉落弹起高度与落地高度。 */
+    dropHeight: number;
+    groundHeight: number;
+    /** 金币散落半径与逐枚延迟（秒）。 */
+    spread: number;
+    stagger: number;
+    /** UI 目标点在主相机射线上的距离，越近越靠前显示。 */
+    targetDistance: number;
+    /** 起始 / 飞到 HUD 时的缩放。 */
+    startScale: number;
+    endScale: number;
+    /** 旋转速度（度/秒）。 */
+    spinSpeed: number;
+    /** 同屏最多金币数。 */
+    maxActiveCoins: number;
+}
+
 /** 一波中的一批怪物。 */
 export interface WaveBatch {
     enemyType: EnemyType;
@@ -133,6 +162,25 @@ export const CAMERA_CONFIG = {
         minZ: 0,
         maxZ: 18,
     },
+};
+
+// ===================== 金币掉落特效 =====================
+export const COIN_DROP_CONFIG: CoinDropConfig = {
+    prefabPath: 'TowerFabs/Coin',
+    minCoins: 3,
+    maxCoins: 5,
+    rewardPerCoin: 8,
+    dropDuration: 0.38,
+    flyDuration: 0.78,
+    dropHeight: 0.65,
+    groundHeight: CAMERA_CONFIG.groundHeight,
+    spread: 0.45,
+    stagger: 0.05,
+    targetDistance: 5,
+    startScale: 0.45,
+    endScale: 0.08,
+    spinSpeed: 620,
+    maxActiveCoins: 80,
 };
 
 // ===================== 怪物数值 =====================
