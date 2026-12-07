@@ -1,0 +1,15 @@
+LICENSE - Pixel UI Kit
+Copyright (c) 2026 CrazyBurgerPacks
+
+You may:
+- use these sprites in any number of personal or commercial games and apps
+- edit, recolour, resize and combine them with your own art
+- credit is appreciated but not required
+
+You may not:
+- resell, redistribute or share the sprites themselves, as they are or modified,
+  as part of another asset pack, sprite collection, template or marketplace listing
+- claim the sprites as your own original artwork
+
+This pack contains content generated with AI assistance (procedural Python code
+written with an AI assistant).
