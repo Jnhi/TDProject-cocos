@@ -326,6 +326,10 @@ export class GameManager extends Component implements BattleContext {
         return this.combat.getEnemiesInRadius(position, radius);
     }
 
+    public getSeparationPush(self: Enemy, position: Vec3, radius: number, out: Vec3): Vec3 {
+        return this.combat.getSeparationPush(self, position, radius, out);
+    }
+
     public spawnProjectile(
         towerType: TowerType,
         config: TowerConfig,

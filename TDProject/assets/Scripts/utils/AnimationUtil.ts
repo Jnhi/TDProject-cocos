@@ -21,6 +21,7 @@ export function findAnimation(node: Node): Animation | null {
  * @param name        剪辑名称，例如 Walk / Death / Attack
  * @param wrapMode    循环方式（行走循环、死亡单次等）
  * @param fadeDuration 大于 0 时使用淡入切换，否则立即播放
+ * @param playbackSpeed 播放速度倍率（脚步动画随个体速度浮动）
  * @returns 剪辑时长；找不到对应剪辑时返回 0
  */
 export function playAnimation(
@@ -28,6 +29,7 @@ export function playAnimation(
     name: string,
     wrapMode: AnimationClip.WrapMode,
     fadeDuration = 0,
+    playbackSpeed = 1,
 ): number {
     if (!animation || !name) {
         return 0;
@@ -41,6 +43,7 @@ export function playAnimation(
 
     const state = animation.getState(clip.name) || animation.createState(clip, clip.name);
     state.wrapMode = wrapMode;
+    state.speed = playbackSpeed;
 
     if (fadeDuration > 0) {
         animation.crossFade(clip.name, fadeDuration);

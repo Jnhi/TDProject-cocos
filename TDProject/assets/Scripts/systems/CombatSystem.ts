@@ -1,6 +1,7 @@
 import { instantiate, Node, Prefab, Vec3 } from 'cc';
 import type { Enemy } from '../Enemy';
 import { Projectile } from '../Projectile';
+import { ENEMY_MOTION_CONFIG } from '../GameConfig';
 import type { TowerConfig, TowerType } from '../GameConfig';
 import type { BattleContext } from '../core/BattleContext';
 
@@ -82,6 +83,36 @@ export class CombatSystem {
             const deltaZ = enemyPosition.z - position.z;
             return deltaX * deltaX + deltaZ * deltaZ <= radiusSquared;
         });
+    }
+
+    /**
+     * 群体避让查询：汇总 radius 内其他存活怪物对 self 的推挤。
+     * 推力随距离衰减（越近推得越狠），返回世界坐标 XZ 向量。
+     * 怪物侧只取横向分量使用，纵向行进节奏不受影响。
+     */
+    public getSeparationPush(self: Enemy, position: Vec3, radius: number, out: Vec3): Vec3 {
+        out.set(0, 0, 0);
+        const radiusSquared = radius * radius;
+
+        for (const enemy of this.enemies) {
+            if (enemy === self || !enemy.isAlive) {
+                continue;
+            }
+            const other = enemy.node.worldPosition;
+            const deltaX = other.x - position.x;
+            const deltaZ = other.z - position.z;
+            const distanceSquared = deltaX * deltaX + deltaZ * deltaZ;
+            if (distanceSquared <= 0.000001 || distanceSquared >= radiusSquared) {
+                continue;
+            }
+
+            const distance = Math.sqrt(distanceSquared);
+            // 除以距离 = 归一化方向；乘 (1 - d/r) = 距离衰减权重。
+            const weight = (1 - distance / radius) / distance * ENEMY_MOTION_CONFIG.separationStrength;
+            out.x += deltaX * weight;
+            out.z += deltaZ * weight;
+        }
+        return out;
     }
 
     /** 生成一颗子弹，从塔口位置飞向目标。 */

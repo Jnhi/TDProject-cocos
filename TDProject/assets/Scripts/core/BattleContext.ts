@@ -23,6 +23,12 @@ export interface BattleContext {
     /** 获取圆形范围内的存活怪物（范围伤害用）。 */
     getEnemiesInRadius(position: Vec3, radius: number): Enemy[];
 
+    /**
+     * 计算群体避让推力：把周围怪物对 self 的推挤汇总成世界坐标 XZ 向量。
+     * out 参数由调用方传入以避免每帧分配。
+     */
+    getSeparationPush(self: Enemy, position: Vec3, radius: number, out: Vec3): Vec3;
+
     /** 从指定位置发射一颗塔对应的子弹。 */
     spawnProjectile(towerType: TowerType, config: TowerConfig, target: Enemy, position: Vec3): void;
 
