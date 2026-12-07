@@ -1,5 +1,6 @@
 import {
     _decorator,
+    Camera,
     Component,
     EventMouse,
     EventTouch,
@@ -15,26 +16,51 @@ import { CAMERA_CONFIG } from './GameConfig';
 
 const { ccclass } = _decorator;
 
+/**
+ * 相机控制器（视图层）。
+ *
+ * 交互约定：
+ * - 鼠标滚轮 / 双指捏合：缩放；
+ * - 放大后单指拖拽：平移视角（最远视角下不拖拽，避免画面跑出地图）；
+ * - 触摸 UI 时不响应相机操作；
+ * - 发生拖拽或捏合后，短时间内屏蔽建塔点击，防止误操作。
+ *
+ * 同时兼容透视相机和正交相机：正交相机通过修改 orthoHeight 实现缩放。
+ */
 @ccclass('CameraController')
 export class CameraController extends Component {
     private uiCanvas: Node | null = null;
+    private camera: Camera | null = null;
+    /** 正交相机的初始视野高度，作为最远视角基准。 */
+    private baseOrthoHeight = 0;
+    private isOrthographic = false;
+
     private readonly initialForward = new Vec3();
     private readonly focusPoint = new Vec3();
     private readonly cameraPosition = new Vec3();
     private readonly panRight = new Vec3();
     private readonly panForward = new Vec3();
     private readonly dragDelta = new Vec2();
+
+    /** 当前按下的触摸点，key 为触摸 ID。 */
     private readonly touchPositions = new Map<number, Vec2>();
     private currentDistance = CAMERA_CONFIG.maxDistance;
     private targetDistance = CAMERA_CONFIG.maxDistance;
     private previousPinchDistance = 0;
     private pinching = false;
+    /** 本次触摸序列是否已经产生过拖拽 / 捏合。 */
     private touchGesture = false;
     private touchMovement = 0;
+    /** 该时间点之前屏蔽玩法点击（建塔）。 */
     private blockGameplayClickUntil = 0;
 
     protected onLoad(): void {
         this.uiCanvas = find('UICanvas');
+        this.camera = this.getComponent(Camera);
+
+        // 正交相机以初始 orthoHeight 作为最远视角基准，缩放时按距离比例调整。
+        this.baseOrthoHeight = this.camera ? this.camera.orthoHeight : 0;
+        this.isOrthographic = !!this.camera && this.camera.projection === Camera.ProjectionType.ORTHO;
         this.initialForward.set(this.node.forward).normalize();
 
         // 以当前相机射线与地面的交点作为缩放中心，保留现有场景构图。
@@ -61,6 +87,7 @@ export class CameraController extends Component {
     }
 
     protected update(deltaTime: number): void {
+        // 指数插值让缩放更顺滑，且不受帧率影响。
         const blend = 1 - Math.exp(-CAMERA_CONFIG.zoomSmoothness * deltaTime);
         this.currentDistance += (this.targetDistance - this.currentDistance) * blend;
         if (Math.abs(this.targetDistance - this.currentDistance) < 0.001) {
@@ -69,11 +96,17 @@ export class CameraController extends Component {
         this.updateCameraTransform();
     }
 
+    /**
+     * 玩法层（建塔）是否需要忽略本次点击。
+     * 相机正在拖拽 / 捏合，或刚结束手势时返回 true。
+     */
     public shouldBlockGameplayInput(): boolean {
         return this.pinching
             || (this.touchPositions.size > 0 && this.touchGesture)
             || Date.now() < this.blockGameplayClickUntil;
     }
+
+    // ===================== 输入事件 =====================
 
     private onMouseWheel(event: EventMouse): void {
         const scroll = event.getScrollY();
@@ -90,12 +123,14 @@ export class CameraController extends Component {
             return;
         }
 
+        // 新的触摸序列开始时重置手势标记。
         if (this.touchPositions.size === 0) {
             this.touchGesture = false;
             this.touchMovement = 0;
         }
         this.touchPositions.set(touchId, location);
 
+        // 第二根手指按下，进入捏合缩放。
         if (this.touchPositions.size === 2) {
             this.pinching = true;
             this.touchGesture = true;
@@ -117,7 +152,7 @@ export class CameraController extends Component {
         Vec2.subtract(this.dragDelta, location, previousPosition);
         this.touchPositions.set(touchId, location);
 
-        // 双指距离增大为放大，减小为缩小。
+        // 双指：根据两指距离变化缩放。
         if (this.touchPositions.size >= 2) {
             const pinchDistance = this.getPinchDistance();
             const pinchDelta = pinchDistance - this.previousPinchDistance;
@@ -129,6 +164,7 @@ export class CameraController extends Component {
             return;
         }
 
+        // 单指：移动超过阈值后才视为拖拽，避免轻点被误判。
         this.touchMovement += this.dragDelta.length();
         if (this.touchMovement < CAMERA_CONFIG.dragThreshold) {
             return;
@@ -152,6 +188,7 @@ export class CameraController extends Component {
         }
 
         if (this.touchPositions.size === 0) {
+            // 手势结束时短暂屏蔽建塔点击。
             if (this.touchGesture) {
                 this.blockGameplayClickUntil = Date.now() + CAMERA_CONFIG.clickSuppressionMs;
             }
@@ -163,6 +200,8 @@ export class CameraController extends Component {
         }
     }
 
+    // ===================== 缩放与平移 =====================
+
     private zoomBy(amount: number): void {
         this.targetDistance = Math.min(
             CAMERA_CONFIG.maxDistance,
@@ -170,6 +209,7 @@ export class CameraController extends Component {
         );
     }
 
+    /** 只有离开最远视角后才允许拖拽。 */
     private canDrag(): boolean {
         return this.targetDistance < CAMERA_CONFIG.maxDistance - 0.001;
     }
@@ -179,6 +219,7 @@ export class CameraController extends Component {
             return;
         }
 
+        // 把相机的水平朝向拆成屏幕右方向和屏幕前方。
         this.panRight.set(this.node.right);
         this.panRight.y = 0;
         this.panRight.normalize();
@@ -195,6 +236,7 @@ export class CameraController extends Component {
         this.clampFocusPoint();
     }
 
+    /** 限制观察点在地图范围内，防止画面拖出关卡。 */
     private clampFocusPoint(): void {
         const bounds = CAMERA_CONFIG.dragBounds;
         this.focusPoint.x = Math.min(bounds.maxX, Math.max(bounds.minX, this.focusPoint.x));
@@ -202,15 +244,24 @@ export class CameraController extends Component {
     }
 
     private updateCameraTransform(): void {
-        Vec3.scaleAndAdd(this.cameraPosition, this.focusPoint, this.initialForward, -this.currentDistance);
+        if (this.isOrthographic && this.camera && this.baseOrthoHeight > 0) {
+            // 正交投影下相机前后移动不改变画面大小，位置保持在最远基准，只缩放 orthoHeight。
+            Vec3.scaleAndAdd(this.cameraPosition, this.focusPoint, this.initialForward, -CAMERA_CONFIG.maxDistance);
+            this.camera.orthoHeight = this.baseOrthoHeight * (this.currentDistance / CAMERA_CONFIG.maxDistance);
+        } else {
+            Vec3.scaleAndAdd(this.cameraPosition, this.focusPoint, this.initialForward, -this.currentDistance);
+        }
         this.node.setWorldPosition(this.cameraPosition);
     }
+
+    // ===================== 工具方法 =====================
 
     private getPinchDistance(): number {
         const points = Array.from(this.touchPositions.values());
         return points.length >= 2 ? Vec2.distance(points[0], points[1]) : 0;
     }
 
+    /** 判断屏幕坐标是否落在任意 UI 节点上。 */
     private isPointerOverUi(location: Vec2): boolean {
         if (!this.uiCanvas) {
             return false;

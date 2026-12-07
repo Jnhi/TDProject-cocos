@@ -1,0 +1,34 @@
+import type { Vec3 } from 'cc';
+import type { Enemy } from '../Enemy';
+import type { TowerConfig, TowerType } from '../GameConfig';
+
+/**
+ * 战斗上下文（契约层）。
+ *
+ * 怪物、塔、子弹只依赖这个接口，而不直接依赖 GameManager。
+ * 好处：
+ * - 实体逻辑可以被其他关卡/模式复用，只要提供同样能力的上下文；
+ * - 避免实体与 GameManager 之间形成循环依赖；
+ * - GameManager 负责组合各系统，并实现该接口即可。
+ */
+export interface BattleContext {
+    /** 游戏是否失败。 */
+    readonly isGameOver: boolean;
+    /** 关卡是否已通关。 */
+    readonly isCompleted: boolean;
+
+    /** 在指定位置和射程内寻找优先攻击目标。 */
+    findTarget(position: Vec3, range: number): Enemy | null;
+
+    /** 获取圆形范围内的存活怪物（范围伤害用）。 */
+    getEnemiesInRadius(position: Vec3, radius: number): Enemy[];
+
+    /** 从指定位置发射一颗塔对应的子弹。 */
+    spawnProjectile(towerType: TowerType, config: TowerConfig, target: Enemy, position: Vec3): void;
+
+    /** 怪物被击杀：结算金币。 */
+    onEnemyKilled(enemy: Enemy): void;
+
+    /** 怪物抵达终点：结算城堡耐久。 */
+    onEnemyEscaped(enemy: Enemy): void;
+}

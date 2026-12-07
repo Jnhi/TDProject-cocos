@@ -33,9 +33,9 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 1.9030000000000002,
-      "y": 0.008000000000000007,
-      "z": 2.099000000000001
+      "x": 0,
+      "y": 0,
+      "z": 0
     },
     "_lrot": {
       "__type__": "cc.Quat",
@@ -93,9 +93,9 @@
     "_lrot": {
       "__type__": "cc.Quat",
       "x": 0,
-      "y": 0,
+      "y": 1,
       "z": 0,
-      "w": 1
+      "w": 6.123233995736766e-17
     },
     "_lscale": {
       "__type__": "cc.Vec3",
@@ -108,7 +108,7 @@
     "_euler": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 0,
+      "y": 180,
       "z": 0
     },
     "_id": ""
@@ -947,6 +947,8 @@
     "asset": {
       "__id__": 0
     },
-    "fileId": "e8FUKRi1xfkpxjekgh/2/z"
+    "fileId": "e8FUKRi1xfkpxjekgh/2/z",
+    "instance": null,
+    "targetOverrides": null
   }
 ]

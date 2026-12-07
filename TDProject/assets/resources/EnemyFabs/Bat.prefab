@@ -33,9 +33,9 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 3.073,
+      "x": 0,
       "y": 0,
-      "z": 6.79
+      "z": 0
     },
     "_lrot": {
       "__type__": "cc.Quat",
@@ -140,7 +140,7 @@
     },
     "_lrot": {
       "__type__": "cc.Quat",
-      "x": 0.04361938635378198,
+      "x": 0.04361938635378197,
       "y": 0,
       "z": 0,
       "w": 0.9990482216260231
@@ -560,6 +560,7 @@
       "__id__": 0
     },
     "fileId": "71YEDvdypUQIVDJLFJ+efz",
+    "instance": null,
     "targetOverrides": null
   }
 ]

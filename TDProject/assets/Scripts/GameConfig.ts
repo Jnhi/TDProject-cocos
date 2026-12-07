@@ -1,51 +1,94 @@
+/**
+ * 游戏配置（数据层）。
+ *
+ * 所有可调数值集中在此文件，逻辑代码不再散落魔法数字：
+ * - 类型定义：怪物类型、塔类型；
+ * - 实体配置：血量、速度、伤害、射程等；
+ * - 波次配置：每波由哪些批次组成、血量倍率、批次间隔；
+ * - 关卡与相机参数。
+ *
+ * 新增内容时优先改这里，配合 AssetLibrary 的路径加载即可复用。
+ */
+
 export type EnemyType = 'Goblin' | 'Skeleton' | 'Wolf' | 'Orc' | 'Bat' | 'Slime' | 'Golem';
 export type TowerType = 'Archer' | 'Cannon';
 
+/** 怪物配置：一个类型的全部静态属性。 */
 export interface EnemyConfig {
+    /** resources 下的预制体相对路径。 */
     prefabPath: string;
     maxHp: number;
     speed: number;
+    /** 击杀奖励金币。 */
     reward: number;
+    /** 抵达终点时对城堡造成的伤害。 */
     castleDamage: number;
+    /** 被攻击时瞄准点相对脚底的高度。 */
     aimHeight: number;
 }
 
+/** 防御塔配置：建造费用、攻击参数与动画名称。 */
 export interface TowerConfig {
     prefabPath: string;
     projectilePath: string;
     cost: number;
     damage: number;
     range: number;
+    /** 两次攻击的间隔（秒）。 */
     attackInterval: number;
     projectileSpeed: number;
+    /** 炸弹溅射半径，0 表示单体伤害。 */
     splashRadius: number;
+    /** 塔口相对塔底的高度。 */
     muzzleHeight: number;
+    /** 待机动画名，空字符串表示没有。 */
     idleAnimation: string;
     attackAnimation: string;
 }
 
+/** 一波中的一批怪物。 */
 export interface WaveBatch {
     enemyType: EnemyType;
     count: number;
 }
 
+/** 单个波次的配置。 */
 export interface WaveConfig {
+    /** 该波怪物的血量倍率。 */
     hpMultiplier: number;
+    /** 同波内两批之间的间隔（秒）。 */
     batchInterval: number;
     batches: WaveBatch[];
 }
 
+// ===================== 全局数值 =====================
 export const INITIAL_COINS = 200;
 export const INITIAL_CASTLE_HP = 20;
+/** 进入关卡后多久开始第一波。 */
 export const FIRST_WAVE_DELAY = 4;
+/** 一波清空后多久开始下一波。 */
 export const NEXT_WAVE_DELAY = 4;
 
+// ===================== 刷怪阵型 =====================
 // 同一批怪物同时生成，以四列多排阵型避免在出生点重叠。
 export const FORMATION_COLUMNS = 4;
 export const FORMATION_LANE_SPACING = 0.42;
 export const FORMATION_ROW_SPACING = 0.85;
 
-// 相机控制参数：距离越小画面越近，启动时自动使用 maxDistance。
+// ===================== 关卡路径 =====================
+// 按顺序连接成怪物行进路线，坐标在运行时读取节点世界坐标。
+export const PATH_NODE_NAMES: readonly string[] = [
+    'Node/Door',
+    'Node/Road/point1',
+    'Node/Road/point2',
+    'Node/Road/point3',
+    'Node/Road/point4',
+    'Node/Road/point5',
+    'Node/EndDoor',
+];
+
+// ===================== 相机控制 =====================
+// 距离越小画面越近，启动时自动使用 maxDistance。
 export const CAMERA_CONFIG = {
     minDistance: 10,
     maxDistance: 26.152,
@@ -64,6 +107,7 @@ export const CAMERA_CONFIG = {
     },
 };
 
+// ===================== 怪物数值 =====================
 export const ENEMY_CONFIGS: Record<EnemyType, EnemyConfig> = {
     Goblin: { prefabPath: 'EnemyFabs/Goblin', maxHp: 60, speed: 1.4, reward: 8, castleDamage: 1, aimHeight: 0.55 },
     Skeleton: { prefabPath: 'EnemyFabs/Skeleton', maxHp: 100, speed: 1.1, reward: 11, castleDamage: 1, aimHeight: 0.6 },
@@ -74,6 +118,7 @@ export const ENEMY_CONFIGS: Record<EnemyType, EnemyConfig> = {
     Golem: { prefabPath: 'EnemyFabs/Golem', maxHp: 450, speed: 0.65, reward: 35, castleDamage: 3, aimHeight: 0.9 },
 };
 
+// ===================== 防御塔数值 =====================
 export const TOWER_CONFIGS: Record<TowerType, TowerConfig> = {
     Archer: {
         prefabPath: 'TowerFabs/ArcherTower',
@@ -103,7 +148,8 @@ export const TOWER_CONFIGS: Record<TowerType, TowerConfig> = {
     },
 };
 
-// 第一批即生成 5 只，之后每 5 秒生成一批，第一波总计 40 只。
+// ===================== 波次编排 =====================
+// 第一波: 第一批即生成 5 只，之后每批间隔 5 秒，总计 40 只。
 export const WAVE_CONFIGS: WaveConfig[] = [
     {
         hpMultiplier: 1,

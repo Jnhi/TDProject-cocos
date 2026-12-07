@@ -1,29 +1,48 @@
 import { _decorator, Component, geometry, MeshRenderer, Node } from 'cc';
-import type { GameManager } from './GameManager';
+import type { BattleContext } from './core/BattleContext';
 
 const { ccclass } = _decorator;
 
+/**
+ * 建塔位。
+ *
+ * 场景中 Node/Tower 下的每个基座在运行时挂上该组件：
+ * - 检测点击射线是否命中基座模型；
+ * - 记录该位置是否已被塔占用。
+ *
+ * 点击坐标到基座的距离由基座所有 MeshRenderer 的世界包围盒计算，
+ * 因此不依赖碰撞体配置，换模型也能直接复用。
+ */
 @ccclass('BuildSpot')
 export class BuildSpot extends Component {
+    /** 已建造的塔节点；为空表示该位置可建塔。 */
     public towerNode: Node | null = null;
-    private manager: GameManager | null = null;
 
-    public initialize(manager: GameManager): void {
-        this.manager = manager;
+    private context: BattleContext | null = null;
+    private renderers: MeshRenderer[] = [];
+
+    public initialize(context: BattleContext): void {
+        this.context = context;
+        // 基座模型在运行时不会变化，缓存渲染器避免每次点击重复遍历子节点。
+        this.renderers = this.node.getComponentsInChildren(MeshRenderer);
     }
 
+    /** 是否已被占用。 */
     public get isOccupied(): boolean {
         return !!this.towerNode;
     }
 
+    /**
+     * 计算射线命中该基座的距离。
+     * 未命中或不可建塔时返回 Number.MAX_VALUE，方便外部取最近值。
+     */
     public getHitDistance(ray: geometry.Ray): number {
-        if (this.isOccupied || !this.manager || this.manager.isGameOver) {
+        if (this.isOccupied || !this.context || this.context.isGameOver) {
             return Number.MAX_VALUE;
         }
 
         let nearest = Number.MAX_VALUE;
-        const renderers = this.node.getComponentsInChildren(MeshRenderer);
-        for (const renderer of renderers) {
+        for (const renderer of this.renderers) {
             const bounds = renderer.model?.worldBounds;
             if (!bounds) {
                 continue;
