@@ -28,15 +28,17 @@ const HIT_RESUME_MAX = 0.6;
 /**
  * 怪物实体。
  *
- * 纵向（沿路径）与横向（车道内）解耦：
- * - 纵向：按 speed * 个体差异 匀速推进 segmentDistance，保证塔防节奏可控；
- * - 横向：formation 车道 + 走廊游走 + 群体避让，全部是路径侧向的偏移，
- *   永远被 clamp 在走廊半宽内，不会跑出地图或挡住行进。
+ * 移动模型：纵向（沿路径）与横向（车道内）解耦。
+ * - 纵向：按 speed * 个体差异 推进全局行进距离，保证塔防节奏可控；
+ * - 横向：formation 车道 + 群体避让，全部是路径侧向偏移，
+ *   被走廊半宽兜底，不会跑出地图或挡住行进。
  *
- * 表现层：
- * - 朝向用指数插值平滑跟随路径方向，转弯不再"瞬间掉头"；
- * - 脚步动画播放速度随个体速度浮动，避免滑步感；
- * - 受击时播放 Hit 动画并短暂减速（模型没有 Hit 剪辑时自动跳过）。
+ * 转弯表现：
+ * - 路径方向在拐角前后 cornerSmoothDistance 范围内线性过渡（圆角效果），
+ *   位置与横向车道都跟随这个连续方向，拐点不再生硬切换；
+ * - 身体朝向再用指数插值跟随过渡后的方向，双重平滑后转弯自然。
+ *
+ * 受击反馈：播放 Hit 动画并短暂减速（模型没有 Hit 剪辑时自动跳过）。
  */
 @ccclass('Enemy')
 export class Enemy extends Component {
@@ -59,6 +61,12 @@ export class Enemy extends Component {
     private segmentDistance = 0;
     private animation: Animation | null = null;
 
+    // ===================== 路径预计算 =====================
+    /** 每段路径的单位方向（initialize 时预计算）。 */
+    private segmentDirections: Vec3[] = [];
+    /** 各路径点的累计行进距离（initialize 时预计算）。 */
+    private cumulativeDistances: number[] = [];
+
     // ===================== 个体差异 =====================
     /** 个体速度倍率，出生时随机。 */
     private speedJitter = 1;
@@ -66,27 +74,19 @@ export class Enemy extends Component {
     private walkAnimSpeed = 1;
 
     // ===================== 横向行为状态 =====================
-    /** 出生时 formation 分配的车道偏移（游走围绕它的附近进行）。 */
+    /** 出生时 formation 分配的车道偏移（避让围绕它进行）。 */
     private lateralBase = 0;
     /** 当前实际横向偏移，平滑趋近目标。 */
     private lateralOffset = 0;
-    /** 游走的横向目标值。 */
-    private wanderTarget = 0;
-    /** 距下次重新选游走目标的倒计时。 */
-    private wanderTimer = 0;
-    /** 单次游走间隔。 */
-    private wanderInterval = 3;
-    /** 单次游走最大偏移。 */
-    private wanderShift = 0.35;
 
     // ===================== 受击反馈 =====================
     /** 受击减速剩余时间。 */
     private flinchTimer = 0;
 
     // ===================== 复用临时向量 =====================
-    /** 当前路径段方向。 */
+    /** 当前平滑后的路径方向。 */
     private readonly direction = new Vec3(0, 0, 1);
-    /** 实际朝向（平滑跟随 direction）。 */
+    /** 实际身体朝向（平滑跟随 direction）。 */
     private readonly currentForward = new Vec3(0, 0, 1);
     private readonly nextPosition = new Vec3();
     private readonly separationPush = new Vec3();
@@ -129,16 +129,13 @@ export class Enemy extends Component {
         this.speedJitter = randBetween(motion.speedJitterMin, motion.speedJitterMax);
         this.walkAnimSpeed = randBetween(motion.walkAnimSpeedMin, motion.walkAnimSpeedMax);
 
-        // 横向行为初始状态：先老老实实站在 formation 车道上。
+        // 横向初始状态：站在 formation 车道上。
         this.lateralBase = laneOffset;
         this.lateralOffset = laneOffset;
-        this.wanderTarget = laneOffset;
-        this.wanderInterval = randBetween(motion.wanderIntervalMin, motion.wanderIntervalMax);
-        this.wanderShift = motion.wanderMaxShift;
-        this.wanderTimer = randBetween(0, this.wanderInterval);
 
         // 拷贝路径，避免多个怪物共享同一份 Vec3 引用。
         this.path = path.map((point) => point.clone());
+        this.precomputePath();
         // 出生错峰：同批怪前后略微拉开，不再整齐划一。
         this.segmentDistance = startDistance + randBetween(-motion.spawnStagger, motion.spawnStagger);
         this.distanceTravelled = this.segmentDistance;
@@ -146,9 +143,30 @@ export class Enemy extends Component {
 
         this.animation = findAnimation(this.node);
         playAnimation(this.animation, 'Walk', AnimationClip.WrapMode.Loop, 0.1, this.walkAnimSpeed);
+        this.updateDirection();
         this.updatePosition();
         // 出生时直接面向路径方向，不做平滑。
         this.currentForward.set(this.direction);
+    }
+
+    /** 预计算每段方向与各点累计距离，供行进与拐角平滑使用。 */
+    private precomputePath(): void {
+        this.segmentDirections = [];
+        this.cumulativeDistances = [0];
+
+        for (let index = 0; index < this.path.length - 1; index += 1) {
+            const start = this.path[index];
+            const end = this.path[index + 1];
+            const segmentLength = Vec3.distance(start, end);
+            this.cumulativeDistances.push(this.cumulativeDistances[index] + segmentLength);
+
+            // 零长度段不会被走到（update 中会跳过），方向随便给一个占位。
+            const direction = new Vec3(0, 0, 1);
+            if (segmentLength > SEGMENT_EPSILON) {
+                Vec3.subtract(direction, end, start).normalize();
+            }
+            this.segmentDirections.push(direction);
+        }
     }
 
     protected update(deltaTime: number): void {
@@ -160,10 +178,7 @@ export class Enemy extends Component {
             this.flinchTimer = Math.max(0, this.flinchTimer - deltaTime);
         }
 
-        // 1. 横向目标：游走 + 群体避让，平滑合成出最终车道偏移。
-        this.updateLateral(deltaTime);
-
-        // 2. 纵向推进：个体速度差异 + 受击减速。
+        // 1. 纵向推进：个体速度差异 + 受击减速。
         const slowFactor = this.flinchTimer > 0 ? ENEMY_MOTION_CONFIG.hitSlowFactor : 1;
         let movement = this.speed * this.speedJitter * slowFactor * deltaTime;
         this.distanceTravelled += movement;
@@ -204,32 +219,60 @@ export class Enemy extends Component {
             return;
         }
 
-        // 3. 位置按"段内进度 + 横向偏移"刷新，朝向平滑跟随。
+        // 2. 计算拐角过渡后的路径方向（位置与朝向共用）。
+        this.updateDirection();
+
+        // 3. 横向：群体避让推力平滑叠加到车道偏移上。
+        this.updateLateral(deltaTime);
+
+        // 4. 位置按"段内进度 + 横向偏移"刷新，朝向再平滑一次。
         this.updatePosition();
         this.smoothFacing(deltaTime);
     }
 
     /**
-     * 横向行为：游走定时重选目标，避让实时叠加推力，
-     * 最终横向偏移用指数插值趋近目标，动起来柔和自然。
+     * 拐角平滑：在拐角前后 cornerSmoothDistance 范围内，
+     * 将前后两段方向线性混合，方向随行进连续旋转。
+     * 跨过拐点时两侧公式在拐角处都取 t=0.5，方向完全连续。
+     */
+    private updateDirection(): void {
+        const radius = ENEMY_MOTION_CONFIG.cornerSmoothDistance;
+        const index = this.segmentIndex;
+        const travelled = this.cumulativeDistances[index] + this.segmentDistance;
+
+        // 默认取当前段方向。
+        this.direction.set(this.segmentDirections[index]);
+
+        // 后方拐角（上一段 → 当前段）：完成过渡的后半程（t: 0.5 → 1）。
+        if (index > 0) {
+            const corner = this.cumulativeDistances[index];
+            const exit = corner + radius;
+            if (travelled < exit) {
+                const t = 0.5 + 0.5 * (travelled - corner) / radius;
+                Vec3.lerp(this.direction, this.segmentDirections[index - 1], this.segmentDirections[index], t).normalize();
+            }
+        }
+
+        // 前方拐角（当前段 → 下一段）：提前开始过渡的前半程（t: 0 → 0.5）。
+        const next = index + 1;
+        if (next < this.segmentDirections.length) {
+            const corner = this.cumulativeDistances[next];
+            const enter = corner - radius;
+            if (travelled > enter) {
+                const t = 0.5 * (travelled - enter) / radius;
+                Vec3.lerp(this.direction, this.segmentDirections[index], this.segmentDirections[next], t).normalize();
+            }
+        }
+    }
+
+    /**
+     * 横向行为：群体避让推力换算成路径横向分量，
+     * 与 formation 车道合成目标后平滑趋近（走廊半宽兜底）。
      */
     private updateLateral(deltaTime: number): void {
         const motion = ENEMY_MOTION_CONFIG;
 
-        // 游走：周期性在 formation 车道附近重新选一个横向目标。
-        this.wanderTimer -= deltaTime;
-        if (this.wanderTimer <= 0) {
-            this.wanderTimer = this.wanderInterval * randBetween(0.7, 1.3);
-            const shift = randBetween(-this.wanderShift, this.wanderShift);
-            this.wanderTarget = clamp(
-                this.lateralBase + shift,
-                -motion.corridorHalfWidth,
-                motion.corridorHalfWidth,
-            );
-        }
-
-        // 群体避让：把周围怪物的世界推力换算成路径横向分量。
-        // 纵向分量被丢弃，因此挤在一起只会左右散开，不会倒退或超车堵路。
+        // 群体避让：周围怪物的世界推力只取横向分量，纵向行进不受影响。
         let lateralPush = 0;
         if (this.context && motion.separationRadius > 0) {
             this.context.getSeparationPush(
@@ -245,9 +288,8 @@ export class Enemy extends Component {
             lateralPush = -pushAlongRight;
         }
 
-        // 合成目标并平滑趋近（走廊半宽兜底，永不跑出地图）。
         const target = clamp(
-            this.wanderTarget + lateralPush,
+            this.lateralBase + lateralPush,
             -motion.corridorHalfWidth,
             motion.corridorHalfWidth,
         );
@@ -255,23 +297,22 @@ export class Enemy extends Component {
         this.lateralOffset += (target - this.lateralOffset) * blend;
     }
 
-    /** 根据当前路径段与横向偏移刷新世界坐标；路径方向写入 this.direction。 */
+    /** 根据当前路径段与横向偏移刷新世界坐标（方向已由 updateDirection 平滑）。 */
     private updatePosition(): void {
         const start = this.path[this.segmentIndex];
         const end = this.path[this.segmentIndex + 1];
         const segmentLength = Vec3.distance(start, end);
 
-        Vec3.subtract(this.direction, end, start).normalize();
         Vec3.lerp(this.nextPosition, start, end, this.segmentDistance / segmentLength);
 
-        // 车道始终位于当前路径段的侧面，转弯后仍保持队形。
+        // 车道始终位于当前路径段的侧面，转弯时随平滑方向同步摆动。
         this.nextPosition.x -= this.direction.z * this.lateralOffset;
         this.nextPosition.z += this.direction.x * this.lateralOffset;
 
         this.node.setWorldPosition(this.nextPosition);
     }
 
-    /** 朝向用指数插值平滑跟随路径方向，转弯不再瞬间掉头。 */
+    /** 身体朝向用指数插值平滑跟随过渡后的路径方向。 */
     private smoothFacing(deltaTime: number): void {
         const blend = 1 - Math.exp(-ENEMY_MOTION_CONFIG.turnSmoothness * deltaTime);
         Vec3.lerp(this.currentForward, this.currentForward, this.direction, blend).normalize();

@@ -76,7 +76,7 @@ export const FORMATION_LANE_SPACING = 0.42;
 export const FORMATION_ROW_SPACING = 0.85;
 
 // ===================== 怪物灵动行为 =====================
-// 让怪物摆脱"复制粘贴式"行军：个体差异、动作顺滑、走廊游走、群体避让、受击反馈。
+// 让怪物摆脱"复制粘贴式"行军：个体差异、动作顺滑、群体避让、受击反馈。
 // 全部为横向行为，纵向行进节奏不受影响，不影响塔防平衡。
 export const ENEMY_MOTION_CONFIG = {
     /** 个体速度倍率范围（1 = 配置表标称速度），让每只怪快慢不一。 */
@@ -85,16 +85,13 @@ export const ENEMY_MOTION_CONFIG = {
     /** 脚步动画播放速度范围，与个体速度联动，避免"滑步"。 */
     walkAnimSpeedMin: 0.9,
     walkAnimSpeedMax: 1.15,
-    /** 转向平滑度：越大越快对齐路径方向（指数插值系数）。 */
+    /** 转向平滑度：身体朝向跟随路径方向的快慢（指数插值系数）。 */
     turnSmoothness: 5,
+    /** 拐角平滑半径：拐角前后该距离内路径方向线性过渡，位置朝向同步转弯。 */
+    cornerSmoothDistance: 1.2,
     /** 横向走廊半宽：怪物偏离路径中心线的上限。 */
     corridorHalfWidth: 0.4,
-    /** 游走：每隔一段随机时间重新选一次横向目标。 */
-    wanderIntervalMin: 100,
-    wanderIntervalMax: 100,
-    /** 每次游走相对 formation 车道的最大偏移距离。 */
-    wanderMaxShift: 0.35,
-    /** 横向响应速度：避让与游走向目标靠拢的快慢。 */
+    /** 横向响应速度：避让推力向目标靠拢的快慢。 */
     lateralResponsiveness: 6,
     /** 群体避让：检测半径与推挤强度。 */
     separationRadius: 0.2,
