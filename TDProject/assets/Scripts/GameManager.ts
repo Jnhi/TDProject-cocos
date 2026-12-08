@@ -267,7 +267,7 @@ export class GameManager extends Component implements BattleContext {
         try {
             await this.prefabs.loadAll();
 
-            this.combat.configure(this.projectileRoot, this.prefabs.projectiles);
+            this.combat.configure(this.projectileRoot, this.prefabs.projectiles, this.prefabs.frostCharge);
             if (this.prefabs.coin) {
                 this.coinEffect?.initialize(this.prefabs.coin);
             }
@@ -340,9 +340,10 @@ export class GameManager extends Component implements BattleContext {
         towerType: TowerType,
         config: TowerConfig,
         target: Enemy,
-        position: Vec3,
+        effectPosition: Vec3,
+        projectilePosition: Vec3,
     ): void {
-        this.combat.spawnProjectile(towerType, config, target, position);
+        this.combat.spawnProjectile(towerType, config, target, effectPosition, projectilePosition);
     }
 
     public spawnExplosion(position: Vec3, _radius: number): void {

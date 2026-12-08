@@ -2,12 +2,12 @@
   "ver": "1.1.50",
   "importer": "prefab",
   "imported": true,
-  "uuid": "3bfe0194-7b62-44df-9325-a5d957c6d559",
+  "uuid": "2d4f8ea0-f1e7-4794-b013-dc9048edd80a",
   "files": [
     ".json"
   ],
   "subMetas": {},
   "userData": {
-    "syncNodeName": "ArcherTower"
+    "syncNodeName": "IceShard"
   }
 }

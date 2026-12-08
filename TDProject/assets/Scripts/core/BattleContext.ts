@@ -29,8 +29,14 @@ export interface BattleContext {
      */
     getSeparationPush(self: Enemy, position: Vec3, radius: number, out: Vec3): Vec3;
 
-    /** 从指定位置发射一颗塔对应的子弹。 */
-    spawnProjectile(towerType: TowerType, config: TowerConfig, target: Enemy, position: Vec3): void;
+    /** 从塔挂点发射子弹：effectPosition 用于播放聚气特效，projectilePosition 用于生成子弹。 */
+    spawnProjectile(
+        towerType: TowerType,
+        config: TowerConfig,
+        target: Enemy,
+        effectPosition: Vec3,
+        projectilePosition: Vec3,
+    ): void;
 
     /** 在指定位置播放炸弹爆炸特效。 */
     spawnExplosion(position: Vec3, radius: number): void;

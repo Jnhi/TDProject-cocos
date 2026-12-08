@@ -2,12 +2,12 @@
   "ver": "1.1.50",
   "importer": "prefab",
   "imported": true,
-  "uuid": "1302fd0e-312b-4467-bbe7-218091c99d73",
+  "uuid": "50a741a3-8d73-4ebc-8165-8dae20b452ee",
   "files": [
     ".json"
   ],
   "subMetas": {},
   "userData": {
-    "syncNodeName": "CannonTower"
+    "syncNodeName": "FrostTowerL3"
   }
 }

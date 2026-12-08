@@ -4,6 +4,7 @@ import {
     ENEMY_CONFIGS,
     ENEMY_HEALTH_BAR_CONFIG,
     EXPLOSION_CONFIG,
+    FROST_CHARGE_CONFIG,
     TOWER_CONFIGS,
 } from '../GameConfig';
 import type { EnemyType, TowerType } from '../GameConfig';
@@ -23,6 +24,7 @@ export class PrefabCatalog {
     public coin: Prefab | null = null;
     public healthBar: Prefab | null = null;
     public explosion: Prefab | null = null;
+    public frostCharge: Prefab | null = null;
     public uiChooseItem: Prefab | null = null;
 
     public constructor(private readonly assets: AssetLibrary) {}
@@ -59,6 +61,7 @@ export class PrefabCatalog {
             coin,
             healthBar,
             explosion,
+            frostCharge,
             uiChooseItem,
         ] = await Promise.all([
             this.assets.loadPrefabEntries(enemyEntries),
@@ -68,6 +71,7 @@ export class PrefabCatalog {
             this.assets.loadPrefab(COIN_DROP_CONFIG.prefabPath),
             this.assets.loadPrefab(ENEMY_HEALTH_BAR_CONFIG.prefabPath),
             this.assets.loadPrefab(EXPLOSION_CONFIG.prefabPath),
+            this.assets.loadPrefab(FROST_CHARGE_CONFIG.prefabPath),
             this.assets.loadPrefab('UITowerChooseItem'),
         ]);
 
@@ -78,6 +82,7 @@ export class PrefabCatalog {
         this.coin = coin;
         this.healthBar = healthBar;
         this.explosion = explosion;
+        this.frostCharge = frostCharge;
         this.uiChooseItem = uiChooseItem;
     }
 }

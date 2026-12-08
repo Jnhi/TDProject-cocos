@@ -11,7 +11,7 @@
  */
 
 export type EnemyType = 'Goblin' | 'Skeleton' | 'Wolf' | 'Orc' | 'Bat' | 'Slime' | 'Golem';
-export type TowerType = 'Archer' | 'Cannon';
+export type TowerType = 'Archer' | 'Cannon' | 'Mage' | 'Frost';
 export type TowerLevel = 1 | 2 | 3;
 
 export const TOWER_MIN_LEVEL = 1;
@@ -20,7 +20,7 @@ export const TOWER_MAX_LEVEL = 3;
 export const TOWER_SELL_REFUND_RATIO = 0.6;
 
 /** 音效 ID：玩法代码只依赖 ID，不依赖具体资源路径。 */
-export type SoundId = 'build' | 'upgrade' | 'recycle' | 'enemyKilled' | 'enemyEscaped' | 'waveStart';
+export type SoundId = 'build' | 'upgrade' | 'recycle' | 'enemyKilled' | 'enemyEscaped' | 'waveStart' | 'frostCharge';
 
 /** 怪物配置：一个类型的全部静态属性。 */
 export interface EnemyConfig {
@@ -57,9 +57,13 @@ export interface TowerConfig {
     /** 两次攻击的间隔（秒）。 */
     attackInterval: number;
     projectileSpeed: number;
-    /** 炸弹溅射半径，0 表示单体伤害。 */
+    /** 子弹行为：single=直线追踪单体，splash=抛物线范围伤害，straightSplash=直线追踪范围伤害。 */
+    projectileMode: 'single' | 'splash' | 'straightSplash';
+    /** 发射前的聚气时长（秒），0 表示直接发射。 */
+    chargeDuration: number;
+    /** 溅射半径，0 表示单体伤害。 */
     splashRadius: number;
-    /** 塔口相对塔底的高度。 */
+    /** 挂点缺失时使用的备用发射高度。 */
     muzzleHeight: number;
     /** 待机动画名，空字符串表示没有。 */
     idleAnimation: string;
@@ -236,6 +240,12 @@ export const EXPLOSION_CONFIG: ExplosionConfig = {
     maxActive: 12,
 };
 
+// ===================== 冰霜塔聚气粒子 =====================
+// 粒子属性都在 prefab 中调，这里只保留资源路径。
+export const FROST_CHARGE_CONFIG = {
+    prefabPath: 'Vfx/FrostChargeParticle',
+};
+
 // ===================== 音效资源 =====================
 // 项目目前没有音频文件；填入 resources 下的 AudioClip 路径即可启用，
 // 未配置的 ID 会被 SoundLayer 静默跳过，不影响玩法。
@@ -256,17 +266,21 @@ export const ENEMY_CONFIGS: Record<EnemyType, EnemyConfig> = {
 export const TOWER_NAMES: Record<TowerType, string> = {
     Archer: '弓箭手塔',
     Cannon: '加农炮塔',
+    Mage: '法师塔',
+    Frost: '冰霜塔',
 };
 
 export const TOWER_CONFIGS: Record<TowerType, TowerConfig> = {
     Archer: {
-        prefabPath: 'TowerFabs/ArcherTower',
+        prefabPath: 'TowerFabs/ArcherTowerL1',
         projectilePath: 'TowerFabs/Arrow',
         cost: 70,
         damage: 25,
         range: 5.5,
         attackInterval: 0.65,
         projectileSpeed: 18,
+        projectileMode: 'single',
+        chargeDuration: 0,
         splashRadius: 0,
         muzzleHeight: 1.25,
         idleAnimation: 'Idle',
@@ -291,13 +305,15 @@ export const TOWER_CONFIGS: Record<TowerType, TowerConfig> = {
         ],
     },
     Cannon: {
-        prefabPath: 'TowerFabs/CannonTower',
+        prefabPath: 'TowerFabs/CannonTowerL1',
         projectilePath: 'TowerFabs/Bomb',
         cost: 100,
         damage: 55,
         range: 4.8,
         attackInterval: 1.5,
         projectileSpeed: 9,
+        projectileMode: 'splash',
+        chargeDuration: 0,
         splashRadius: 1.8,
         muzzleHeight: 1.35,
         idleAnimation: '',
@@ -318,6 +334,72 @@ export const TOWER_CONFIGS: Record<TowerType, TowerConfig> = {
                 rangeMultiplier: 1.1,
                 attackIntervalMultiplier: 0.9,
                 muzzleHeight: 1.65,
+            },
+        ],
+    },
+    Mage: {
+        prefabPath: 'TowerFabs/MageTowerL1',
+        projectilePath: 'TowerFabs/MagicOrb',
+        cost: 120,
+        damage: 42,
+        range: 6.2,
+        attackInterval: 1.1,
+        projectileSpeed: 14,
+        projectileMode: 'single',
+        chargeDuration: 0,
+        splashRadius: 0,
+        muzzleHeight: 1.5,
+        idleAnimation: 'Idle',
+        attackAnimation: 'Attack',
+        upgrades: [
+            {
+                prefabPath: 'TowerFabs/MageTowerL2',
+                cost: 90,
+                damageMultiplier: 1.6,
+                rangeMultiplier: 1.08,
+                attackIntervalMultiplier: 0.92,
+                muzzleHeight: 1.65,
+            },
+            {
+                prefabPath: 'TowerFabs/MageTowerL3',
+                cost: 150,
+                damageMultiplier: 1.7,
+                rangeMultiplier: 1.08,
+                attackIntervalMultiplier: 0.92,
+                muzzleHeight: 1.8,
+            },
+        ],
+    },
+    Frost: {
+        prefabPath: 'TowerFabs/FrostTowerL1',
+        projectilePath: 'TowerFabs/IceShard',
+        cost: 110,
+        damage: 30,
+        range: 5,
+        attackInterval: 1.3,
+        projectileSpeed: 10,
+        projectileMode: 'straightSplash',
+        chargeDuration: 0.45,
+        splashRadius: 1.4,
+        muzzleHeight: 1.45,
+        idleAnimation: 'Idle',
+        attackAnimation: 'Attack',
+        upgrades: [
+            {
+                prefabPath: 'TowerFabs/FrostTowerL2',
+                cost: 80,
+                damageMultiplier: 1.55,
+                rangeMultiplier: 1.1,
+                attackIntervalMultiplier: 0.92,
+                muzzleHeight: 1.6,
+            },
+            {
+                prefabPath: 'TowerFabs/FrostTowerL3',
+                cost: 140,
+                damageMultiplier: 1.65,
+                rangeMultiplier: 1.1,
+                attackIntervalMultiplier: 0.92,
+                muzzleHeight: 1.75,
             },
         ],
     },

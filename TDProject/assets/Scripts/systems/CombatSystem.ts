@@ -1,6 +1,8 @@
 import { instantiate, Node, Prefab, Vec3 } from 'cc';
 import type { Enemy } from '../Enemy';
 import { Projectile } from '../Projectile';
+import { FrostChargeEffect } from '../effects/FrostChargeEffect';
+import { SoundLayer } from './SoundLayer';
 import { ENEMY_MOTION_CONFIG } from '../GameConfig';
 import type { TowerConfig, TowerType } from '../GameConfig';
 import type { BattleContext } from '../core/BattleContext';
@@ -20,6 +22,7 @@ export class CombatSystem {
     private readonly enemies: Enemy[] = [];
     private projectileRoot: Node | null = null;
     private readonly projectilePrefabs: Partial<Record<TowerType, Prefab>> = {};
+    private chargePrefab: Prefab | null = null;
 
     public constructor(private readonly context: BattleContext) {}
 
@@ -28,10 +31,15 @@ export class CombatSystem {
         return this.enemies;
     }
 
-    /** 注入运行时节点与子弹预制体（资源加载完成后调用）。 */
-    public configure(projectileRoot: Node | null, prefabs: Partial<Record<TowerType, Prefab>>): void {
+    /** 注入运行时节点、子弹预制体与聚气粒子预制体（资源加载完成后调用）。 */
+    public configure(
+        projectileRoot: Node | null,
+        prefabs: Partial<Record<TowerType, Prefab>>,
+        chargePrefab: Prefab | null = null,
+    ): void {
         this.projectileRoot = projectileRoot;
         Object.assign(this.projectilePrefabs, prefabs);
+        this.chargePrefab = chargePrefab;
     }
 
     /** 怪物生成后注册到战斗系统。 */
@@ -115,15 +123,80 @@ export class CombatSystem {
         return out;
     }
 
-    /** 生成一颗子弹，从塔口位置飞向目标。 */
+    /** 生成子弹；配置了 chargeDuration 的塔会先播聚气，再发射。 */
     public spawnProjectile(
         towerType: TowerType,
         config: TowerConfig,
         target: Enemy,
-        position: Vec3,
+        effectPosition: Vec3,
+        projectilePosition: Vec3,
     ): void {
         const prefab = this.projectilePrefabs[towerType];
         if (!prefab || !this.projectileRoot) {
+            return;
+        }
+
+        if (config.chargeDuration > 0) {
+            this.spawnCharge(towerType, prefab, config, target, effectPosition, projectilePosition);
+            return;
+        }
+
+        this.spawnProjectileNow(towerType, prefab, config, target, projectilePosition);
+    }
+
+    /** 在 EffectNode 播放聚气粒子，并在 ShootNode 预生成炸弹，聚气结束后交回发射逻辑。 */
+    private spawnCharge(
+        towerType: TowerType,
+        prefab: Prefab,
+        config: TowerConfig,
+        target: Enemy,
+        effectPosition: Vec3,
+        projectilePosition: Vec3,
+    ): void {
+        if (!this.projectileRoot) {
+            return;
+        }
+
+        // Tower 复用挂点位置，延迟发射前必须复制一份。
+        const chargePosition = effectPosition.clone();
+        const bombPosition = projectilePosition.clone();
+        const chargeNode = new Node('FrostCharge');
+        chargeNode.parent = this.projectileRoot;
+        chargeNode.setWorldPosition(chargePosition);
+
+        const effect = chargeNode.addComponent(FrostChargeEffect);
+        SoundLayer.instance.play('frostCharge');
+        effect.initialize(
+            this.chargePrefab,
+            prefab,
+            bombPosition,
+            config.chargeDuration,
+            (bombNode) => {
+                if (!bombNode) {
+                    if (target.isAlive) {
+                        this.spawnProjectileNow(towerType, prefab, config, target, bombPosition);
+                    }
+                    return;
+                }
+
+                if (target.isAlive) {
+                    bombNode.addComponent(Projectile).initialize(this.context, towerType, config, target);
+                } else {
+                    bombNode.destroy();
+                }
+            },
+        );
+    }
+
+    /** 立即生成一颗真实子弹。 */
+    private spawnProjectileNow(
+        towerType: TowerType,
+        prefab: Prefab,
+        config: TowerConfig,
+        target: Enemy,
+        position: Vec3,
+    ): void {
+        if (!this.projectileRoot) {
             return;
         }
 

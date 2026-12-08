@@ -1,4 +1,4 @@
-import { _decorator, Animation, AnimationClip, Component, Vec3 } from 'cc';
+import { _decorator, Animation, AnimationClip, Component, find, Node, Vec3 } from 'cc';
 import type { BattleContext } from './core/BattleContext';
 import type { Enemy } from './Enemy';
 import type { TowerConfig, TowerLevel, TowerType } from './GameConfig';
@@ -12,6 +12,10 @@ const RAD2DEG = 180 / Math.PI;
 const FACING_EPSILON = 0.0001;
 /** 塔身旋转速度：越大转得越快（指数插值系数）。 */
 const TOWER_TURN_SPEED = 8;
+/** 塔 prefab 内播放特效的挂点名。 */
+const EFFECT_NODE_NAME = 'EffectNode';
+/** 塔 prefab 内生成子弹的挂点名。 */
+const SHOOT_NODE_NAME = 'ShootNode';
 
 /**
  * 防御塔实体。
@@ -23,7 +27,8 @@ const TOWER_TURN_SPEED = 8;
  * 让 +Z 轴（模型正面）指向目标。
  *
  * 朝向用最短弧差值 + 指数插值平滑，转身自然且不会绕远路。
- * 开火位置取塔底 + muzzleHeight。
+ * 开火特效优先取 prefab 的 EffectNode，子弹生成优先取 ShootNode；
+ * 节点缺失时回退到塔底 + muzzleHeight。
  */
 @ccclass('Tower')
 export class Tower extends Component {
@@ -32,18 +37,41 @@ export class Tower extends Component {
     private level: TowerLevel = 1;
     private config: TowerConfig | null = null;
     private animation: Animation | null = null;
+    private effectNode: Node | null = null;
+    private shootNode: Node | null = null;
     /** 当前塔身朝向角（角度制，0 = 模型默认 +Z 方向）。 */
     private currentYaw = 0;
     /** 距离下次可攻击还剩多少秒。 */
     private cooldown = 0;
 
     private readonly targetDirection = new Vec3();
-    private readonly muzzlePosition = new Vec3();
+    private readonly effectPosition = new Vec3();
+    private readonly shootPosition = new Vec3();
 
     /** 攻击动画结束后切回待机动画。 */
     private readonly playIdle = () => {
         if (this.config?.idleAnimation) {
             playAnimation(this.animation, this.config.idleAnimation, AnimationClip.WrapMode.Loop, 0.1);
+        }
+    };
+
+    /** 播放攻击动画，并在合适时机切回待机。 */
+    private readonly playAttack = () => {
+        if (!this.config) {
+            return;
+        }
+        const attackDuration = playAnimation(
+            this.animation,
+            this.config.attackAnimation,
+            AnimationClip.WrapMode.Normal,
+            0,
+        );
+        if (this.config.idleAnimation) {
+            const idleDelay = Math.min(
+                attackDuration || this.config.attackInterval,
+                this.config.attackInterval * 0.8,
+            );
+            this.scheduleOnce(this.playIdle, idleDelay);
         }
     };
 
@@ -57,7 +85,7 @@ export class Tower extends Component {
         return this.level;
     }
 
-    /** 初始化塔的类型、等级与配置，缓存当前朝向为初始基准。 */
+    /** 初始化塔的类型、等级与配置，缓存 prefab 挂点和当前朝向。 */
     public initialize(
         context: BattleContext,
         towerType: TowerType,
@@ -69,6 +97,8 @@ export class Tower extends Component {
         this.level = level;
         this.config = config;
         this.animation = findAnimation(this.node);
+        this.effectNode = find(EFFECT_NODE_NAME, this.node);
+        this.shootNode = find(SHOOT_NODE_NAME, this.node);
         this.currentYaw = this.node.eulerAngles.y;
         this.playIdle();
     }
@@ -122,24 +152,40 @@ export class Tower extends Component {
         this.node.setRotationFromEuler(0, this.currentYaw, 0);
     }
 
-    /** 开火：生成子弹，播放攻击动画，并在合适的时机切回待机。 */
+    /** 开火：按 prefab 挂点生成子弹，播放攻击动画，并在合适时机切回待机。 */
     private fire(target: Enemy): void {
         if (!this.context || !this.config) {
             return;
         }
 
-        this.muzzlePosition.set(this.node.worldPosition);
-        this.muzzlePosition.y += this.config.muzzleHeight;
-        this.context.spawnProjectile(this.towerType, this.config, target, this.muzzlePosition);
+        if (this.shootNode) {
+            this.shootPosition.set(this.shootNode.worldPosition);
+        } else {
+            this.shootPosition.set(this.node.worldPosition);
+            this.shootPosition.y += this.config.muzzleHeight;
+        }
 
+        if (this.effectNode) {
+            this.effectPosition.set(this.effectNode.worldPosition);
+        } else {
+            this.effectPosition.set(this.shootPosition);
+        }
+
+        this.context.spawnProjectile(
+            this.towerType,
+            this.config,
+            target,
+            this.effectPosition,
+            this.shootPosition,
+        );
+
+        // 聚气塔的攻击动画延后到真正发射时播放。
+        this.unschedule(this.playAttack);
         this.unschedule(this.playIdle);
-        const attackDuration = playAnimation(this.animation, this.config.attackAnimation, AnimationClip.WrapMode.Normal, 0);
-        if (this.config.idleAnimation) {
-            const idleDelay = Math.min(
-                attackDuration || this.config.attackInterval,
-                this.config.attackInterval * 0.8,
-            );
-            this.scheduleOnce(this.playIdle, idleDelay);
+        if (this.config.chargeDuration > 0) {
+            this.scheduleOnce(this.playAttack, this.config.chargeDuration);
+        } else {
+            this.playAttack();
         }
     }
 }
