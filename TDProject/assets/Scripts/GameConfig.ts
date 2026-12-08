@@ -19,6 +19,9 @@ export const TOWER_MAX_LEVEL = 3;
 /** 回收返还已投入金币（建造费 + 升级费）的比例。 */
 export const TOWER_SELL_REFUND_RATIO = 0.6;
 
+/** 音效 ID：玩法代码只依赖 ID，不依赖具体资源路径。 */
+export type SoundId = 'build' | 'upgrade' | 'recycle' | 'enemyKilled' | 'enemyEscaped' | 'waveStart';
+
 /** 怪物配置：一个类型的全部静态属性。 */
 export interface EnemyConfig {
     /** resources 下的预制体相对路径。 */
@@ -232,6 +235,11 @@ export const EXPLOSION_CONFIG: ExplosionConfig = {
     prefabPath: 'Vfx/ExplosionParticle',
     maxActive: 12,
 };
+
+// ===================== 音效资源 =====================
+// 项目目前没有音频文件；填入 resources 下的 AudioClip 路径即可启用，
+// 未配置的 ID 会被 SoundLayer 静默跳过，不影响玩法。
+export const SOUND_PATHS: Partial<Record<SoundId, string>> = {};
 
 // ===================== 怪物数值 =====================
 export const ENEMY_CONFIGS: Record<EnemyType, EnemyConfig> = {
