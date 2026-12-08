@@ -104,6 +104,15 @@ export class DemoSceneSetup extends Component implements BattleContext {
         this.explosionEffect?.play(position);
     }
 
+    public spawnReinforcement(
+        _source: Enemy,
+        _enemyType: EnemyType,
+        _hpMultiplier: number,
+        _count: number,
+    ): void {
+        // demo 只展示塔与高血量怪物，不推进 Boss 阶段。
+    }
+
     public onEnemyKilled(_enemy: Enemy): void {
         // demo 不结算金币，也不推进关卡。
     }

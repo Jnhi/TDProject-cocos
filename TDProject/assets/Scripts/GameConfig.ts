@@ -10,7 +10,7 @@
  * 新增内容时优先改这里，配合 AssetLibrary 的路径加载即可复用。
  */
 
-export type EnemyType = 'Goblin' | 'Skeleton' | 'Wolf' | 'Orc' | 'Bat' | 'Slime' | 'Golem';
+export type EnemyType = 'Goblin' | 'Skeleton' | 'Wolf' | 'Orc' | 'Bat' | 'Slime' | 'Golem' | 'StoneGolemBoss';
 export type TowerType = 'Archer' | 'Cannon' | 'Mage' | 'Frost';
 export type TowerLevel = 1 | 2 | 3;
 
@@ -34,6 +34,16 @@ export interface EnemyConfig {
     castleDamage: number;
     /** 被攻击时瞄准点相对脚底的高度。 */
     aimHeight: number;
+    /** 是否为 Boss；Boss 会启用阶段切换与召唤逻辑。 */
+    isBoss?: boolean;
+    /** 固定减伤值，仅对非穿透伤害生效。 */
+    armor?: number;
+    /** 减速抗性，0 表示完全受控，1 表示免疫。 */
+    slowResist?: number;
+    /** 波次血量倍率不生效，直接使用该固定血量。 */
+    hpOverride?: number;
+    /** Boss 生成时的整体缩放。 */
+    bossScale?: number;
 }
 
 /** 防御塔从当前等级升到下一级所需的一步配置。 */
@@ -63,6 +73,12 @@ export interface TowerConfig {
     chargeDuration: number;
     /** 溅射半径，0 表示单体伤害。 */
     splashRadius: number;
+    /** 命中后施加的减速比例（0.65 表示剩余 65% 移速）。 */
+    slowFactor?: number;
+    /** 减速持续时间（秒）。 */
+    slowDuration?: number;
+    /** 伤害是否无视护甲。 */
+    ignoreArmor?: boolean;
     /** 挂点缺失时使用的备用发射高度。 */
     muzzleHeight: number;
     /** 待机动画名，空字符串表示没有。 */
@@ -138,7 +154,7 @@ export interface WaveConfig {
 export const INITIAL_COINS = 200;
 export const INITIAL_CASTLE_HP = 20;
 /** 进入关卡后多久开始第一波。 */
-export const FIRST_WAVE_DELAY = 4;
+export const FIRST_WAVE_DELAY = 8;
 /** 一波清空后多久开始下一波。 */
 export const NEXT_WAVE_DELAY = 4;
 
@@ -260,7 +276,43 @@ export const ENEMY_CONFIGS: Record<EnemyType, EnemyConfig> = {
     Bat: { prefabPath: 'EnemyFabs/Bat', maxHp: 70, speed: 1.9, reward: 10, castleDamage: 1, aimHeight: 0.8 },
     Slime: { prefabPath: 'EnemyFabs/Slime', maxHp: 160, speed: 0.8, reward: 15, castleDamage: 1, aimHeight: 0.4 },
     Golem: { prefabPath: 'EnemyFabs/Golem', maxHp: 450, speed: 0.65, reward: 35, castleDamage: 3, aimHeight: 0.9 },
+    StoneGolemBoss: {
+        prefabPath: 'EnemyFabs/Golem',
+        maxHp: 5200,
+        speed: 0.42,
+        reward: 220,
+        castleDamage: 10,
+        aimHeight: 1.35,
+        isBoss: true,
+        armor: 12,
+        slowResist: 0.5,
+        hpOverride: 5200,
+        bossScale: 1.6,
+    },
 };
+
+/** 石头人 Boss 的三阶段参数。 */
+export const BOSS_CONFIG = {
+    /** 血量降到该比例进入裂石召唤阶段。 */
+    phaseTwoHpRatio: 0.7,
+    /** 血量降到该比例进入崩山加速阶段。 */
+    phaseThreeHpRatio: 0.4,
+    /** 裂石阶段每多久召唤一次。 */
+    summonInterval: 4,
+    /** 每次召唤的 Goblin 数量。 */
+    summonCount: 2,
+    /** 场上同时存在的召唤物上限，避免无限滚雪球。 */
+    maxSummons: 8,
+    /** 召唤物使用的怪物类型。 */
+    summonEnemyType: 'Goblin' as EnemyType,
+    /** 崩山阶段的移速倍率。 */
+    finalPhaseSpeedMultiplier: 1.6,
+} as const;
+
+/** 按波次血量倍率计算击杀奖励：对数缩放，避免高波次金币失控。 */
+export function getWaveReward(baseReward: number, hpMultiplier: number): number {
+    return Math.round(baseReward * (1 + 0.35 * Math.log(Math.max(1, hpMultiplier))));
+}
 
 // ===================== 防御塔数值 =====================
 export const TOWER_NAMES: Record<TowerType, string> = {
@@ -348,6 +400,7 @@ export const TOWER_CONFIGS: Record<TowerType, TowerConfig> = {
         projectileMode: 'single',
         chargeDuration: 0,
         splashRadius: 0,
+        ignoreArmor: true,
         muzzleHeight: 1.5,
         idleAnimation: 'Idle',
         attackAnimation: 'Attack',
@@ -374,13 +427,15 @@ export const TOWER_CONFIGS: Record<TowerType, TowerConfig> = {
         prefabPath: 'TowerFabs/FrostTowerL1',
         projectilePath: 'TowerFabs/IceShard',
         cost: 110,
-        damage: 30,
+        damage: 42,
         range: 5,
         attackInterval: 1.3,
         projectileSpeed: 10,
         projectileMode: 'straightSplash',
         chargeDuration: 0.45,
         splashRadius: 1.4,
+        slowFactor: 0.65,
+        slowDuration: 1.2,
         muzzleHeight: 1.45,
         idleAnimation: 'Idle',
         attackAnimation: 'Attack',
@@ -448,56 +503,65 @@ export function getTowerRefund(towerType: TowerType, level: number): number {
 }
 
 // ===================== 波次编排 =====================
-// 第一波: 第一批即生成 5 只，之后每批间隔 5 秒，总计 40 只。
+// 六波心流节拍：首波轻、前五波按倍数增阻，第六波以石头人 Boss 收尾。
 export const WAVE_CONFIGS: WaveConfig[] = [
     {
         hpMultiplier: 1,
-        batchInterval: 5,
+        batchInterval: 4.5,
         batches: [
-            { enemyType: 'Goblin', count: 5 },
-            { enemyType: 'Goblin', count: 10 },
-            { enemyType: 'Goblin', count: 15 },
-            { enemyType: 'Goblin', count: 20 },
+            { enemyType: 'Goblin', count: 4 },
+            { enemyType: 'Goblin', count: 6 },
+            { enemyType: 'Skeleton', count: 3 },
         ],
     },
     {
-        hpMultiplier: 1.1,
-        batchInterval: 5,
+        hpMultiplier: 1.17,
+        batchInterval: 4.5,
         batches: [
+            { enemyType: 'Goblin', count: 6 },
+            { enemyType: 'Skeleton', count: 8 },
+            { enemyType: 'Wolf', count: 6 },
+            { enemyType: 'Goblin', count: 8 },
+        ],
+    },
+    {
+        hpMultiplier: 1.37,
+        batchInterval: 4.2,
+        batches: [
+            { enemyType: 'Wolf', count: 8 },
             { enemyType: 'Skeleton', count: 10 },
-            { enemyType: 'Goblin', count: 15 },
-            { enemyType: 'Wolf', count: 10 },
-            { enemyType: 'Skeleton', count: 15 },
-        ],
-    },
-    {
-        hpMultiplier: 1.25,
-        batchInterval: 5,
-        batches: [
-            { enemyType: 'Wolf', count: 15 },
-            { enemyType: 'Orc', count: 10 },
-            { enemyType: 'Slime', count: 15 },
-            { enemyType: 'Skeleton', count: 20 },
-        ],
-    },
-    {
-        hpMultiplier: 1.4,
-        batchInterval: 5,
-        batches: [
-            { enemyType: 'Bat', count: 15 },
-            { enemyType: 'Slime', count: 15 },
-            { enemyType: 'Orc', count: 15 },
-            { enemyType: 'Golem', count: 5 },
+            { enemyType: 'Orc', count: 6 },
+            { enemyType: 'Slime', count: 8 },
         ],
     },
     {
         hpMultiplier: 1.6,
-        batchInterval: 5,
+        batchInterval: 4,
         batches: [
-            { enemyType: 'Wolf', count: 20 },
-            { enemyType: 'Orc', count: 20 },
-            { enemyType: 'Golem', count: 10 },
-            { enemyType: 'Skeleton', count: 20 },
+            { enemyType: 'Bat', count: 10 },
+            { enemyType: 'Slime', count: 10 },
+            { enemyType: 'Orc', count: 10 },
+            { enemyType: 'Golem', count: 4 },
+        ],
+    },
+    {
+        hpMultiplier: 1.87,
+        batchInterval: 3.8,
+        batches: [
+            { enemyType: 'Wolf', count: 12 },
+            { enemyType: 'Orc', count: 12 },
+            { enemyType: 'Bat', count: 12 },
+            { enemyType: 'Golem', count: 6 },
+            { enemyType: 'Skeleton', count: 12 },
+        ],
+    },
+    {
+        hpMultiplier: 2.19,
+        batchInterval: 4.5,
+        batches: [
+            { enemyType: 'Golem', count: 4 },
+            { enemyType: 'Orc', count: 10 },
+            { enemyType: 'StoneGolemBoss', count: 1 },
         ],
     },
 ];

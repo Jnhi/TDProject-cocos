@@ -111,7 +111,7 @@ export class Projectile extends Component {
             if (this.config.projectileMode === 'straightSplash') {
                 this.applySplashDamage(this.targetPosition);
             } else {
-                this.target.takeDamage(this.config.damage);
+                this.target.takeDamage(this.config.damage, this.config.ignoreArmor ?? false);
             }
             this.node.destroy();
             return;
@@ -154,8 +154,12 @@ export class Projectile extends Component {
 
         this.context?.spawnExplosion(position, config.splashRadius);
         const targets = this.context?.getEnemiesInRadius(position, config.splashRadius) || [];
+        const ignoreArmor = config.ignoreArmor ?? false;
         for (const enemy of targets) {
-            enemy.takeDamage(config.damage);
+            enemy.takeDamage(config.damage, ignoreArmor);
+            if (enemy.isAlive && config.slowFactor !== undefined && config.slowDuration !== undefined) {
+                enemy.applySlow(config.slowFactor, config.slowDuration);
+            }
         }
     }
 }

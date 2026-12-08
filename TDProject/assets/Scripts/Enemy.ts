@@ -1,6 +1,6 @@
-import { _decorator, Animation, AnimationClip, Component, Vec3 } from 'cc';
+import { _decorator, Animation, AnimationClip, Component, log, Vec3 } from 'cc';
 import type { BattleContext } from './core/BattleContext';
-import { ENEMY_MOTION_CONFIG } from './GameConfig';
+import { BOSS_CONFIG, ENEMY_MOTION_CONFIG } from './GameConfig';
 import type { EnemyConfig } from './GameConfig';
 import { findAnimation, playAnimation } from './utils/AnimationUtil';
 
@@ -53,6 +53,14 @@ export class Enemy extends Component {
     public aimHeight = 0.5;
     /** 已走过的总距离，用于塔优先攻击最靠前的怪物。 */
     public distanceTravelled = 0;
+    /** 是否为 Boss。 */
+    public isBoss = false;
+    /** 是否为 Boss 召唤物，用于限制同屏数量。 */
+    public isBossSummon = false;
+    /** 当前固定减伤，Boss 崩山阶段会清零。 */
+    public armor = 0;
+    /** 减速抗性，0 表示完全受控，1 表示免疫。 */
+    public slowResist = 0;
 
     private context: BattleContext | null = null;
     private path: Vec3[] = [];
@@ -82,6 +90,18 @@ export class Enemy extends Component {
     // ===================== 受击反馈 =====================
     /** 受击减速剩余时间。 */
     private flinchTimer = 0;
+    /** 冰霜塔持续减速剩余时间。 */
+    private slowTimer = 0;
+    /** 当前持续减速后的移速比例。 */
+    private slowFactorCurrent = 1;
+
+    // ===================== Boss 阶段 =====================
+    /** 当前阶段：1 岩壳 / 2 裂石 / 3 崩山。 */
+    private bossPhase = 1;
+    /** 裂石阶段的下一次召唤倒计时。 */
+    private bossSummonTimer = 0;
+    /** 出生波次倍率，用于召唤物继承同波强度。 */
+    private waveHpMultiplier = 1;
 
     // ===================== 复用临时向量 =====================
     /** 当前平滑后的路径方向。 */
@@ -106,7 +126,8 @@ export class Enemy extends Component {
      * @param maxHp         当前波次加成后的血量
      * @param path          路径世界坐标（从出生点依次到终点）
      * @param laneOffset    formation 分配的车道偏移
-     * @param startDistance 初始行进距离（负数用于在出生点后方排队）
+     * @param startDistance    初始行进距离（负数用于在出生点后方排队）
+     * @param waveHpMultiplier 当前波次血量倍率，Boss 召唤物会继承该强度
      */
     public initialize(
         context: BattleContext,
@@ -115,6 +136,7 @@ export class Enemy extends Component {
         path: Vec3[],
         laneOffset: number,
         startDistance: number,
+        waveHpMultiplier = 1,
     ): void {
         this.context = context;
         this.maxHp = maxHp;
@@ -123,6 +145,15 @@ export class Enemy extends Component {
         this.reward = config.reward;
         this.castleDamage = config.castleDamage;
         this.aimHeight = config.aimHeight;
+        this.isBoss = config.isBoss ?? false;
+        this.isBossSummon = false;
+        this.armor = config.armor ?? 0;
+        this.slowResist = config.slowResist ?? 0;
+        this.waveHpMultiplier = Math.max(1, waveHpMultiplier);
+        this.slowTimer = 0;
+        this.slowFactorCurrent = 1;
+        this.bossPhase = 1;
+        this.bossSummonTimer = BOSS_CONFIG.summonInterval;
 
         // 个体差异：速度与动画速度同步随机，避免滑步。
         const motion = ENEMY_MOTION_CONFIG;
@@ -177,11 +208,21 @@ export class Enemy extends Component {
         if (this.flinchTimer > 0) {
             this.flinchTimer = Math.max(0, this.flinchTimer - deltaTime);
         }
+        if (this.slowTimer > 0) {
+            this.slowTimer = Math.max(0, this.slowTimer - deltaTime);
+            if (this.slowTimer === 0) {
+                this.slowFactorCurrent = 1;
+            }
+        }
 
-        // 1. 纵向推进：个体速度差异 + 受击减速。
-        const slowFactor = this.flinchTimer > 0 ? ENEMY_MOTION_CONFIG.hitSlowFactor : 1;
-        let movement = this.speed * this.speedJitter * slowFactor * deltaTime;
+        // 1. 纵向推进：个体速度差异 + 受击减速 + 冰霜持续减速，均受减速抗性影响。
+        const flinchRaw = this.flinchTimer > 0 ? ENEMY_MOTION_CONFIG.hitSlowFactor : 1;
+        const flinchFactor = 1 - (1 - flinchRaw) * (1 - this.slowResist);
+        const controlFactor = this.slowTimer > 0 ? this.slowFactorCurrent : 1;
+        let movement = this.speed * this.speedJitter * flinchFactor * controlFactor * deltaTime;
         this.distanceTravelled += movement;
+
+        this.updateBossSummon(deltaTime);
 
         while (movement > 0) {
             // 已经走完最后一段，抵达终点。
@@ -326,17 +367,74 @@ export class Enemy extends Component {
         return out;
     }
 
-    /** 受到伤害；血量归零时死亡，否则播放受击反馈。 */
-    public takeDamage(amount: number): void {
-        if (!this.isAlive) {
+    /**
+     * 受到伤害；血量归零时死亡，否则播放受击反馈。
+     * @param ignoreArmor 穿透伤害（法师塔）无视当前护甲。
+     */
+    public takeDamage(amount: number, ignoreArmor = false): void {
+        if (!this.isAlive || amount <= 0) {
             return;
         }
-        this.hp = Math.max(0, this.hp - amount);
+        const actualDamage = ignoreArmor ? amount : Math.max(1, amount - this.armor);
+        this.hp = Math.max(0, this.hp - actualDamage);
         if (this.hp <= 0) {
             this.die();
             return;
         }
+        if (this.isBoss) {
+            this.updateBossPhase();
+        }
         this.flinch();
+    }
+
+    /** 施加持续减速；Boss 等怪物按 slowResist 抵消一部分控制强度。 */
+    public applySlow(factor: number, duration: number): void {
+        if (!this.isAlive || duration <= 0 || factor >= 1) {
+            return;
+        }
+        const controlled = 1 - clamp(factor, 0, 1);
+        const effectiveFactor = 1 - controlled * (1 - clamp(this.slowResist, 0, 1));
+        this.slowFactorCurrent = Math.min(this.slowFactorCurrent, effectiveFactor);
+        this.slowTimer = Math.max(this.slowTimer, duration);
+    }
+
+    /** 根据剩余血量切换 Boss 阶段；阶段只会向前推进。 */
+    private updateBossPhase(): void {
+        const hpRatio = this.maxHp > 0 ? this.hp / this.maxHp : 0;
+        const nextPhase = hpRatio <= BOSS_CONFIG.phaseThreeHpRatio
+            ? 3
+            : hpRatio <= BOSS_CONFIG.phaseTwoHpRatio ? 2 : 1;
+        if (nextPhase <= this.bossPhase) {
+            return;
+        }
+
+        this.bossPhase = nextPhase;
+        if (nextPhase === 2) {
+            this.bossSummonTimer = BOSS_CONFIG.summonInterval;
+            log('[TowerDefense] 石头人进入裂石阶段：开始召唤 Goblin。');
+        } else if (nextPhase === 3) {
+            this.armor = 0;
+            this.speed *= BOSS_CONFIG.finalPhaseSpeedMultiplier;
+            log('[TowerDefense] 石头人进入崩山阶段：岩壳破碎并加速。');
+        }
+    }
+
+    /** 裂石阶段定时召唤 Goblin；死亡或离开该阶段后自然停止。 */
+    private updateBossSummon(deltaTime: number): void {
+        if (!this.isBoss || this.bossPhase !== 2 || !this.context) {
+            return;
+        }
+        this.bossSummonTimer -= deltaTime;
+        if (this.bossSummonTimer > 0) {
+            return;
+        }
+        this.bossSummonTimer = BOSS_CONFIG.summonInterval;
+        this.context.spawnReinforcement(
+            this,
+            BOSS_CONFIG.summonEnemyType,
+            this.waveHpMultiplier,
+            BOSS_CONFIG.summonCount,
+        );
     }
 
     /**

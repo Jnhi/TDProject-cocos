@@ -20,6 +20,7 @@ import { CameraController } from './CameraController';
 import { Enemy } from './Enemy';
 import { Tower } from './Tower';
 import {
+    BOSS_CONFIG,
     COIN_DROP_CONFIG,
     ENEMY_CONFIGS,
     FORMATION_COLUMNS,
@@ -32,8 +33,9 @@ import {
     getTowerLevelConfig,
     getTowerRefund,
     getTowerUpgradeCost,
+    getWaveReward,
 } from './GameConfig';
-import type { TowerConfig, TowerLevel, TowerType } from './GameConfig';
+import type { EnemyType, TowerConfig, TowerLevel, TowerType } from './GameConfig';
 import { AssetLibrary } from './core/AssetLibrary';
 import { GameSessionState } from './core/GameSessionState';
 import type { BattleContext } from './core/BattleContext';
@@ -297,13 +299,12 @@ export class GameManager extends Component implements BattleContext {
     private spawnBatch(waveIndex: number, batchIndex: number): void {
         const wave = WAVE_CONFIGS[waveIndex];
         const batch = wave.batches[batchIndex];
-        const prefab = this.prefabs.enemies[batch.enemyType];
-        if (!prefab || !this.enemyRoot) {
+        if (!batch) {
             return;
         }
 
         const enemyConfig = ENEMY_CONFIGS[batch.enemyType];
-        const maxHp = Math.round(enemyConfig.maxHp * wave.hpMultiplier);
+        const maxHp = enemyConfig.hpOverride ?? Math.round(enemyConfig.maxHp * wave.hpMultiplier);
 
         for (let index = 0; index < batch.count; index += 1) {
             const column = index % FORMATION_COLUMNS;
@@ -311,15 +312,46 @@ export class GameManager extends Component implements BattleContext {
             const laneOffset = (column - (FORMATION_COLUMNS - 1) * 0.5) * FORMATION_LANE_SPACING;
             const startDistance = -row * FORMATION_ROW_SPACING;
 
-            const enemyNode = instantiate(prefab);
-            enemyNode.parent = this.enemyRoot;
-            const enemy = enemyNode.getComponent(Enemy) || enemyNode.addComponent(Enemy);
-            enemy.initialize(this, enemyConfig, maxHp, this.path, laneOffset, startDistance);
-            if (this.gameCamera && this.prefabs.healthBar) {
-                EnemyHealthBar.attach(enemy, this.gameCamera, this.prefabs.healthBar);
-            }
-            this.combat.registerEnemy(enemy);
+            this.spawnEnemyInstance(
+                batch.enemyType,
+                maxHp,
+                laneOffset,
+                startDistance,
+                wave.hpMultiplier,
+            );
         }
+    }
+
+    /** 统一生成一只怪物：波次奖励、Boss 缩放、血条与注册都在这里完成。 */
+    private spawnEnemyInstance(
+        enemyType: EnemyType,
+        maxHp: number,
+        laneOffset: number,
+        startDistance: number,
+        hpMultiplier: number,
+        isBossSummon = false,
+    ): void {
+        const prefab = this.prefabs.enemies[enemyType];
+        const config = ENEMY_CONFIGS[enemyType];
+        if (!prefab || !this.enemyRoot) {
+            return;
+        }
+
+        const enemyNode = instantiate(prefab);
+        enemyNode.parent = this.enemyRoot;
+        if (config.bossScale) {
+            enemyNode.setScale(config.bossScale, config.bossScale, config.bossScale);
+        }
+
+        const enemy = enemyNode.getComponent(Enemy) || enemyNode.addComponent(Enemy);
+        enemy.initialize(this, config, maxHp, this.path, laneOffset, startDistance, hpMultiplier);
+        enemy.isBossSummon = isBossSummon;
+        enemy.reward = getWaveReward(config.reward, hpMultiplier);
+
+        if (this.gameCamera && this.prefabs.healthBar) {
+            EnemyHealthBar.attach(enemy, this.gameCamera, this.prefabs.healthBar);
+        }
+        this.combat.registerEnemy(enemy);
     }
 
     // ===================== BattleContext =====================
@@ -348,6 +380,43 @@ export class GameManager extends Component implements BattleContext {
 
     public spawnExplosion(position: Vec3, _radius: number): void {
         this.explosionEffect?.play(position);
+    }
+
+    /** Boss 裂石召唤：在源怪物附近生成 Goblin，并限制同屏召唤物数量。 */
+    public spawnReinforcement(
+        source: Enemy,
+        enemyType: EnemyType,
+        hpMultiplier: number,
+        count: number,
+    ): void {
+        if (!this.session.isReady || this.session.isEnded || !this.enemyRoot) {
+            return;
+        }
+
+        const activeSummons = this.combat.activeEnemies.filter((enemy) => enemy.isBossSummon).length;
+        const remaining = Math.max(0, BOSS_CONFIG.maxSummons - activeSummons);
+        const spawnCount = Math.min(count, remaining);
+        if (spawnCount <= 0) {
+            return;
+        }
+
+        const config = ENEMY_CONFIGS[enemyType];
+        const maxHp = Math.round(config.maxHp * Math.max(1, hpMultiplier));
+        const startDistance = Math.max(0, source.distanceTravelled - FORMATION_ROW_SPACING);
+
+        for (let index = 0; index < spawnCount; index += 1) {
+            const side = index % 2 === 0 ? -1 : 1;
+            const row = Math.floor(index / 2);
+            const laneOffset = side * FORMATION_LANE_SPACING * (1 + row);
+            this.spawnEnemyInstance(
+                enemyType,
+                maxHp,
+                laneOffset,
+                startDistance,
+                hpMultiplier,
+                true,
+            );
+        }
     }
 
     public onEnemyKilled(enemy: Enemy): void {

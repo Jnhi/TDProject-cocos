@@ -1,6 +1,6 @@
 import type { Vec3 } from 'cc';
 import type { Enemy } from '../Enemy';
-import type { TowerConfig, TowerType } from '../GameConfig';
+import type { EnemyType, TowerConfig, TowerType } from '../GameConfig';
 
 /**
  * 战斗上下文（契约层）。
@@ -40,6 +40,14 @@ export interface BattleContext {
 
     /** 在指定位置播放炸弹爆炸特效。 */
     spawnExplosion(position: Vec3, radius: number): void;
+
+    /** Boss 裂石召唤：在源怪物附近补充指定类型的怪物。 */
+    spawnReinforcement(
+        source: Enemy,
+        enemyType: EnemyType,
+        hpMultiplier: number,
+        count: number,
+    ): void;
 
     /** 怪物被击杀：结算金币。 */
     onEnemyKilled(enemy: Enemy): void;
