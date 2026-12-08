@@ -93,10 +93,10 @@
       "name": "Attack.animation",
       "userData": {
         "gltfIndex": 1,
-        "wrapMode": 2,
+        "wrapMode": 1,
         "sample": 30,
         "span": {
-          "from": 0,
+          "from": 2.3333333333333335,
           "to": 3.0333333015441895
         },
         "events": []
@@ -245,9 +245,9 @@
         "splits": [
           {
             "name": "Attack",
-            "from": 0,
+            "from": 2.3333333333333335,
             "to": 3.0333333015441895,
-            "wrapMode": 2,
+            "wrapMode": 1,
             "previousId": "2cd1c"
           }
         ]
