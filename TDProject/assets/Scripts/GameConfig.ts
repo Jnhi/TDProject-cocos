@@ -34,6 +34,8 @@ export interface EnemyConfig {
     castleDamage: number;
     /** 被攻击时瞄准点相对脚底的高度。 */
     aimHeight: number;
+    /** 血条上显示的敌人名称，Boss 专用。 */
+    displayName?: string;
     /** 是否为 Boss；Boss 会启用阶段切换与召唤逻辑。 */
     isBoss?: boolean;
     /** 固定减伤值，仅对非穿透伤害生效。 */
@@ -278,6 +280,7 @@ export const ENEMY_CONFIGS: Record<EnemyType, EnemyConfig> = {
     Golem: { prefabPath: 'EnemyFabs/Golem', maxHp: 450, speed: 0.65, reward: 35, castleDamage: 3, aimHeight: 0.9 },
     StoneGolemBoss: {
         prefabPath: 'EnemyFabs/Golem',
+        displayName: '石头人 · 裂山巨像',
         maxHp: 5200,
         speed: 0.42,
         reward: 220,

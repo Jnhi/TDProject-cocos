@@ -2,6 +2,7 @@ import { _decorator, Animation, AnimationClip, Component, log, Vec3 } from 'cc';
 import type { BattleContext } from './core/BattleContext';
 import { BOSS_CONFIG, ENEMY_MOTION_CONFIG } from './GameConfig';
 import type { EnemyConfig } from './GameConfig';
+import { SlowTintEffect } from './effects/SlowTintEffect';
 import { findAnimation, playAnimation } from './utils/AnimationUtil';
 
 const { ccclass } = _decorator;
@@ -55,6 +56,8 @@ export class Enemy extends Component {
     public distanceTravelled = 0;
     /** 是否为 Boss。 */
     public isBoss = false;
+    /** 血条上显示的名称。 */
+    public displayName = '';
     /** 是否为 Boss 召唤物，用于限制同屏数量。 */
     public isBossSummon = false;
     /** 当前固定减伤，Boss 崩山阶段会清零。 */
@@ -94,6 +97,11 @@ export class Enemy extends Component {
     private slowTimer = 0;
     /** 当前持续减速后的移速比例。 */
     private slowFactorCurrent = 1;
+
+    /** 是否处于冰霜塔的持续减速中，供表现层读取。 */
+    public get isSlowed(): boolean {
+        return this.slowTimer > 0;
+    }
 
     // ===================== Boss 阶段 =====================
     /** 当前阶段：1 岩壳 / 2 裂石 / 3 崩山。 */
@@ -145,6 +153,7 @@ export class Enemy extends Component {
         this.reward = config.reward;
         this.castleDamage = config.castleDamage;
         this.aimHeight = config.aimHeight;
+        this.displayName = config.displayName ?? '';
         this.isBoss = config.isBoss ?? false;
         this.isBossSummon = false;
         this.armor = config.armor ?? 0;
@@ -171,6 +180,12 @@ export class Enemy extends Component {
         this.segmentDistance = startDistance + randBetween(-motion.spawnStagger, motion.spawnStagger);
         this.distanceTravelled = this.segmentDistance;
         this.isAlive = true;
+
+        let tintEffect = this.getComponent(SlowTintEffect);
+        if (!tintEffect) {
+            tintEffect = this.node.addComponent(SlowTintEffect);
+        }
+        tintEffect.initialize(this);
 
         this.animation = findAnimation(this.node);
         playAnimation(this.animation, 'Walk', AnimationClip.WrapMode.Loop, 0.1, this.walkAnimSpeed);

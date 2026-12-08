@@ -1,4 +1,16 @@
-import { _decorator, Camera, Component, instantiate, Node, Prefab, SpriteRenderer } from 'cc';
+import {
+    _decorator,
+    Camera,
+    Color,
+    Component,
+    instantiate,
+    Label,
+    Layers,
+    Node,
+    Prefab,
+    SpriteRenderer,
+    UITransform,
+} from 'cc';
 import type { Enemy } from '../Enemy';
 import { ENEMY_HEALTH_BAR_CONFIG } from '../GameConfig';
 
@@ -24,6 +36,7 @@ export class EnemyHealthBar extends Component {
     private enemy: Enemy | null = null;
     private camera: Camera | null = null;
     private fillNode: Node | null = null;
+    private nameLabel: Label | null = null;
     private fillWidth = 0.6;
     private lastRatio = -1;
 
@@ -48,6 +61,27 @@ export class EnemyHealthBar extends Component {
             child.layer = root.layer;
         });
 
+        // Boss 名字：运行时创建 Label，不依赖 barHp 预制体里预先放节点。
+        const nameNode = new Node('txtBossName');
+        nameNode.layer = Layers.Enum.UI_2D;
+        nameNode.parent = root;
+        nameNode.setPosition(0, 0.3, 0.02);
+        nameNode.setScale(0.01, 0.01, 0.01);
+
+        const nameTransform = nameNode.addComponent(UITransform);
+        nameTransform.setContentSize(180, 36);
+        nameTransform.setAnchorPoint(0.5, 0.5);
+
+        const nameLabel = nameNode.addComponent(Label);
+        nameLabel.string = enemy.displayName || 'BOSS';
+        nameLabel.fontSize = 28;
+        nameLabel.lineHeight = 32;
+        nameLabel.color = new Color(255, 214, 120, 255);
+        nameLabel.horizontalAlign = Label.HorizontalAlign.CENTER;
+        nameLabel.verticalAlign = Label.VerticalAlign.CENTER;
+        nameLabel.overflow = Label.Overflow.SHRINK;
+        nameNode.active = enemy.isBoss;
+
         const fillNode = root.getChildByName('SpriteRenderer');
         if (!fillNode) {
             root.destroy();
@@ -63,6 +97,7 @@ export class EnemyHealthBar extends Component {
         healthBar.enemy = enemy;
         healthBar.camera = camera;
         healthBar.fillNode = fillNode;
+        healthBar.nameLabel = nameLabel;
         healthBar.fillWidth = fillWidth;
         healthBar.applyRatio(clamp01(enemy.hp / enemy.maxHp));
         return healthBar;
@@ -77,6 +112,17 @@ export class EnemyHealthBar extends Component {
         // 血条作为 billboard 始终面向主相机。
         if (this.camera && this.camera.node) {
             this.node.worldRotation = this.camera.node.worldRotation;
+        }
+
+        if (this.nameLabel) {
+            const showName = this.enemy.isBoss;
+            if (this.nameLabel.node.active !== showName) {
+                this.nameLabel.node.active = showName;
+            }
+            const name = this.enemy.displayName || 'BOSS';
+            if (this.nameLabel.string !== name) {
+                this.nameLabel.string = name;
+            }
         }
 
         const ratio = clamp01(this.enemy.hp / this.enemy.maxHp);
