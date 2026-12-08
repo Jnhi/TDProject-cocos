@@ -66,10 +66,10 @@ export class TowerChoosePanelView {
         }
     }
 
-    /** 根据金币与基座状态刷新按钮可点击性。 */
+    /** 只按基座状态决定按钮是否可点；金币不足时仍允许点击，由上层弹提示。 */
     public refresh(coins: number, canBuildSpot: boolean): void {
-        for (const [towerType, item] of this.chooseItems) {
-            item.okButton.interactable = canBuildSpot && coins >= TOWER_CONFIGS[towerType].cost;
+        for (const item of this.chooseItems.values()) {
+            item.okButton.interactable = canBuildSpot;
         }
     }
 

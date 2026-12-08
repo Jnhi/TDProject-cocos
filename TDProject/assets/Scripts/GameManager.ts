@@ -3,6 +3,7 @@ import {
     Button,
     Camera,
     Component,
+    director,
     error,
     EventTouch,
     find,
@@ -50,18 +51,22 @@ import { SoundLayer } from './systems/SoundLayer';
 import { WaveDirector } from './systems/WaveDirector';
 import { SCENE_PATHS, UI_PATHS } from './ui/UiPaths';
 import { HudView } from './views/HudView';
+import { MessageDialogView } from './views/MessageDialogView';
 import { TowerChoosePanelView } from './views/TowerChoosePanelView';
 import { TowerDetailPanelView } from './views/TowerDetailPanelView';
 import type { TowerDetailViewData } from './views/TowerDetailPanelView';
 
 const { ccclass, property } = _decorator;
 
+/** 快进按钮的循环档位。 */
+const SPEED_STEPS = [1, 2, 3] as const;
+
 /**
  * 游戏总控（编排层）。
  *
  * 职责边界：
  * - EconomyService / GameSessionState / TowerRules：纯逻辑；
- * - HudView / TowerChoosePanelView / TowerDetailPanelView：UI；
+ * - HudView / TowerChoosePanelView / TowerDetailPanelView / MessageDialogView：UI；
  * - AssetLibrary / PrefabCatalog / SoundLayer：资源与音效；
  * - CombatSystem / WaveDirector / 实体组件：战斗；
  * - GameManager：只负责生命周期、依赖装配与事件编排。
@@ -113,6 +118,7 @@ export class GameManager extends Component implements BattleContext {
     private hudView: HudView | null = null;
     private choosePanel: TowerChoosePanelView | null = null;
     private detailPanel: TowerDetailPanelView | null = null;
+    private messageDialog: MessageDialogView | null = null;
 
     // ===================== 场景状态 =====================
     private readonly buildSpots: BuildSpot[] = [];
@@ -124,9 +130,13 @@ export class GameManager extends Component implements BattleContext {
     private coinEffect: CoinDropEffect | null = null;
     private explosionRoot: Node | null = null;
     private explosionEffect: ExplosionEffect | null = null;
+    private speedIndex = 0;
+    private speedScale = 1;
+    private originalTick: typeof director.tick | null = null;
 
     protected onLoad(): void {
         GameManager.instance = this;
+        this.installTimeScale();
 
         this.resolveHud();
         this.resolveViews();
@@ -146,6 +156,7 @@ export class GameManager extends Component implements BattleContext {
 
     protected onDestroy(): void {
         this.unbindInput();
+        this.restoreTimeScale();
         this.assets.releaseAll();
         if (GameManager.instance === this) {
             GameManager.instance = null;
@@ -166,7 +177,14 @@ export class GameManager extends Component implements BattleContext {
         this.gameCamera = this.gameCamera || find(SCENE_PATHS.gameCamera)?.getComponent(Camera) || null;
         this.cameraController = this.cameraController || this.gameCamera?.getComponent(CameraController) || null;
 
-        this.hudView = new HudView(this.coinLabel, this.hpLabel, this.waveLabel);
+        this.hudView = new HudView(
+            this.coinLabel,
+            this.hpLabel,
+            this.waveLabel,
+            find(UI_PATHS.fastButton)?.getComponent(Button) || null,
+            find(UI_PATHS.fastLabel)?.getComponent(Label) || null,
+        );
+        this.hudView.initializeControls(() => this.cycleSpeed());
 
         this.choosePanel = new TowerChoosePanelView(
             find(UI_PATHS.chooseTowerPanel),
@@ -193,6 +211,14 @@ export class GameManager extends Component implements BattleContext {
             () => this.tryRecycleTower(),
         );
         this.detailPanel.initialize();
+
+        this.messageDialog = new MessageDialogView(
+            find(UI_PATHS.messagePanel),
+            find(UI_PATHS.messageLabel)?.getComponent(Label) || null,
+            find(UI_PATHS.messageOkBtn)?.getComponent(Button) || null,
+            find(UI_PATHS.messageCloseBtn)?.getComponent(Button) || null,
+        );
+        this.messageDialog.initialize();
     }
 
     /** 给 Node/Tower 下的每个基座挂上 BuildSpot 并注册。 */
@@ -550,13 +576,40 @@ export class GameManager extends Component implements BattleContext {
         );
     }
 
+    /** 统一弹出信息提示；后续其它玩法提示都走这里。 */
+    private showMessage(message: string): void {
+        this.messageDialog?.show(message);
+    }
+
     private tryBuildTower(towerType: TowerType): void {
         const spot = this.selectedBuildSpot;
         const prefab = this.prefabs.towers[towerType];
         const config = getTowerLevelConfig(towerType, 1);
         const rule = canBuildTower(towerType, spot?.isOccupied ?? true, this.economy.coins);
 
-        if (!spot || !prefab || !rule.ok || !this.economy.spend(config.cost)) {
+        if (!spot) {
+            this.showMessage('请先选择一个建塔位置。');
+            this.refreshChooseItems();
+            return;
+        }
+        if (!rule.ok) {
+            if (rule.reason === 'insufficient-coins') {
+                this.showMessage(`金币不足，建造需要 ${config.cost} 金币。`);
+            } else if (rule.reason === 'occupied') {
+                this.showMessage('这个位置已经有塔了。');
+            } else {
+                this.showMessage('暂时无法建造这座塔。');
+            }
+            this.refreshChooseItems();
+            return;
+        }
+        if (!prefab) {
+            this.showMessage('塔模型加载失败，请稍后再试。');
+            this.refreshChooseItems();
+            return;
+        }
+        if (!this.economy.spend(config.cost)) {
+            this.showMessage(`金币不足，建造需要 ${config.cost} 金币。`);
             this.refreshChooseItems();
             return;
         }
@@ -658,13 +711,26 @@ export class GameManager extends Component implements BattleContext {
         const rule = canUpgradeTower(tower.kind, level, this.economy.coins, !!prefab);
 
         if (!rule.ok) {
-            if (rule.reason === 'missing-model') {
+            if (rule.reason === 'insufficient-coins') {
+                this.showMessage(`金币不足，升级需要 ${cost} 金币。`);
+            } else if (rule.reason === 'max-level') {
+                this.showMessage(`${TOWER_NAMES[tower.kind]} 已经是满级了。`);
+            } else if (rule.reason === 'missing-model') {
                 error(`[TowerDefense] 找不到 ${tower.kind} Lv${level + 1} 的塔模型。`);
+                this.showMessage('升级模型缺失，暂时无法升级。');
+            } else {
+                this.showMessage('暂时无法升级这座塔。');
             }
             this.refreshTowerDetailPanel();
             return;
         }
-        if (!prefab || !this.economy.spend(cost)) {
+        if (!prefab) {
+            this.showMessage('升级模型加载失败，请稍后再试。');
+            this.refreshTowerDetailPanel();
+            return;
+        }
+        if (!this.economy.spend(cost)) {
+            this.showMessage(`金币不足，升级需要 ${cost} 金币。`);
             this.refreshTowerDetailPanel();
             return;
         }
@@ -695,6 +761,7 @@ export class GameManager extends Component implements BattleContext {
     private tryRecycleTower(): void {
         const selected = this.getSelectedTower();
         if (!selected || !canRecycleTower(true).ok) {
+            this.showMessage('请先选择一座要回收的塔。');
             return;
         }
 
@@ -712,6 +779,37 @@ export class GameManager extends Component implements BattleContext {
     }
 
     // ===================== HUD =====================
+
+    /**
+     * 用 director.tick 包装实现全局倍速：Cocos 3.8 的组件 update 直接使用
+     * director.tick 传入的 dt，不走 Scheduler.setTimeScale，因此这里缩放源头 dt。
+     */
+    private installTimeScale(): void {
+        if (this.originalTick) {
+            return;
+        }
+        const original = director.tick;
+        this.originalTick = original;
+        director.tick = (dt: number): void => {
+            original.call(director, dt * this.speedScale);
+        };
+    }
+
+    private restoreTimeScale(): void {
+        if (this.originalTick) {
+            director.tick = this.originalTick;
+            this.originalTick = null;
+        }
+        this.speedScale = 1;
+    }
+
+    /** 快进按钮：x1 -> x2 -> x3 -> x1。 */
+    private cycleSpeed(): void {
+        this.speedIndex = (this.speedIndex + 1) % SPEED_STEPS.length;
+        this.speedScale = SPEED_STEPS[this.speedIndex];
+        this.hudView?.setSpeed(this.speedScale);
+        log(`[TowerDefense] 游戏速度 x${this.speedScale}。`);
+    }
 
     private updateUi(): void {
         this.hudView?.setCoins(this.economy.coins);

@@ -1,4 +1,4 @@
-import { Camera, find, Label, Vec3 } from 'cc';
+import { Button, Camera, find, Label, Vec3 } from 'cc';
 import { UI_PATHS } from '../ui/UiPaths';
 
 /**
@@ -14,8 +14,22 @@ export class HudView {
         private readonly coinLabel: Label | null,
         private readonly hpLabel: Label | null,
         private readonly waveLabel: Label | null,
+        private readonly fastButton: Button | null,
+        private readonly fastLabel: Label | null,
     ) {
         this.uiCamera = find(UI_PATHS.uiCamera)?.getComponent(Camera) || null;
+    }
+
+    /** 绑定快进按钮并把文案同步到初始状态。 */
+    public initializeControls(onSpeedChanged: () => void): void {
+        this.fastButton?.node.on(Button.EventType.CLICK, onSpeedChanged, this);
+        this.setSpeed(1);
+    }
+
+    public setSpeed(speed: number): void {
+        if (this.fastLabel) {
+            this.fastLabel.string = `x${speed}`;
+        }
     }
 
     public setCoins(coins: number): void {

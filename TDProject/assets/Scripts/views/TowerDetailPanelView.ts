@@ -88,8 +88,9 @@ export class TowerDetailPanelView {
                 ? `范围 ${data.currentRange}`
                 : `范围 ${data.currentRange}->${data.nextRange}`;
         }
+        // 升级按钮始终保持可点：满级、金币不足等情况由上层弹窗说明原因。
         if (this.upgradeBtn) {
-            this.upgradeBtn.interactable = data.canUpgrade;
+            this.upgradeBtn.interactable = true;
         }
 
         if (this.recycleLvLabel) {

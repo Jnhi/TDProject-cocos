@@ -3,9 +3,9 @@ import {
     Camera,
     Color,
     Component,
+    error,
     instantiate,
     Label,
-    Layers,
     Node,
     Prefab,
     SpriteRenderer,
@@ -19,6 +19,28 @@ const { ccclass } = _decorator;
 /** 将数值限制在 0~1。 */
 function clamp01(value: number): number {
     return Math.min(1, Math.max(0, value));
+}
+
+/** 递归同步节点层，让 RenderRoot2D 下的 Label 也使用主相机可见的 layer。 */
+function applyLayerRecursively(node: Node, layer: number): void {
+    node.layer = layer;
+    for (const child of node.children) {
+        applyLayerRecursively(child, layer);
+    }
+}
+
+/** 递归按名字查找节点。 */
+function findNodeByName(node: Node, name: string): Node | null {
+    if (node.name === name) {
+        return node;
+    }
+    for (const child of node.children) {
+        const found = findNodeByName(child, name);
+        if (found) {
+            return found;
+        }
+    }
+    return null;
 }
 
 /**
@@ -53,34 +75,31 @@ export class EnemyHealthBar extends Component {
 
         const config = ENEMY_HEALTH_BAR_CONFIG;
         const root = instantiate(prefab);
-        root.layer = enemy.node.layer;
         root.parent = enemy.node;
         root.setPosition(0, enemy.aimHeight + config.heightOffset, 0);
         root.setScale(config.rootScale, config.rootScale, config.rootScale);
-        root.children.forEach((child) => {
-            child.layer = root.layer;
-        });
+        applyLayerRecursively(root, enemy.node.layer);
 
-        // Boss 名字：运行时创建 Label，不依赖 barHp 预制体里预先放节点。
-        const nameNode = new Node('txtBossName');
-        nameNode.layer = Layers.Enum.UI_2D;
-        nameNode.parent = root;
-        nameNode.setPosition(0, 0.3, 0.02);
-        nameNode.setScale(0.01, 0.01, 0.01);
-
-        const nameTransform = nameNode.addComponent(UITransform);
-        nameTransform.setContentSize(180, 36);
-        nameTransform.setAnchorPoint(0.5, 0.5);
-
-        const nameLabel = nameNode.addComponent(Label);
-        nameLabel.string = enemy.displayName || 'BOSS';
-        nameLabel.fontSize = 28;
-        nameLabel.lineHeight = 32;
-        nameLabel.color = new Color(255, 214, 120, 255);
-        nameLabel.horizontalAlign = Label.HorizontalAlign.CENTER;
-        nameLabel.verticalAlign = Label.VerticalAlign.CENTER;
-        nameLabel.overflow = Label.Overflow.SHRINK;
-        nameNode.active = enemy.isBoss;
+        // Boss 名字：预制体中已有 RenderRoot2D > txtBossName，代码只负责配置和显隐。
+        const nameNode = findNodeByName(root, 'txtBossName');
+        const nameLabel = nameNode?.getComponent(Label) || null;
+        if (!nameNode || !nameLabel) {
+            error('[TowerDefense] barHp 预制体缺少 txtBossName，Boss 名字不会显示。');
+        } else {
+            nameNode.setPosition(0, 0.3, 0.02);
+            nameNode.setScale(0.01, 0.01, 0.01);
+            const nameTransform = nameNode.getComponent(UITransform);
+            nameTransform?.setContentSize(180, 36);
+            nameTransform?.setAnchorPoint(0.5, 0.5);
+            nameLabel.string = enemy.displayName || 'BOSS';
+            nameLabel.fontSize = 28;
+            nameLabel.lineHeight = 32;
+            nameLabel.color = new Color(255, 214, 120, 255);
+            nameLabel.horizontalAlign = Label.HorizontalAlign.CENTER;
+            nameLabel.verticalAlign = Label.VerticalAlign.CENTER;
+            nameLabel.overflow = Label.Overflow.SHRINK;
+            nameNode.active = enemy.isBoss;
+        }
 
         const fillNode = root.getChildByName('SpriteRenderer');
         if (!fillNode) {

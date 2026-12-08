@@ -10,6 +10,14 @@ export const UI_PATHS = {
     coinLabel: 'UICanvas/TopPanel/Layout/txtCoin',
     hpLabel: 'UICanvas/TopPanel/Layout-001/txtHp',
     waveLabel: 'UICanvas/TopPanel/Layout-002/txtWave',
+    // 底部控制按钮
+    fastButton: 'UICanvas/btnFast',
+    fastLabel: 'UICanvas/btnFast/Label',
+    // 信息弹窗
+    messagePanel: 'UICanvas/UIMessage',
+    messageLabel: 'UICanvas/UIMessage/txtMessage',
+    messageOkBtn: 'UICanvas/UIMessage/btnOK',
+    messageCloseBtn: 'UICanvas/UIMessage/btnClose',
     // 选塔面板
     chooseTowerPanel: 'UICanvas/UIChooseTower',
     chooseLayout: 'UICanvas/UIChooseTower/ChooseLayout',

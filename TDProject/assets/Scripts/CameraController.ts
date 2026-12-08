@@ -15,7 +15,6 @@ import {
 import { CAMERA_CONFIG } from './GameConfig';
 
 const { ccclass } = _decorator;
-const PIXEL_OVERLAY_NODE = 'PixelStyleOverlay';
 
 /**
  * 相机控制器（视图层）。
@@ -269,7 +268,6 @@ export class CameraController extends Component {
         }
         return this.uiCanvas.getComponentsInChildren(UITransform).some((transform) => (
             transform.node !== this.uiCanvas
-            && transform.node.name !== PIXEL_OVERLAY_NODE
             && transform.node.activeInHierarchy
             && transform.hitTest(location)
         ));
