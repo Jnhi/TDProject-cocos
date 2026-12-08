@@ -12,6 +12,12 @@
 
 export type EnemyType = 'Goblin' | 'Skeleton' | 'Wolf' | 'Orc' | 'Bat' | 'Slime' | 'Golem';
 export type TowerType = 'Archer' | 'Cannon';
+export type TowerLevel = 1 | 2 | 3;
+
+export const TOWER_MIN_LEVEL = 1;
+export const TOWER_MAX_LEVEL = 3;
+/** 回收返还已投入金币（建造费 + 升级费）的比例。 */
+export const TOWER_SELL_REFUND_RATIO = 0.6;
 
 /** 怪物配置：一个类型的全部静态属性。 */
 export interface EnemyConfig {
@@ -25,6 +31,17 @@ export interface EnemyConfig {
     castleDamage: number;
     /** 被攻击时瞄准点相对脚底的高度。 */
     aimHeight: number;
+}
+
+/** 防御塔从当前等级升到下一级所需的一步配置。 */
+export interface TowerUpgradeStep {
+    /** 升级后使用的预制体，模型来自 TowerFabs 中对应的 L2/L3 预制体。 */
+    prefabPath: string;
+    cost: number;
+    damageMultiplier: number;
+    rangeMultiplier: number;
+    attackIntervalMultiplier: number;
+    muzzleHeight: number;
 }
 
 /** 防御塔配置：建造费用、攻击参数与动画名称。 */
@@ -44,6 +61,8 @@ export interface TowerConfig {
     /** 待机动画名，空字符串表示没有。 */
     idleAnimation: string;
     attackAnimation: string;
+    /** 索引 0 = L1→L2，索引 1 = L2→L3。 */
+    upgrades: readonly TowerUpgradeStep[];
 }
 
 /** 金币掉落飞UI特效配置。 */
@@ -226,6 +245,11 @@ export const ENEMY_CONFIGS: Record<EnemyType, EnemyConfig> = {
 };
 
 // ===================== 防御塔数值 =====================
+export const TOWER_NAMES: Record<TowerType, string> = {
+    Archer: '弓箭手塔',
+    Cannon: '加农炮塔',
+};
+
 export const TOWER_CONFIGS: Record<TowerType, TowerConfig> = {
     Archer: {
         prefabPath: 'TowerFabs/ArcherTower',
@@ -239,6 +263,24 @@ export const TOWER_CONFIGS: Record<TowerType, TowerConfig> = {
         muzzleHeight: 1.25,
         idleAnimation: 'Idle',
         attackAnimation: 'Attack',
+        upgrades: [
+            {
+                prefabPath: 'TowerFabs/ArcherTowerL2',
+                cost: 50,
+                damageMultiplier: 1.6,
+                rangeMultiplier: 1.1,
+                attackIntervalMultiplier: 0.9,
+                muzzleHeight: 1.4,
+            },
+            {
+                prefabPath: 'TowerFabs/ArcherTowerL3',
+                cost: 90,
+                damageMultiplier: 1.7,
+                rangeMultiplier: 1.1,
+                attackIntervalMultiplier: 0.9,
+                muzzleHeight: 1.55,
+            },
+        ],
     },
     Cannon: {
         prefabPath: 'TowerFabs/CannonTower',
@@ -252,8 +294,68 @@ export const TOWER_CONFIGS: Record<TowerType, TowerConfig> = {
         muzzleHeight: 1.35,
         idleAnimation: '',
         attackAnimation: 'Fire',
+        upgrades: [
+            {
+                prefabPath: 'TowerFabs/CannonTowerL2',
+                cost: 70,
+                damageMultiplier: 1.6,
+                rangeMultiplier: 1.1,
+                attackIntervalMultiplier: 0.9,
+                muzzleHeight: 1.5,
+            },
+            {
+                prefabPath: 'TowerFabs/CannonTowerL3',
+                cost: 120,
+                damageMultiplier: 1.7,
+                rangeMultiplier: 1.1,
+                attackIntervalMultiplier: 0.9,
+                muzzleHeight: 1.65,
+            },
+        ],
     },
 };
+
+/** 取指定等级的完整塔配置（攻击力、射程、攻速与预制体随等级变化）。 */
+export function getTowerLevelConfig(towerType: TowerType, level: number): TowerConfig {
+    const base = TOWER_CONFIGS[towerType];
+    const targetLevel = Math.min(TOWER_MAX_LEVEL, Math.max(TOWER_MIN_LEVEL, Math.floor(level)));
+    let config: TowerConfig = { ...base };
+
+    for (let currentLevel = TOWER_MIN_LEVEL; currentLevel < targetLevel; currentLevel += 1) {
+        const step = base.upgrades[currentLevel - TOWER_MIN_LEVEL];
+        if (!step) {
+            break;
+        }
+        config = {
+            ...config,
+            prefabPath: step.prefabPath,
+            damage: Math.round(config.damage * step.damageMultiplier),
+            range: Math.round(config.range * step.rangeMultiplier * 100) / 100,
+            attackInterval: Math.round(config.attackInterval * step.attackIntervalMultiplier * 100) / 100,
+            muzzleHeight: step.muzzleHeight,
+        };
+    }
+    return config;
+}
+
+/** 当前等级的升级费用；满级返回 0。 */
+export function getTowerUpgradeCost(towerType: TowerType, level: number): number {
+    return TOWER_CONFIGS[towerType].upgrades[level - TOWER_MIN_LEVEL]?.cost ?? 0;
+}
+
+/** 当前等级累计投入的金币（建造费 + 已支付升级费）。 */
+export function getTowerTotalCost(towerType: TowerType, level: number): number {
+    let total = TOWER_CONFIGS[towerType].cost;
+    for (let currentLevel = TOWER_MIN_LEVEL; currentLevel < level; currentLevel += 1) {
+        total += getTowerUpgradeCost(towerType, currentLevel);
+    }
+    return total;
+}
+
+/** 回收返还的金币。 */
+export function getTowerRefund(towerType: TowerType, level: number): number {
+    return Math.floor(getTowerTotalCost(towerType, level) * TOWER_SELL_REFUND_RATIO);
+}
 
 // ===================== 波次编排 =====================
 // 第一波: 第一批即生成 5 只，之后每批间隔 5 秒，总计 40 只。

@@ -23,8 +23,7 @@ export class BuildSpot extends Component {
 
     public initialize(context: BattleContext): void {
         this.context = context;
-        // 基座模型在运行时不会变化，缓存渲染器避免每次点击重复遍历子节点。
-        this.renderers = this.node.getComponentsInChildren(MeshRenderer);
+        this.refreshRenderers();
     }
 
     /** 是否已被占用。 */
@@ -32,12 +31,17 @@ export class BuildSpot extends Component {
         return !!this.towerNode;
     }
 
+    /** 建造、升级或回收后重算可点击模型（包含塔身）。 */
+    public refreshRenderers(): void {
+        this.renderers = this.node.getComponentsInChildren(MeshRenderer);
+    }
+
     /**
-     * 计算射线命中该基座的距离。
-     * 未命中或不可建塔时返回 Number.MAX_VALUE，方便外部取最近值。
+     * 计算射线命中该基座（含已建造的塔）的距离。
+     * 未命中或游戏结束时返回 Number.MAX_VALUE，方便外部取最近值。
      */
     public getHitDistance(ray: geometry.Ray): number {
-        if (this.isOccupied || !this.context || this.context.isGameOver) {
+        if (!this.context || this.context.isGameOver) {
             return Number.MAX_VALUE;
         }
 

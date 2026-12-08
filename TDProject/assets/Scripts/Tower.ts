@@ -1,7 +1,7 @@
 import { _decorator, Animation, AnimationClip, Component, Vec3 } from 'cc';
 import type { BattleContext } from './core/BattleContext';
 import type { Enemy } from './Enemy';
-import type { TowerConfig, TowerType } from './GameConfig';
+import type { TowerConfig, TowerLevel, TowerType } from './GameConfig';
 import { findAnimation, playAnimation } from './utils/AnimationUtil';
 
 const { ccclass } = _decorator;
@@ -29,6 +29,7 @@ const TOWER_TURN_SPEED = 8;
 export class Tower extends Component {
     private context: BattleContext | null = null;
     private towerType: TowerType = 'Archer';
+    private level: TowerLevel = 1;
     private config: TowerConfig | null = null;
     private animation: Animation | null = null;
     /** 当前塔身朝向角（角度制，0 = 模型默认 +Z 方向）。 */
@@ -46,10 +47,26 @@ export class Tower extends Component {
         }
     };
 
-    /** 初始化塔的类型与配置，缓存当前朝向为初始基准。 */
-    public initialize(context: BattleContext, towerType: TowerType, config: TowerConfig): void {
+    /** 塔类型，供详情面板与回收结算读取。 */
+    public get kind(): TowerType {
+        return this.towerType;
+    }
+
+    /** 当前等级，供详情面板与升级流程读取。 */
+    public get currentLevel(): TowerLevel {
+        return this.level;
+    }
+
+    /** 初始化塔的类型、等级与配置，缓存当前朝向为初始基准。 */
+    public initialize(
+        context: BattleContext,
+        towerType: TowerType,
+        config: TowerConfig,
+        level: TowerLevel = 1,
+    ): void {
         this.context = context;
         this.towerType = towerType;
+        this.level = level;
         this.config = config;
         this.animation = findAnimation(this.node);
         this.currentYaw = this.node.eulerAngles.y;

@@ -34,9 +34,14 @@ import {
     INITIAL_COINS,
     PATH_NODE_NAMES,
     TOWER_CONFIGS,
+    TOWER_MAX_LEVEL,
+    TOWER_NAMES,
     WAVE_CONFIGS,
+    getTowerLevelConfig,
+    getTowerRefund,
+    getTowerUpgradeCost,
 } from './GameConfig';
-import type { EnemyType, TowerConfig, TowerType } from './GameConfig';
+import type { EnemyType, TowerConfig, TowerLevel, TowerType } from './GameConfig';
 import { AssetLibrary } from './core/AssetLibrary';
 import type { BattleContext } from './core/BattleContext';
 import { CoinDropEffect } from './effects/CoinDropEffect';
@@ -70,15 +75,18 @@ const UI_PATHS = {
     chooseLayout: 'UICanvas/UIChooseTower/ChooseLayout',
     chooseCloseBtn: 'UICanvas/UIChooseTower/btnClose',
     chooseTipLabel: 'UICanvas/UIChooseTower/txtTip',
-    // 塔升级面板（预留，升级功能后续接入）
-    towerUpLvPanel: 'UICanvas/UITowerUpLv',
-    towerUpLvCloseBtn: 'UICanvas/UITowerUpLv/btnClose',
-    towerUpLvOkBtn: 'UICanvas/UITowerUpLv/btnOK',
-    towerUpLvTipLabel: 'UICanvas/UITowerUpLv/txtTip',
-    towerUpLvCostLabel: 'UICanvas/UITowerUpLv/txtCost',
-    towerUpLvAtkLabel: 'UICanvas/UITowerUpLv/txtAtk',
-    towerUpLvRangeLabel: 'UICanvas/UITowerUpLv/txtRange',
-    towerUpLvLvLabel: 'UICanvas/UITowerUpLv/txtLv',
+    // 塔详情面板：场景里已有 UITowerDetail，直接使用实际节点路径
+    towerDetailPanel: 'UICanvas/UITowerDetail',
+    towerDetailCloseBtn: 'UICanvas/UITowerDetail/btnClose',
+    towerDetailTipLabel: 'UICanvas/UITowerDetail/txtTip',
+    towerUpgradeBtn: 'UICanvas/UITowerDetail/UpPanel/btnUpLv',
+    towerUpgradeCostLabel: 'UICanvas/UITowerDetail/UpPanel/txtCost',
+    towerUpgradeAtkLabel: 'UICanvas/UITowerDetail/UpPanel/txtAtk',
+    towerUpgradeRangeLabel: 'UICanvas/UITowerDetail/UpPanel/txtRange',
+    towerUpgradeLvLabel: 'UICanvas/UITowerDetail/UpPanel/txtLv',
+    towerRecycleBtn: 'UICanvas/UITowerDetail/RecyclePanel/btnRecycle',
+    towerRecycleCoinLabel: 'UICanvas/UITowerDetail/RecyclePanel/txtCoin',
+    towerRecycleLvLabel: 'UICanvas/UITowerDetail/RecyclePanel/txtLv',
 } as const;
 
 /** 场景节点路径。 */
@@ -131,9 +139,18 @@ export class GameManager extends Component implements BattleContext {
     /** 当前面板里的建塔 item：类型 → {节点,按钮,Label 缓存}。 */
     private readonly chooseItems = new Map<TowerType, ChooseItem>();
 
-    // ===================== 塔升级面板相关（预留，升级功能后续接入） =====================
-    private towerUpLvPanel: Node | null = null;
-    private towerUpLvCloseBtn: Button | null = null;
+    // ===================== 塔详情面板相关 =====================
+    private towerDetailPanel: Node | null = null;
+    private towerDetailCloseBtn: Button | null = null;
+    private towerDetailTipLabel: Label | null = null;
+    private towerUpgradeBtn: Button | null = null;
+    private towerUpgradeCostLabel: Label | null = null;
+    private towerUpgradeAtkLabel: Label | null = null;
+    private towerUpgradeRangeLabel: Label | null = null;
+    private towerUpgradeLvLabel: Label | null = null;
+    private towerRecycleBtn: Button | null = null;
+    private towerRecycleCoinLabel: Label | null = null;
+    private towerRecycleLvLabel: Label | null = null;
 
     // ===================== 对外状态（供实体与 UI 读取） =====================
     public coins = INITIAL_COINS;
@@ -150,6 +167,8 @@ export class GameManager extends Component implements BattleContext {
     // ===================== 运行时资源缓存 =====================
     private readonly enemyPrefabs: Partial<Record<EnemyType, Prefab>> = {};
     private readonly towerPrefabs: Partial<Record<TowerType, Prefab>> = {};
+    /** 各塔各等级的预制体，键为 `${towerType}-${level}`。 */
+    private readonly towerLevelPrefabs: Partial<Record<string, Prefab>> = {};
     private coinPrefab: Prefab | null = null;
     private healthBarPrefab: Prefab | null = null;
     private explosionPrefab: Prefab | null = null;
@@ -221,11 +240,22 @@ export class GameManager extends Component implements BattleContext {
         this.chooseTowerPanel && (this.chooseTowerPanel.active = false);
         this.chooseCloseBtn?.node.on(Button.EventType.CLICK, this.closeBuildPanel, this);
 
-        // —— 塔升级面板（预留） ——
-        this.towerUpLvPanel = find(UI_PATHS.towerUpLvPanel);
-        this.towerUpLvCloseBtn = find(UI_PATHS.towerUpLvCloseBtn)?.getComponent(Button) || null;
-        this.towerUpLvPanel && (this.towerUpLvPanel.active = false);
-        this.towerUpLvCloseBtn?.node.on(Button.EventType.CLICK, this.closeTowerUpLvPanel, this);
+        // —— 塔详情面板 ——
+        this.towerDetailPanel = find(UI_PATHS.towerDetailPanel);
+        this.towerDetailCloseBtn = find(UI_PATHS.towerDetailCloseBtn)?.getComponent(Button) || null;
+        this.towerDetailTipLabel = find(UI_PATHS.towerDetailTipLabel)?.getComponent(Label) || null;
+        this.towerUpgradeBtn = find(UI_PATHS.towerUpgradeBtn)?.getComponent(Button) || null;
+        this.towerUpgradeCostLabel = find(UI_PATHS.towerUpgradeCostLabel)?.getComponent(Label) || null;
+        this.towerUpgradeAtkLabel = find(UI_PATHS.towerUpgradeAtkLabel)?.getComponent(Label) || null;
+        this.towerUpgradeRangeLabel = find(UI_PATHS.towerUpgradeRangeLabel)?.getComponent(Label) || null;
+        this.towerUpgradeLvLabel = find(UI_PATHS.towerUpgradeLvLabel)?.getComponent(Label) || null;
+        this.towerRecycleBtn = find(UI_PATHS.towerRecycleBtn)?.getComponent(Button) || null;
+        this.towerRecycleCoinLabel = find(UI_PATHS.towerRecycleCoinLabel)?.getComponent(Label) || null;
+        this.towerRecycleLvLabel = find(UI_PATHS.towerRecycleLvLabel)?.getComponent(Label) || null;
+        this.towerDetailPanel && (this.towerDetailPanel.active = false);
+        this.towerDetailCloseBtn?.node.on(Button.EventType.CLICK, this.closeTowerDetailPanel, this);
+        this.towerUpgradeBtn?.node.on(Button.EventType.CLICK, this.tryUpgradeTower, this);
+        this.towerRecycleBtn?.node.on(Button.EventType.CLICK, this.tryRecycleTower, this);
 
         // —— 加载 UITowerChooseItem 预制体 ——
         resources.load('UITowerChooseItem', Prefab, (err, prefab) => {
@@ -313,16 +343,29 @@ export class GameManager extends Component implements BattleContext {
         try {
             const enemyEntries = (Object.keys(ENEMY_CONFIGS) as EnemyType[])
                 .map((type) => [type, ENEMY_CONFIGS[type].prefabPath] as const);
-            const towerEntries = (Object.keys(TOWER_CONFIGS) as TowerType[])
+            const towerTypes = Object.keys(TOWER_CONFIGS) as TowerType[];
+            const towerEntries = towerTypes
                 .map((type) => [type, TOWER_CONFIGS[type].prefabPath] as const);
-            const projectileEntries = towerEntries
-                .map(([type]) => [type, TOWER_CONFIGS[type].projectilePath] as const);
+            const projectileEntries = towerTypes
+                .map((type) => [type, TOWER_CONFIGS[type].projectilePath] as const);
+            const towerLevelEntries: Array<readonly [string, string]> = [];
+            for (const type of towerTypes) {
+                const config = TOWER_CONFIGS[type];
+                const paths = [config.prefabPath];
+                for (const step of config.upgrades) {
+                    paths.push(step.prefabPath);
+                }
+                paths.forEach((path, index) => {
+                    towerLevelEntries.push([`${type}-${index + 1}`, path]);
+                });
+            }
 
-            const [enemyPrefabs, towerPrefabs, projectilePrefabs, coinPrefab, healthBarPrefab, explosionPrefab] =
+            const [enemyPrefabs, towerPrefabs, projectilePrefabs, towerLevelPrefabs, coinPrefab, healthBarPrefab, explosionPrefab] =
                 await Promise.all([
                     this.assets.loadPrefabEntries(enemyEntries),
                     this.assets.loadPrefabEntries(towerEntries),
                     this.assets.loadPrefabEntries(projectileEntries),
+                    this.assets.loadPrefabEntries(towerLevelEntries),
                     this.assets.loadPrefab(COIN_DROP_CONFIG.prefabPath),
                     this.assets.loadPrefab(ENEMY_HEALTH_BAR_CONFIG.prefabPath),
                     this.assets.loadPrefab(EXPLOSION_CONFIG.prefabPath),
@@ -330,6 +373,7 @@ export class GameManager extends Component implements BattleContext {
 
             Object.assign(this.enemyPrefabs, enemyPrefabs);
             Object.assign(this.towerPrefabs, towerPrefabs);
+            Object.assign(this.towerLevelPrefabs, towerLevelPrefabs);
             this.combat.configure(this.projectileRoot, projectilePrefabs);
             this.coinPrefab = coinPrefab;
             this.coinEffect?.initialize(coinPrefab);
@@ -470,7 +514,7 @@ export class GameManager extends Component implements BattleContext {
         if (this.castleHp <= 0) {
             this.isGameOver = true;
             this.closeBuildPanel();
-            this.closeTowerUpLvPanel();
+            this.closeTowerDetailPanel();
             log('[TowerDefense] 城堡耐久为 0，游戏结束。');
         }
         this.updateUi();
@@ -500,9 +544,9 @@ export class GameManager extends Component implements BattleContext {
             return;
         }
 
-        // 如果点到的基座已经有塔，后续可以在此打开升级面板。
+        // 点到已建造的塔时打开详情面板，提供升级与回收。
         if (spot.isOccupied) {
-            // this.openTowerUpLvPanel(spot); // 升级功能后续接入
+            this.openTowerDetailPanel(spot);
             return;
         }
 
@@ -512,7 +556,7 @@ export class GameManager extends Component implements BattleContext {
 
     /** 是否有任意面板处于展开状态，用来拦截点击避免误触。 */
     private isAnyPanelActive(): boolean {
-        return !!(this.chooseTowerPanel?.active || this.towerUpLvPanel?.active);
+        return !!(this.chooseTowerPanel?.active || this.towerDetailPanel?.active);
     }
 
     /** 用相机射线与所有基座包围盒求交，取最近的建塔基座。 */
@@ -584,7 +628,7 @@ export class GameManager extends Component implements BattleContext {
                 rangeLabel: itemNode.getChildByName('txtRange')!.getComponent(Label)!,
                 atkLabel: itemNode.getChildByName('txtAtk')!.getComponent(Label)!,
             };
-            chooseItem.nameLabel.string = towerType === 'Archer' ? '弓箭手塔' : '加农炮塔';
+            chooseItem.nameLabel.string = TOWER_NAMES[towerType];
             chooseItem.costLabel.string = `费用 ${config.cost}`;
             chooseItem.rangeLabel.string = `射程 ${config.range}`;
             chooseItem.atkLabel.string = `攻击 ${config.damage}`;
@@ -605,7 +649,7 @@ export class GameManager extends Component implements BattleContext {
     private tryBuildTower(towerType: TowerType): void {
         const spot = this.selectedBuildSpot;
         const prefab = this.towerPrefabs[towerType];
-        const config = TOWER_CONFIGS[towerType];
+        const config = getTowerLevelConfig(towerType, 1);
 
         if (!spot || spot.isOccupied || !prefab || this.coins < config.cost) {
             this.refreshChooseItems();
@@ -617,10 +661,10 @@ export class GameManager extends Component implements BattleContext {
         const towerNode = instantiate(prefab);
         towerNode.parent = spot.node;
         towerNode.setPosition(0, 0, 0);
-        towerNode.getComponent(Tower) || towerNode.addComponent(Tower);
-        const tower = towerNode.getComponent(Tower)!;
-        tower.initialize(this, towerType, config);
+        const tower = towerNode.getComponent(Tower) || towerNode.addComponent(Tower);
+        tower.initialize(this, towerType, config, 1);
         spot.towerNode = towerNode;
+        spot.refreshRenderers();
 
         this.updateUi();
         this.closeBuildPanel();
@@ -634,14 +678,158 @@ export class GameManager extends Component implements BattleContext {
         }
     }
 
-    // ===================== 塔升级面板（预留） =====================
-    // 结构已接入，升级功能后续实现时补 openTowerUpLvPanel / onUpgradeClicked / 刷新逻辑。
+    // ===================== 塔详情：升级 / 回收 =====================
 
-    /** 关闭塔升级面板（游戏结束时也会主动调用）。 */
-    private closeTowerUpLvPanel(): void {
-        if (this.towerUpLvPanel) {
-            this.towerUpLvPanel.active = false;
+    /** 当前选中的塔（必须同时有基座、节点与 Tower 组件）。 */
+    private getSelectedTower(): { spot: BuildSpot; node: Node; tower: Tower } | null {
+        const spot = this.selectedBuildSpot;
+        const node = spot?.towerNode;
+        const tower = node?.getComponent(Tower);
+        if (!spot || !node || !tower) {
+            return null;
         }
+        return { spot, node, tower };
+    }
+
+    /** 点击已建造的塔：记录选中基座并显示详情面板。 */
+    private openTowerDetailPanel(spot: BuildSpot): void {
+        if (!this.towerDetailPanel || !spot.towerNode?.getComponent(Tower)) {
+            return;
+        }
+        this.selectedBuildSpot = spot;
+        this.towerDetailPanel.active = true;
+        this.refreshTowerDetailPanel();
+    }
+
+    /** 关闭塔详情面板，并清空选中基座。 */
+    private closeTowerDetailPanel(): void {
+        this.selectedBuildSpot = null;
+        if (this.towerDetailPanel) {
+            this.towerDetailPanel.active = false;
+        }
+    }
+
+    /** 按当前等级、金币和满级状态刷新详情面板文案与按钮状态。 */
+    private refreshTowerDetailPanel(): void {
+        if (!this.towerDetailPanel?.active) {
+            return;
+        }
+
+        const selected = this.getSelectedTower();
+        if (!selected) {
+            this.closeTowerDetailPanel();
+            return;
+        }
+
+        const tower = selected.tower;
+        const towerName = TOWER_NAMES[tower.kind];
+        const level = tower.currentLevel;
+        const currentConfig = getTowerLevelConfig(tower.kind, level);
+        const isMaxLevel = level >= TOWER_MAX_LEVEL;
+        const nextConfig = isMaxLevel ? null : getTowerLevelConfig(tower.kind, level + 1);
+        const upgradeCost = isMaxLevel ? 0 : getTowerUpgradeCost(tower.kind, level);
+
+        if (this.towerDetailTipLabel) {
+            this.towerDetailTipLabel.string = `${towerName}详情`;
+        }
+        if (this.towerUpgradeLvLabel) {
+            this.towerUpgradeLvLabel.string = isMaxLevel
+                ? `${towerName}：Lv${level}（满级）`
+                : `${towerName}：Lv${level}->Lv${level + 1}`;
+        }
+        if (this.towerUpgradeCostLabel) {
+            this.towerUpgradeCostLabel.string = isMaxLevel ? '已满级' : `花费 ${upgradeCost}`;
+        }
+        if (this.towerUpgradeAtkLabel) {
+            this.towerUpgradeAtkLabel.string = isMaxLevel
+                ? `攻击力 ${currentConfig.damage}`
+                : `攻击力 ${currentConfig.damage}->${nextConfig!.damage}`;
+        }
+        if (this.towerUpgradeRangeLabel) {
+            this.towerUpgradeRangeLabel.string = isMaxLevel
+                ? `范围 ${currentConfig.range}`
+                : `范围 ${currentConfig.range}->${nextConfig!.range}`;
+        }
+        if (this.towerUpgradeBtn) {
+            this.towerUpgradeBtn.interactable = !isMaxLevel && this.coins >= upgradeCost;
+        }
+
+        if (this.towerRecycleLvLabel) {
+            this.towerRecycleLvLabel.string = `${towerName}：Lv${level}`;
+        }
+        if (this.towerRecycleCoinLabel) {
+            this.towerRecycleCoinLabel.string = `获得 ${getTowerRefund(tower.kind, level)}`;
+        }
+    }
+
+    /** 升级选中塔：扣费、替换 L2/L3 模型与属性，保留当前朝向。 */
+    private tryUpgradeTower(): void {
+        const selected = this.getSelectedTower();
+        if (!selected) {
+            return;
+        }
+
+        const { spot, node, tower } = selected;
+        const level = tower.currentLevel;
+        if (level >= TOWER_MAX_LEVEL) {
+            this.refreshTowerDetailPanel();
+            return;
+        }
+
+        const cost = getTowerUpgradeCost(tower.kind, level);
+        if (this.coins < cost) {
+            this.refreshTowerDetailPanel();
+            return;
+        }
+
+        const prefab = this.towerLevelPrefabs[`${tower.kind}-${level + 1}`];
+        if (!prefab) {
+            error(`[TowerDefense] 找不到 ${tower.kind} Lv${level + 1} 的塔模型。`);
+            return;
+        }
+
+        this.coins -= cost;
+
+        const yaw = node.eulerAngles.y;
+        const upgradedNode = instantiate(prefab);
+        upgradedNode.parent = spot.node;
+        upgradedNode.setPosition(0, 0, 0);
+        upgradedNode.setRotationFromEuler(0, yaw, 0);
+
+        const upgradedTower = upgradedNode.getComponent(Tower) || upgradedNode.addComponent(Tower);
+        upgradedTower.initialize(
+            this,
+            tower.kind,
+            getTowerLevelConfig(tower.kind, level + 1),
+            (level + 1) as TowerLevel,
+        );
+
+        spot.towerNode = upgradedNode;
+        node.destroy();
+        spot.refreshRenderers();
+
+        this.updateUi();
+        this.refreshTowerDetailPanel();
+        log(`[TowerDefense] ${TOWER_NAMES[tower.kind]} 升级到 Lv${level + 1}。`);
+    }
+
+    /** 回收选中塔：按累计投入返还金币，释放基座以便重新建造。 */
+    private tryRecycleTower(): void {
+        const selected = this.getSelectedTower();
+        if (!selected) {
+            return;
+        }
+
+        const { spot, node, tower } = selected;
+        const refund = getTowerRefund(tower.kind, tower.currentLevel);
+        this.coins += refund;
+
+        spot.towerNode = null;
+        node.destroy();
+        spot.refreshRenderers();
+        this.closeTowerDetailPanel();
+        this.updateUi();
+        log(`[TowerDefense] 回收 ${TOWER_NAMES[tower.kind]}，返还 ${refund} 金币。`);
     }
 
     // ===================== HUD =====================
@@ -660,5 +848,6 @@ export class GameManager extends Component implements BattleContext {
                 : String((this.waveDirector?.currentWaveIndex ?? 0) + 1);
         }
         this.refreshChooseItems();
+        this.refreshTowerDetailPanel();
     }
 }

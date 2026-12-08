@@ -1,6 +1,6 @@
 {
   "host": "127.0.0.1",
-  "port": 26027,
+  "port": 22593,
   "portMode": "project",
   "clientConfigEntries": {
     "trae": {
@@ -10,10 +10,10 @@
       "projectIdentity": "8299b991c8fa07e0a8a5130c"
     },
     "codebuddy": {
-      "serverName": "cocos-tdproject-5ef553",
-      "url": "http://127.0.0.1:26027/mcp/project/5ef5539b213a3b3c422f11f1/",
-      "configPath": "C:\\Users\\60306\\Documents\\GitHub\\TDProject-cocos\\TDProject\\.mcp.json",
-      "projectIdentity": "5ef5539b213a3b3c422f11f1"
+      "serverName": "cocos-tdproject-8299b9",
+      "url": "http://127.0.0.1:22593/mcp/project/8299b991c8fa07e0a8a5130c/",
+      "configPath": "/Users/joe/Documents/GitHub/TDProject-cocos/TDProject/.mcp.json",
+      "projectIdentity": "8299b991c8fa07e0a8a5130c"
     }
   },
   "toolProfile": "core",
